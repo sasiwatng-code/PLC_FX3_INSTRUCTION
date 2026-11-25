@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#E60012" />
+  <meta name="description" content="สรุปคำสั่ง PLC Mitsubishi FX3S / FX3G / FX3U พร้อมภาพ Ladder Diagram" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="FX3 PLC" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>คู่มือสรุปคำสั่ง PLC Mitsubishi FX3 Series (JY997D16601R)</title>
+  <!-- Google Fonts: Sarabun & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            mitsu: {
+              red: '#E60012',
+              dark: '#B8000E'
+            }
+          },
+          fontFamily: {
+            sans: ['Sarabun', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal { animation: modalIn 0.16s ease-out forwards; }
+  </style>
+<script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Industrial Accent Line -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-[#E60012] via-red-500 to-indigo-600 sticky top-0 z-50"></div>
+
+  <!-- Header -->
+  <header class="sticky top-1.5 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#E60012] text-white flex items-center justify-center shadow-lg shadow-red-600/25 shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="12 2 15.5 8 12 11 8.5 8 12 2"/>
+              <polygon points="12 12 19 15 16 20 12 16"/>
+              <polygon points="12 12 5 15 8 20 12 16"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-bold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white leading-tight">
+                PLC FX3 Series Command Reference
+              </h1>
+              <span class="px-2 py-0.5 text-[11px] font-mono font-semibold rounded-md bg-red-100 text-[#E60012] dark:bg-red-950/60 dark:text-red-400 border border-red-200 dark:border-red-900/60">
+                JY997D16601R
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              คู่มือสรุปคำสั่ง MELSEC-F FX3S / FX3G / FX3GC / FX3U / FX3UC ภาษาไทยครบทุกหมวด
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-slate-600 dark:text-slate-300">ฐานข้อมูล <strong id="headerTotalCount" class="font-mono text-slate-900 dark:text-white">250</strong> คำสั่ง</span>
+          </div>
+          <button id="themeToggleBtn" type="button" aria-label="สลับโหมดสี"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer flex items-center gap-1.5 text-xs font-semibold">
+            <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+            <span class="hidden sm:inline" id="themeLabel">โหมดสว่าง</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Main Tabs -->
+      <nav class="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist">
+        <button data-tab="instructions" role="tab"
+          class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 shrink-0 cursor-pointer bg-indigo-600 text-white shadow-md shadow-indigo-600/20">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          1. รายการคำสั่งทั้งหมด
+        </button>
+        <button data-tab="devices" role="tab"
+          class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 shrink-0 cursor-pointer bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          2. ตารางเปรียบเทียบ Device
+        </button>
+        <button data-tab="guide" role="tab"
+          class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 shrink-0 cursor-pointer bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          3. หลักการเขียนคำสั่ง &amp; Special Devices
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== TAB 1: INSTRUCTIONS ==================== -->
+    <section id="tab-instructions" class="tab-panel space-y-5">
+      <!-- Search & Filter Control Box -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <!-- Row 1: Search + Model + Bookmark -->
+        <div class="flex flex-col lg:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input id="searchInput" type="text" autocomplete="off"
+              placeholder="ค้นหาคำสั่ง เช่น MOV, DRVI, ADPRW, FNC 12, 158, พัลส์, เซอร์โว, อินเวอร์เตอร์, ทศนิยม..."
+              class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition" />
+            <button id="clearSearchBtn" type="button" title="ล้างคำค้นหา"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- PLC Model Selector -->
+            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-950 p-1 border border-slate-200 dark:border-slate-800">
+              <button data-model="all" class="model-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-600 text-white">ทั้งหมด</button>
+              <button data-model="1" class="model-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">FX3S</button>
+              <button data-model="2" class="model-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">FX3G-3GC</button>
+              <button data-model="4" class="model-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">FX3U-3UC</button>
+            </div>
+
+            <!-- Bookmark Filter -->
+            <button id="bookmarkFilterBtn" type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-amber-400 transition flex items-center gap-1.5 cursor-pointer">
+              <span class="text-amber-400 text-sm leading-none">&#9733;</span>
+              <span>บุ๊กมาร์ก (<span id="bookmarkCount">0</span>)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: Category Dropdown + Pills -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="categorySelect" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              หมวดหมู่คำสั่ง (ครบ 28 หมวดตามคู่มือ)
+            </label>
+            <select id="categorySelect"
+              class="w-full sm:w-72 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <div id="categoryPills" class="flex flex-wrap gap-1.5 max-h-36 sm:max-h-44 overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Row 3: Count & Reset -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
+          <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+            <span>แสดงผล</span>
+            <span id="resultCount" class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-300 font-mono font-bold">0</span>
+            <span>จากทั้งหมด <span id="totalCount" class="font-mono font-semibold">0</span> คำสั่ง</span>
+          </div>
+          <button id="resetFilterBtn" type="button"
+            class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            ล้างตัวกรองทั้งหมด
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <h3 class="font-bold text-base text-slate-800 dark:text-slate-200">ไม่พบคำสั่งที่ตรงกับเงื่อนไข</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ลองปรับคำค้นหา หรือกด "ล้างตัวกรองทั้งหมด" เพื่อดูรายการคำสั่ง</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DEVICES TABLE ==================== -->
+    <section id="tab-devices" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="font-bold text-lg sm:text-xl text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-2.5 h-6 rounded-full bg-indigo-600 inline-block"></span>
+              ตารางเปรียบเทียบ Device ของ PLC FX3 Series
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              แสดงช่วงแอดเดรส General vs Latched (EEPROM Keep / Battery Backed) อ้างอิงบทที่ 4 คู่มือ JY997D16601R
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-semibold">EEPROM Keep (ไม่ใช้ถ่าน)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 font-semibold">Battery Latch (จำค่าด้วยถ่าน)</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200">
+                <th class="p-3.5 border-b border-slate-200 dark:border-slate-700 min-w-[165px]">ประเภท Device</th>
+                <th class="p-3.5 border-b border-slate-200 dark:border-slate-700 min-w-[200px]">FX3S</th>
+                <th class="p-3.5 border-b border-slate-200 dark:border-slate-700 min-w-[230px]">FX3G / FX3GC</th>
+                <th class="p-3.5 border-b border-slate-200 dark:border-slate-700 min-w-[250px]">FX3U / FX3UC</th>
+                <th class="p-3.5 border-b border-slate-200 dark:border-slate-700 min-w-[180px]">หมายเหตุสำคัญ</th>
+              </tr>
+            </thead>
+            <tbody id="deviceTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GUIDE & SPECIAL DEVICES ==================== -->
+    <section id="tab-guide" class="tab-panel hidden space-y-5">
+      <!-- 4 Programming Concept Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Prefix D & Suffix P -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-mono font-bold flex items-center justify-center">D / P</span>
+            <div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">การใช้คำนำหน้า D (32-bit) และคำต่อท้าย P (Pulse)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">โครงสร้างมาตรฐานของ Applied Instructions (บทที่ 6.5)</p>
+            </div>
+          </div>
+          <div class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">1. Prefix "D" = ข้อมูล 32-bit (Double Word)</div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                คำสั่งปกติทำงานแบบ <strong>16-bit</strong> (-32,768 ถึง +32,767) เมื่อเติม <code class="font-mono font-bold text-[#E60012] dark:text-red-400">D</code> ด้านหน้า เช่น <code class="font-mono font-semibold">DMOV</code>, <code class="font-mono font-semibold">DADD</code>, <code class="font-mono font-semibold">DDRVI</code> จะทำงานแบบ <strong>32-bit</strong> (-2,147,483,648 ถึง +2,147,483,647) โดยใช้รีจิสเตอร์ 2 ตัวติดกัน เช่น ระบุ <code class="font-mono">D0</code> จะใช้คู่ <code class="font-mono">[D1, D0]</code> (D1=บิตสูง, D0=บิตต่ำ)
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-emerald-600 dark:text-emerald-400 mb-1">2. Suffix "P" = ทำงานแบบ Pulse (ครั้งเดียวตอนขอบขาขึ้น)</div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                คำสั่งปกติทำงานซ้ำทุก Scan ขณะหน้าสัมผัส ON แต่เมื่อเติม <code class="font-mono font-bold text-emerald-600 dark:text-emerald-400">P</code> ด้านหลัง เช่น <code class="font-mono font-semibold">MOVP</code>, <code class="font-mono font-semibold">INCP</code>, <code class="font-mono font-semibold">DMOVP</code> จะทำงาน <strong>เพียง 1 ครั้ง</strong> เมื่อเงื่อนไขเปลี่ยนจาก OFF &rarr; ON (จำเป็นมากสำหรับ INC, DEC, ADD, SFWR, BMOV ไปยัง Flash)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Constants -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 font-mono font-bold flex items-center justify-center">K H E</span>
+            <div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">การระบุค่าคงที่ (Constants)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">เลขฐาน 10, ฐาน 16, ทศนิยม และข้อความ (บทที่ 5.2 - 5.3)</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="py-2.5 pr-3 font-mono font-bold text-[#E60012] dark:text-red-400 whitespace-nowrap">K (Decimal)</td>
+                  <td class="py-2.5 text-slate-700 dark:text-slate-300">จำนวนเต็มฐาน 10 เช่น <code class="font-mono">K100</code>, <code class="font-mono">K-500</code><br><span class="text-xs text-slate-500">16-bit: -32,768~32,767 | 32-bit: -2,147,483,648~2,147,483,647</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-mono font-bold text-sky-600 dark:text-sky-400 whitespace-nowrap">H (Hex)</td>
+                  <td class="py-2.5 text-slate-700 dark:text-slate-300">เลขฐาน 16 เช่น <code class="font-mono">H1A2B</code>, <code class="font-mono">HFFFF</code><br><span class="text-xs text-slate-500">16-bit: H0~HFFFF | 32-bit: H0~HFFFFFFFF</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-mono font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">E (Float)</td>
+                  <td class="py-2.5 text-slate-700 dark:text-slate-300">เลขทศนิยม 32-bit เช่น <code class="font-mono">E3.14159</code> หรือแบบยกกำลัง <code class="font-mono">E1.23+3</code></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-mono font-bold text-purple-600 dark:text-purple-400 whitespace-nowrap">"String"</td>
+                  <td class="py-2.5 text-slate-700 dark:text-slate-300">ข้อความ ASCII สูงสุด 32 ตัวอักษร เช่น <code class="font-mono">"FX3U"</code> (FX3U/3UC) ปิดท้ายด้วย NULL (<code class="font-mono">00H</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Kn & D.b -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 font-mono font-bold flex items-center justify-center">Kn / .b</span>
+            <div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">การจัดกลุ่มบิต (Kn) และการอ้างอิงบิตใน Word (D.b)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">เชื่อมโยงข้อมูลระหว่าง Bit Device และ Word Device (บทที่ 5.4 - 5.5)</p>
+            </div>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-slate-900 dark:text-white mb-1">จัดกลุ่มบิตเป็นตัวเลข: <code class="font-mono text-emerald-600 dark:text-emerald-400">KnX / KnY / KnM / KnS</code></div>
+              <p class="leading-relaxed">
+                <strong>1 Digit = 4 บิต</strong> (K1=4 บิต, K2=8 บิต, K3=12 บิต, K4=16 บิต, สูงสุด K8=32 บิต)<br/>
+                • ตัวอย่าง: <code class="font-mono">MOV K2X000 D0</code> อ่าน X000~X007 (8 บิต) เก็บใน D0<br/>
+                • ตัวอย่าง: <code class="font-mono">MOV D0 K4Y000</code> ส่งค่า 16 บิตจาก D0 ออก Y000~Y017
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-slate-900 dark:text-white mb-1">อ้างอิงบิตใน Data Register: <code class="font-mono text-sky-600 dark:text-sky-400">D[ ].b</code> <span class="text-[11px] px-1.5 py-0.5 rounded bg-red-100 dark:bg-red-950 text-[#E60012] dark:text-red-400">FX3U/3UC</span></div>
+              <p class="leading-relaxed">
+                ระบุเลขบิตฐาน 16 ตั้งแต่ <code class="font-mono">.0</code> ถึง <code class="font-mono">.F</code> ใช้เป็นหน้าสัมผัสหรือคอยล์ได้ทันที เช่น <code class="font-mono">LD D0.0</code>, <code class="font-mono">SET D10.F</code> (ไม่รองรับ Index V/Z)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Index V/Z & U\G -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 font-mono font-bold flex items-center justify-center">V / Z</span>
+            <div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Index Register (V, Z) และ Buffer Memory (U\G)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">การเลื่อนแอดเดรสและการเข้าถึงโมดูลเสริมโดยตรง (บทที่ 5.6 - 5.7)</p>
+            </div>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-purple-600 dark:text-purple-400 mb-1">Index Register: V0~V7 และ Z0~Z7</div>
+              <p class="leading-relaxed">
+                ใช้บวกเพิ่มเข้าไปในหมายเลข Device เพื่อวนลูปหรือทำตาราง:<br/>
+                • ฐาน 10: ถ้า <code class="font-mono">Z0 = 5</code> แล้ว <code class="font-mono">D100Z0</code> คือ <strong>D105</strong><br/>
+                • ฐาน 8 (X, Y): ถ้า <code class="font-mono">Z0 = 8</code> แล้ว <code class="font-mono">X000Z0</code> คือ <strong>X010</strong> (แปลงฐาน 8 ก่อนบวก)<br/>
+                • คำสั่ง 32-bit ใช้คู่ <code class="font-mono">[Vn, Zn]</code> โดยระบุที่ <code class="font-mono">Zn</code>
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-amber-600 dark:text-amber-400 mb-1">Buffer Memory ตรง: <code class="font-mono">U[unit]\G[bfm]</code> <span class="text-[11px] px-1.5 py-0.5 rounded bg-red-100 dark:bg-red-950 text-[#E60012] dark:text-red-400">FX3U/3UC</span></div>
+              <p class="leading-relaxed">
+                อ่าน/เขียนโมดูลเสริม (Unit 0~7, BFM 0~32766) ผ่านคำสั่ง <code class="font-mono">MOV</code> ได้โดยตรงไม่ต้องใช้ <code class="font-mono">FROM/TO</code> เช่น <code class="font-mono">MOV U0\G10 D0</code>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Devices M8000 & D8000 Table -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1 flex items-center gap-2">
+          <span class="w-2.5 h-6 rounded-full bg-emerald-500 inline-block"></span>
+          ตาราง Special Relay (M8000+) และ Special Register (D8000+) ที่ใช้บ่อย
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">อ้างอิงบทที่ 37 คู่มือ JY997D16601R</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Special M -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                <tr>
+                  <th class="px-3.5 py-2.5 font-mono w-28">Special M</th>
+                  <th class="px-3.5 py-2.5">หน้าที่ / การใช้งาน</th>
+                </tr>
+              </thead>
+              <tbody id="specialMTable" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+          <!-- Special D -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                <tr>
+                  <th class="px-3.5 py-2.5 font-mono w-28">Special D</th>
+                  <th class="px-3.5 py-2.5">หน้าที่ / การใช้งาน</th>
+                </tr>
+              </thead>
+              <tbody id="specialDTable" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4">
+      อ้างอิงข้อมูลจากคู่มือ Mitsubishi Electric MELSEC-F FX3S / FX3G / FX3GC / FX3U / FX3UC Programming Manual (JY997D16601R)
+    </div>
+  </footer>
+
+  <!-- ==================== DETAIL MODAL ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="animate-modal bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3 bg-slate-50 dark:bg-slate-900/95">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modalFnc" class="px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-[#E60012] text-white"></span>
+            <h2 id="modalMnemonic" class="font-mono font-bold text-2xl text-slate-900 dark:text-white tracking-tight"></h2>
+            <span id="modalCat" class="text-xs px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300"></span>
+          </div>
+          <p id="modalEn" class="text-sm font-medium text-indigo-600 dark:text-indigo-400 mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="modalStarBtn" type="button" title="บันทึก/ยกเลิกบุ๊กมาร์ก"
+            class="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 transition cursor-pointer text-lg leading-none"></button>
+          <button id="closeModalBtn" type="button" title="ปิดหน้าต่าง"
+            class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-5">
+        <!-- Model & Bit/Pulse Badges -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5" id="modalModels"></div>
+          <div class="flex flex-wrap items-center gap-1.5" id="modalFlags"></div>
+        </div>
+
+        <!-- SVG Ladder Diagram -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">ภาพจำลอง Ladder Diagram</div>
+          <div id="modalLadder" class="p-4 rounded-xl bg-slate-950 border border-slate-800 overflow-x-auto flex items-center justify-center min-h-[84px]"></div>
+        </div>
+
+        <!-- Thai Explanation -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">คำอธิบายการทำงาน</div>
+          <p id="modalTh" class="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-950/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800"></p>
+        </div>
+
+        <!-- Operands Table -->
+        <div id="modalOpsSection">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">รายละเอียด Operand</div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
+                <tr>
+                  <th class="px-3.5 py-2 w-24 font-mono">Operand</th>
+                  <th class="px-3.5 py-2">ความหมาย / ขอบเขตข้อมูล</th>
+                </tr>
+              </thead>
+              <tbody id="modalOpsBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Practical Example + Copy Button -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">ตัวอย่างการใช้งานจริง (IL / Mnemonic)</div>
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <code id="modalExample" class="font-mono text-sm sm:text-base font-semibold text-emerald-700 dark:text-emerald-400 break-all"></code>
+            <button id="copyExampleBtn" type="button"
+              class="shrink-0 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              คัดลอกคำสั่ง
+            </button>
+          </div>
+        </div>
+
+        <!-- Tips / Cautions Box -->
+        <div id="modalTipBox" class="hidden p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-relaxed">
+          <div class="font-bold text-amber-700 dark:text-amber-400 mb-1 flex items-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+            ข้อควรระวัง / ทิปส์การใช้งาน
+          </div>
+          <p id="modalTipText"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-sm font-semibold shadow-xl flex items-center gap-2 border border-slate-700 dark:border-emerald-500">
+      <svg class="w-4 h-4 text-emerald-400 dark:text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      <span id="toastMsg"></span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CATEGORIES (28 Categories matching JY997D16601R)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'c01', name: '1. Basic Instructions' },
+      { id: 'c02', name: '2. Step Ladder (STL/RET)' },
+      { id: 'c03', name: '3. Program Flow (FNC 00–09)' },
+      { id: 'c04', name: '4. Move & Compare (FNC 10–19)' },
+      { id: 'c05', name: '5. Arithmetic & Logic (FNC 20–29)' },
+      { id: 'c06', name: '6. Rotation & Shift (FNC 30–39)' },
+      { id: 'c07', name: '7. Data Operation (FNC 40–49)' },
+      { id: 'c08', name: '8. High-Speed Processing (FNC 50–59)' },
+      { id: 'c09', name: '9. Handy Instructions (FNC 60–69)' },
+      { id: 'c10', name: '10. External FX I/O (FNC 70–79)' },
+      { id: 'c11', name: '11. External FX Device (FNC 80–89)' },
+      { id: 'c12', name: '12. Data Transfer 2 (FNC 102–103)' },
+      { id: 'c13', name: '13. Floating Point (FNC 110–137)' },
+      { id: 'c14', name: '14. Data Operation 2 (FNC 140–149)' },
+      { id: 'c15', name: '15. Positioning Control (FNC 150–159)' },
+      { id: 'c16', name: '16. Real Time Clock (FNC 160–169)' },
+      { id: 'c17', name: '17. External Device (FNC 170–177)' },
+      { id: 'c18', name: '18. Others (FNC 182–189)' },
+      { id: 'c19', name: '19. Block Data Operation (FNC 192–199)' },
+      { id: 'c20', name: '20. Character String (FNC 200–209)' },
+      { id: 'c21', name: '21. Data Operation 3 (FNC 210–214)' },
+      { id: 'c22', name: '22. Data Comparison (FNC 224–246)' },
+      { id: 'c23', name: '23. Data Table (FNC 256–269)' },
+      { id: 'c24', name: '24. Inverter & MODBUS (FNC 270–276)' },
+      { id: 'c25', name: '25. Data Transfer 3 (FNC 278–279)' },
+      { id: 'c26', name: '26. High-Speed 2 (FNC 280)' },
+      { id: 'c27', name: '27. Ext. File Register (FNC 290–295)' },
+      { id: 'c28', name: '28. FX3U-CF-ADP (FNC 300–305)' }
+    ];
+    const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c.name]));
+
+    // =========================================================================
+    // 2. COMPLETE INSTRUCTION DATABASE (250 Instructions)
+    // Tuple: [cat, fnc, mnemonic, en, th, modelsMask, flags, ops, ex, ltype, tip?]
+    // modelsMask: 1=FX3S, 2=FX3G/3GC, 4=FX3U/3UC -> 7=All, 6=FX3G+FX3U, 4=FX3U only
+    // =========================================================================
+    const RAW_INSTRUCTIONS = [
+      // --- 1. Basic Instructions (29) ---
+      ['c01','Basic','LD','Load','หน้าสัมผัสปกติเปิด (NO) เชื่อมต่อเริ่มต้นที่เส้นไฟซ้าย (Bus line)',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'LD X000','contact_no','รองรับการระบุบิตในรีจิสเตอร์ (D.b) เฉพาะรุ่น FX3U/FX3UC'],
+      ['c01','Basic','LDI','Load Inverse','หน้าสัมผัสปกติปิด (NC) เชื่อมต่อเริ่มต้นที่เส้นไฟซ้าย',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'LDI X001','contact_nc'],
+      ['c01','Basic','LDP','Load Pulse','หน้าสัมผัสตรวจจับขอบขาขึ้น (OFF→ON) ทำงาน 1 Scan ที่เส้นไฟซ้าย',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'LDP X000','contact_p','หากใช้ซ้ำในลูป FOR-NEXT หรือ Subroutine ที่เรียกหลายครั้งต่อสแกน ขอบสัญญาณจะทำงานเฉพาะครั้งแรก'],
+      ['c01','Basic','LDF','Load Falling Pulse','หน้าสัมผัสตรวจจับขอบขาลง (ON→OFF) ทำงาน 1 Scan ที่เส้นไฟซ้าย',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'LDF X000','contact_f'],
+      ['c01','Basic','AND','AND','ต่อหน้าสัมผัสปกติเปิด (NO) แบบอนุกรมกับวงจรก่อนหน้า',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'AND X001','contact_no'],
+      ['c01','Basic','ANI','AND Inverse','ต่อหน้าสัมผัสปกติปิด (NC) แบบอนุกรมกับวงจรก่อนหน้า',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'ANI X002','contact_nc'],
+      ['c01','Basic','ANDP','AND Pulse','ต่อหน้าสัมผัสตรวจจับขอบขาขึ้น (OFF→ON) แบบอนุกรม',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'ANDP M0','contact_p'],
+      ['c01','Basic','ANDF','AND Falling Pulse','ต่อหน้าสัมผัสตรวจจับขอบขาลง (ON→OFF) แบบอนุกรม',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'ANDF M0','contact_f'],
+      ['c01','Basic','OR','OR','ต่อหน้าสัมผัสปกติเปิด (NO) แบบขนานกับหน้าสัมผัสก่อนหน้า',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'OR Y000','contact_no'],
+      ['c01','Basic','ORI','OR Inverse','ต่อหน้าสัมผัสปกติปิด (NC) แบบขนานกับหน้าสัมผัสก่อนหน้า',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'ORI X003','contact_nc'],
+      ['c01','Basic','ORP','OR Pulse','ต่อหน้าสัมผัสตรวจจับขอบขาขึ้น (OFF→ON) แบบขนาน',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'ORP X004','contact_p'],
+      ['c01','Basic','ORF','OR Falling Pulse','ต่อหน้าสัมผัสตรวจจับขอบขาลง (ON→OFF) แบบขนาน',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'ORF X004','contact_f'],
+      ['c01','Basic','ANB','AND Block','ต่อบล็อกวงจรขนานหลายชุดเข้าด้วยกันแบบอนุกรม',7,'B',[],'ANB','conn','ในโหมด Ladder ของ GX Works2 จะสร้าง ANB ให้อัตโนมัติ'],
+      ['c01','Basic','ORB','OR Block','ต่อบล็อกวงจรอนุกรมหลายชุดเข้าด้วยกันแบบขนาน',7,'B',[],'ORB','conn','ห้ามใช้ LD/LDI ต่อเนื่องเกิน 8 ครั้งก่อนปิดด้วย ORB/ANB'],
+      ['c01','Basic','MPS','Memory Point Store','เก็บผลลัพธ์ลอจิกปัจจุบันลงใน Stack เพื่อแตกสาขาเอาต์พุต (สูงสุด 11 ชั้น)',7,'B',[],'MPS','conn','จำนวน MPS กับ MPP ในวงจรต้องเท่ากันเสมอ'],
+      ['c01','Basic','MRD','Memory Read','อ่านผลลัพธ์ลอจิกที่เก็บไว้ใน Stack ออกมาใช้งานโดยไม่ลบข้อมูล',7,'B',[],'MRD','conn'],
+      ['c01','Basic','MPP','Memory POP','อ่านผลลัพธ์ลอจิกออกจาก Stack และลบข้อมูลชั้นบนสุด (ใช้กับสาขาสุดท้าย)',7,'B',[],'MPP','conn'],
+      ['c01','Basic','INV','Inverse','กลับสถานะผลลัพธ์ลอจิกก่อนหน้าทั้งหมด (ON เป็น OFF, OFF เป็น ON)',7,'B',[],'INV','conn','ไม่สามารถวางต่อจากเส้นไฟซ้ายโดยตรงได้ ต้องมีหน้าสัมผัสก่อนหน้า'],
+      ['c01','Basic','MEP','Pulse Conversion (Rising)','แปลงผลลัพธ์ลอจิกก่อนหน้าให้เป็นพัลส์ขอบขาขึ้น (1 Scan)',7,'B',[],'MEP','conn','สำหรับ FX3U/FX3UC รองรับตั้งแต่ Ver. 2.30 ขึ้นไป'],
+      ['c01','Basic','MEF','Pulse Conversion (Falling)','แปลงผลลัพธ์ลอจิกก่อนหน้าให้เป็นพัลส์ขอบขาลง (1 Scan)',7,'B',[],'MEF','conn','สำหรับ FX3U/FX3UC รองรับตั้งแต่ Ver. 2.30 ขึ้นไป'],
+      ['c01','Basic','OUT','Output Coil','ขับคอยล์เอาต์พุต รีเลย์ช่วย ไทเมอร์ หรือเคาน์เตอร์',7,'B',[['Dev','Y, M, S, T, C, D.b']],'OUT Y000 / OUT T0 K50','coil','หลีกเลี่ยงการใช้ OUT ซ้ำหมายเลขเดียวกัน (Double Coil) เพราะจะยึดผลลัพธ์ตัวล่างสุด'],
+      ['c01','Basic','SET','Set Latch ON','สั่งให้บิตอุปกรณ์ ON ค้างไว้ตลอดแม้เงื่อนไขหน้าคำสั่งจะ OFF แล้ว',7,'B',[['Dev','Y, M, S, D.b']],'SET Y000','coil_box','ใช้คู่กับ RST เพื่อสั่งปิด สามารถเขียน SET/RST ตัวเดียวกันหลายตำแหน่งได้'],
+      ['c01','Basic','RST','Reset OFF / Clear','สั่งให้บิตอุปกรณ์ OFF หรือล้างค่าปัจจุบันของ T, C, D, R, V, Z เป็น 0',7,'B',[['Dev','Y, M, S, T, C, D, R, V, Z']],'RST C0 / RST D0','coil_box','จำเป็นต้องใช้ RST เพื่อรีเซ็ต Counter และ Retentive Timer'],
+      ['c01','Basic','PLS','Rising Edge Pulse Coil','สั่งให้ Y หรือ M ทำงาน ON เพียง 1 Scan เมื่อเงื่อนไขเปลี่ยนจาก OFF→ON',7,'B',[['Dev','Y, M']],'PLS M0','coil_box'],
+      ['c01','Basic','PLF','Falling Edge Pulse Coil','สั่งให้ Y หรือ M ทำงาน ON เพียง 1 Scan เมื่อเงื่อนไขเปลี่ยนจาก ON→OFF',7,'B',[['Dev','Y, M']],'PLF M1','coil_box'],
+      ['c01','Basic','MC','Master Control','กำหนดจุดเริ่มต้นของบล็อกควบคุมหลัก (ซ้อนได้ 8 ระดับ N0~N7)',7,'B',[['N','ระดับ Nesting (N0~N7)'],['Dev','รีเลย์ควบคุม (Y, M)']],'MC N0 M100','box','เมื่อเงื่อนไข MC OFF คอยล์ OUT และ Timer ปกติจะดับ แต่ SET/RST และ Counter จะจำค่าเดิมไว้'],
+      ['c01','Basic','MCR','Master Control Reset','กำหนดจุดสิ้นสุดของบล็อก Master Control เพื่อคืนเส้นไฟหลัก',7,'B',[['N','ระดับ Nesting ที่ปิด (N0~N7)']],'MCR N0','rail','ต้องปิดระดับจากชั้นในสุดออกนอกสุด (เช่น MCR N2 → MCR N1 → MCR N0)'],
+      ['c01','Basic','NOP','No Operation','คำสั่งว่าง ไม่ดำเนินการใดๆ ใช้เว้นสเต็ปหรือลบคำสั่งเดิม',7,'B',[],'NOP','rail'],
+      ['c01','Basic','END','Program End','จบโปรแกรมหลัก ทำการรีเฟรช I/O รีเซ็ต WDT และวนกลับไปสเต็ป 0',7,'B',[],'END','rail'],
+
+      // --- 2. Step Ladder (2) ---
+      ['c02','STL','STL','Step Ladder','เริ่มต้นขั้นตอนการทำงานแบบ Step Ladder / SFC ด้วย State Relay (S)',7,'B',[['S','State Relay (S0~S4095)']],'STL S20','rail','ห้ามใช้ STL ใน Subroutine หรือ Interrupt Program และห้ามวาง Pointer P หลัง STL ทันที'],
+      ['c02','STL','RET','Step Ladder Return','สิ้นสุดบล็อก Step Ladder และกลับสู่โหมด Ladder ปกติ',7,'B',[],'RET','rail','ต้องใส่ RET ปิดท้ายทุกครั้งหลังจบวงจร Step Ladder'],
+
+      // --- 3. Program Flow FNC 00–09 (10) ---
+      ['c03','FNC 00','CJ','Conditional Jump','กระโดดข้ามโปรแกรมไปยังป้าย Label (P) ที่ระบุเมื่อเงื่อนไขเป็น ON (P63 กระโดดไป END)',7,'16P',[['Pn','Pointer ปลายทาง (P0~P4095)']],'CJ P10','box','เอาต์พุตที่ถูกกระโดดข้ามจะคงสถานะเดิมไว้ ห้ามสร้างป้าย Label ชื่อ P63'],
+      ['c03','FNC 01','CALL','Call Subroutine','เรียกใช้งานโปรแกรมย่อย (Subroutine) หลังคำสั่ง FEND ซ้อนได้สูงสุด 5 ชั้น',7,'16P',[['Pn','Pointer โปรแกรมย่อย']],'CALL P20','box','ห้ามใช้ Timer ทั่วไปใน Subroutine ให้ใช้ T192~T199 แทน (FX3G/FX3U)'],
+      ['c03','FNC 02','SRET','Subroutine Return','จบโปรแกรมย่อยและกลับไปยังสเต็ปถัดจากคำสั่ง CALL ในโปรแกรมหลัก',7,'IND',[],'SRET','rail'],
+      ['c03','FNC 03','IRET','Interrupt Return','จบโปรแกรมอินเทอร์รัปต์และกลับไปยังจุดที่หยุดค้างไว้ในโปรแกรมหลัก',7,'IND',[],'IRET','rail'],
+      ['c03','FNC 04','EI','Enable Interrupt','อนุญาตให้ระบบรับสัญญาณอินเทอร์รัปต์ (Input, Timer, Counter Interrupt)',7,'IND',[],'EI','rail','ค่าเริ่มต้นของ PLC จะปิดอินเทอร์รัปต์ไว้ ต้องใส่ EI ในโปรแกรมหลักเพื่อเปิดใช้งาน'],
+      ['c03','FNC 05','DI','Disable Interrupt','ระงับการรับสัญญาณอินเทอร์รัปต์ชั่วคราวจนกว่าจะถึงคำสั่ง EI',7,'IND',[],'DI','rail'],
+      ['c03','FNC 06','FEND','Main Routine Program End','จบส่วนโปรแกรมหลัก (ต้องวางก่อนโปรแกรมย่อย CALL และอินเทอร์รัปต์ I)',7,'IND',[],'FEND','rail'],
+      ['c03','FNC 07','WDT','Watchdog Timer Refresh','รีเฟรช Watchdog Timer กลางโปรแกรมเพื่อป้องกัน Error เมื่อ Scan Time ยาวเกิน D8000',7,'16P',[],'WDT','box','นิยมวางในลูป FOR-NEXT ที่วนหลายรอบ หรือก่อน/หลังคำสั่งเขียน Flash Memory'],
+      ['c03','FNC 08','FOR','Start a FOR/NEXT Loop','เริ่มต้นการวนซ้ำ (Loop) ตามจำนวนรอบที่กำหนด (ซ้อนได้สูงสุด 5 ชั้น)',7,'16',[['S','จำนวนรอบ (K1~K32767)']],'FOR K10','rail','ระวัง Scan Time เกิน Watchdog Timer (200ms) หากวนรอบจำนวนมาก'],
+      ['c03','FNC 09','NEXT','End a FOR/NEXT Loop','สิ้นสุดขอบเขตการวนซ้ำของคำสั่ง FOR',7,'IND',[],'NEXT','rail'],
+
+      // --- 4. Move & Compare FNC 10–19 (10) ---
+      ['c04','FNC 10','CMP','Compare','เปรียบเทียบค่า S1 กับ S2 แล้วส่งผลออก 3 บิตต่อเนื่อง (D: S1>S2, D+1: S1=S2, D+2: S1<S2)',7,'16/32P',[['S1','ค่าเปรียบเทียบที่ 1'],['S2','ค่าเปรียบเทียบที่ 2'],['D','บิตเริ่มต้นเก็บผลลัพธ์ (ใช้ 3 บิต)']],'CMP K100 C0 M0','box','เมื่อเงื่อนไขหน้า CMP เป็น OFF บิตผลลัพธ์ทั้ง 3 ตัวจะยังคงจำสถานะเดิมไว้'],
+      ['c04','FNC 11','ZCP','Zone Compare','เปรียบเทียบค่า S กับช่วง [S1..S2] ส่งผลออก 3 บิต (D: S<S1, D+1: ในช่วง, D+2: S>S2)',7,'16/32P',[['S1','ค่าขอบเขตล่าง'],['S2','ค่าขอบเขตบน'],['S','ค่าที่ต้องการตรวจ'],['D','บิตเริ่มต้นเก็บผลลัพธ์ (ใช้ 3 บิต)']],'ZCP K100 K200 D0 M10','box','ต้องกำหนดค่า S1 ≤ S2 เสมอ'],
+      ['c04','FNC 12','MOV','Move','คัดลอก/ย้ายข้อมูลจากต้นทาง S ไปยังปลายทาง D (ข้อมูลต้นทางไม่เปลี่ยน)',7,'16/32P',[['S','ข้อมูลหรือรีจิสเตอร์ต้นทาง'],['D','รีจิสเตอร์ปลายทาง']],'MOVP K100 D0','box','หากย้ายค่า 32-bit หรือค่าจาก C200~C255 ต้องใช้ DMOV เสมอ'],
+      ['c04','FNC 13','SMOV','Shift Move','คัดลอกและเลื่อนตำแหน่งหลักตัวเลขฐาน 10 (BCD) หรือทีละ 4 บิต (เมื่อ M8168=ON)',7,'16P',[['S','ข้อมูลต้นทาง'],['m1','หลักเริ่มต้นต้นทาง (1~4)'],['m2','จำนวนหลักที่ย้าย'],['D','ข้อมูลปลายทาง'],['n','หลักเริ่มต้นปลายทาง']],'SMOV D0 K4 K2 D10 K3','box'],
+      ['c04','FNC 14','CML','Complement','กลับค่าทุกบิตของข้อมูลต้นทาง (0↔1) แล้วส่งไปยังปลายทาง D',7,'16/32P',[['S','ข้อมูลต้นทาง'],['D','ปลายทางเก็บค่ากลับบิต']],'CML K1X000 K1Y000','box'],
+      ['c04','FNC 15','BMOV','Block Move','ย้ายข้อมูลเป็นชุดต่อเนื่อง n ตัว จาก S ไปยัง D พร้อมกัน (รองรับ File Register)',7,'16P',[['S','จุดเริ่มต้นต้นทาง'],['D','จุดเริ่มต้นปลายทาง'],['n','จำนวนจุดที่ย้าย (1~512)']],'BMOVP D0 D100 K10','box','เมื่อเขียนไปยัง File Register (D1000+) ต้องใช้แบบ Pulse (BMOVP) เพื่อถนอมอายุ EEPROM/Flash'],
+      ['c04','FNC 16','FMOV','Fill Move','คัดลอกข้อมูลตัวเดียวจาก S ไปเติมลงในปลายทางต่อเนื่อง n ตัว (นิยมใช้เคลียร์ค่าเป็น 0)',7,'16/32P',[['S','ค่าหรือข้อมูลต้นทาง'],['D','จุดเริ่มต้นปลายทาง'],['n','จำนวนจุดที่เติม (1~512)']],'FMOVP K0 D100 K50','box'],
+      ['c04','FNC 17','XCH','Exchange','สลับค่าระหว่างรีจิสเตอร์ D1 และ D2 (หาก M8160=ON จะสลับ Byte สูง/ต่ำในตัวเดียวกัน)',4,'16/32P',[['D1','รีจิสเตอร์ที่ 1'],['D2','รีจิสเตอร์ที่ 2']],'XCHP D10 D20','box','ควรใช้แบบ Pulse (XCHP) มิฉะนั้นค่าจะสลับไปมาทุก Scan'],
+      ['c04','FNC 18','BCD','Conversion to BCD','แปลงเลขฐานสอง (BIN) เป็นรหัส BCD (0~9999 / 32-bit: 0~99999999) เพื่อแสดงผล 7-Segment',7,'16/32P',[['S','ข้อมูล BIN ต้นทาง'],['D','ปลายทางเก็บค่า BCD']],'BCD D0 K4Y000','box','หากค่า S อยู่นอกช่วง 0~9999 (16-bit) จะเกิด Operation Error (M8067)'],
+      ['c04','FNC 19','BIN','Conversion to Binary','แปลงรหัส BCD (เช่นจากสวิตช์ตัวเลข) เป็นเลขฐานสอง (BIN) เพื่อใช้คำนวณใน PLC',7,'16/32P',[['S','ข้อมูล BCD ต้นทาง'],['D','ปลายทางเก็บค่า BIN']],'BIN K4X000 D0','box'],
+
+      // --- 5. Arithmetic & Logic FNC 20–29 (10) ---
+      ['c05','FNC 20','ADD','Addition','บวกเลขจำนวนเต็มแบบมีเครื่องหมาย: S1 + S2 → D (ส่งผลต่อ M8020~M8022)',7,'16/32P',[['S1','ตัวตั้ง'],['S2','ตัวบวก'],['D','เก็บผลบวก']],'ADDP D0 D2 D4','box','หากใช้รีจิสเตอร์ต้นทางและปลายทางตัวเดียวกัน (เช่น ADD D0 K1 D0) ควรใช้ ADDP'],
+      ['c05','FNC 21','SUB','Subtraction','ลบเลขจำนวนเต็มแบบมีเครื่องหมาย: S1 - S2 → D',7,'16/32P',[['S1','ตัวตั้ง'],['S2','ตัวลบ'],['D','เก็บผลลบ']],'SUBP D10 K5 D12','box'],
+      ['c05','FNC 22','MUL','Multiplication','คูณเลขจำนวนเต็ม: S1 × S2 → D (ผลลัพธ์ 16-bit ใช้ 2 Word [D+1,D], 32-bit ใช้ 4 Word)',7,'16/32P',[['S1','ตัวตั้งคูณ'],['S2','ตัวคูณ'],['D','จุดเริ่มต้นเก็บผลคูณ']],'MUL D0 K10 D10','box','ระวัง! MUL 16-bit จะจองพื้นที่ปลายทาง 2 Word (D และ D+1) ห้ามนำ D+1 ไปใช้ซ้ำ'],
+      ['c05','FNC 23','DIV','Division','หารเลขจำนวนเต็ม: S1 ÷ S2 → D เก็บผลหาร, D+1 เก็บเศษ (ห้ามตัวหารเป็น 0)',7,'16/32P',[['S1','ตัวตั้งหาร'],['S2','ตัวหาร'],['D','D=ผลหาร, D+1=เศษ']],'DIV D0 K3 D10','box','หากตัวหาร S2 เป็น 0 จะเกิด Operation Error (M8067) และไม่ประมวลผล'],
+      ['c05','FNC 24','INC','Increment','เพิ่มค่าในรีจิสเตอร์ D ขึ้นทีละ 1 (D + 1 → D) ควรใช้แบบ Pulse (INCP)',7,'16/32P',[['D','รีจิสเตอร์ที่ต้องการบวกเพิ่ม 1']],'INCP D0','box','ไม่ส่งผลต่อ Flag M8020~M8022 และเมื่อเกิน +32767 จะวนกลับเป็น -32768'],
+      ['c05','FNC 25','DEC','Decrement','ลดค่าในรีจิสเตอร์ D ลงทีละ 1 (D - 1 → D) ควรใช้แบบ Pulse (DECP)',7,'16/32P',[['D','รีจิสเตอร์ที่ต้องการลบออก 1']],'DECP D0','box','ไม่ส่งผลต่อ Flag M8020~M8022 และเมื่อต่ำกว่า -32768 จะวนกลับเป็น +32767'],
+      ['c05','FNC 26','WAND','Logical Word AND','ดำเนินการลอจิก AND ทีละบิตระหว่าง S1 กับ S2 แล้วเก็บที่ D (ใช้ทำ Bit Mask)',7,'16/32P',[['S1','ข้อมูลที่ 1'],['S2','ข้อมูลที่ 2'],['D','ผลลัพธ์ AND']],'WAND D0 H00FF D10','box'],
+      ['c05','FNC 27','WOR','Logical Word OR','ดำเนินการลอจิก OR ทีละบิตระหว่าง S1 กับ S2 แล้วเก็บที่ D',7,'16/32P',[['S1','ข้อมูลที่ 1'],['S2','ข้อมูลที่ 2'],['D','ผลลัพธ์ OR']],'WOR D0 H000F D10','box'],
+      ['c05','FNC 28','WXOR','Logical Exclusive OR','ดำเนินการลอจิก XOR ทีละบิตระหว่าง S1 กับ S2 แล้วเก็บที่ D',7,'16/32P',[['S1','ข้อมูลที่ 1'],['S2','ข้อมูลที่ 2'],['D','ผลลัพธ์ XOR']],'WXOR D0 D2 D10','box'],
+      ['c05','FNC 29','NEG','Negation','กลับเครื่องหมายบวก/ลบของข้อมูลใน D ด้วยวิธี 2\'s Complement (กลับบิตแล้วบวก 1)',4,'16/32P',[['D','รีจิสเตอร์ที่ต้องการกลับเครื่องหมาย']],'NEGP D10','box','ใช้หาค่าสัมบูรณ์ของเลขติดลบได้โดยตรวจสอบบิต sign (b15/b31) ก่อนสั่ง NEGP'],
+
+      // --- 6. Rotation & Shift FNC 30–39 (10) ---
+      ['c06','FNC 30','ROR','Rotation Right','หมุนบิตใน D ไปทางขวาทีละ n บิตแบบวนรอบ (บิตสุดท้ายถูกคัดลอกไปที่ M8022)',7,'16/32P',[['D','รีจิสเตอร์ที่จะหมุน'],['n','จำนวนบิต (1~16 / 32)']],'RORP D0 K4','box','ควรใช้แบบ Pulse (RORP) เพื่อไม่ให้หมุนซ้ำทุก Scan'],
+      ['c06','FNC 31','ROL','Rotation Left','หมุนบิตใน D ไปทางซ้ายทีละ n บิตแบบวนรอบ (บิตสุดท้ายถูกคัดลอกไปที่ M8022)',7,'16/32P',[['D','รีจิสเตอร์ที่จะหมุน'],['n','จำนวนบิต (1~16 / 32)']],'ROLP D0 K4','box'],
+      ['c06','FNC 32','RCR','Rotation Right with Carry','หมุนบิตใน D ไปทางขวา n บิตโดยรวม Carry Flag (M8022) เข้าในวงหมุนด้วย',4,'16/32P',[['D','รีจิสเตอร์ที่จะหมุน'],['n','จำนวนบิต']],'RCRP D0 K1','box'],
+      ['c06','FNC 33','RCL','Rotation Left with Carry','หมุนบิตใน D ไปทางซ้าย n บิตโดยรวม Carry Flag (M8022) เข้าในวงหมุนด้วย',4,'16/32P',[['D','รีจิสเตอร์ที่จะหมุน'],['n','จำนวนบิต']],'RCLP D0 K1','box'],
+      ['c06','FNC 34','SFTR','Bit Shift Right','เลื่อนข้อมูลบิตไปทางขวาในชุดบิตความยาว n1 ทีละ n2 บิต โดยนำบิตใหม่จาก S เข้าด้านซ้าย',7,'16P',[['S','บิตข้อมูลเข้าใหม่'],['D','บิตเริ่มต้นชุดเลื่อน'],['n1','ความยาวทั้งหมด (≤1024)'],['n2','จำนวนบิตที่เลื่อน']],'SFTRP X000 M0 K16 K1','box'],
+      ['c06','FNC 35','SFTL','Bit Shift Left','เลื่อนข้อมูลบิตไปทางซ้ายในชุดบิตความยาว n1 ทีละ n2 บิต (นิยมใช้ติดตามชิ้นงานบนสายพาน)',7,'16P',[['S','บิตข้อมูลเข้าใหม่'],['D','บิตเริ่มต้นชุดเลื่อน'],['n1','ความยาวทั้งหมด (≤1024)'],['n2','จำนวนบิตที่เลื่อน']],'SFTLP X000 M0 K16 K1','box','นิยมใช้ในงาน Conveyor Tracking โดยให้ S เป็นเซนเซอร์ตรวจจับชิ้นงาน และทริกเกอร์ด้วยพัลส์สายพาน'],
+      ['c06','FNC 36','WSFR','Word Shift Right','เลื่อนข้อมูล Word ไปทางขวาในตารางความยาว n1 ทีละ n2 Word โดยรับค่าใหม่จาก S',7,'16P',[['S','Word ข้อมูลเข้าใหม่'],['D','Word เริ่มต้นตาราง'],['n1','ความยาวตาราง (≤512)'],['n2','จำนวน Word ที่เลื่อน']],'WSFRP D0 D10 K10 K1','box'],
+      ['c06','FNC 37','WSFL','Word Shift Left','เลื่อนข้อมูล Word ไปทางซ้ายในตารางความยาว n1 ทีละ n2 Word โดยรับค่าใหม่จาก S',7,'16P',[['S','Word ข้อมูลเข้าใหม่'],['D','Word เริ่มต้นตาราง'],['n1','ความยาวตาราง (≤512)'],['n2','จำนวน Word ที่เลื่อน']],'WSFLP D0 D10 K10 K1','box'],
+      ['c06','FNC 38','SFWR','Shift Write (FIFO/FILO)','เขียนข้อมูลจาก S ต่อท้ายตารางคิว D (D เก็บจำนวนข้อมูล/Pointer, D+1 ถึง D+n-1 เก็บข้อมูล)',7,'16P',[['S','ข้อมูลที่ต้องการบันทึก'],['D','หัวตาราง (D=Pointer)'],['n','ขนาดตารางรวม Pointer (2~512)']],'SFWRP D0 D100 K20','box','เมื่อคิวเต็ม (Pointer ≥ n-1) จะตั้ง Carry Flag M8022=ON และไม่เขียนข้อมูลเพิ่ม'],
+      ['c06','FNC 39','SFRD','Shift Read (FIFO)','อ่านข้อมูลตัวแรกสุด (D+1) ออกจากคิว FIFO ไปเก็บที่ D แล้วเลื่อนคิวที่เหลือขึ้นมาพร้อมลด Pointer',7,'16P',[['S','หัวตาราง FIFO (S=Pointer)'],['D','รีจิสเตอร์รับข้อมูลที่อ่าน'],['n','ขนาดตารางรวม Pointer (2~512)']],'SFRDP D100 D20 K20','box','เมื่ออ่านจน Pointer เป็น 0 จะตั้ง Zero Flag M8020=ON'],
+
+      // --- 7. Data Operation FNC 40–49 (10) ---
+      ['c07','FNC 40','ZRST','Zone Reset','รีเซ็ตอุปกรณ์ประเภทเดียวกันทั้งหมดตั้งแต่ D1 ถึง D2 พร้อมกันในคำสั่งเดียว',7,'16P',[['D1','อุปกรณ์เริ่มต้น'],['D2','อุปกรณ์สิ้นสุด (D1≤D2)']],'ZRSTP M0 M99 / ZRST D0 D50','box','D1 และ D2 ต้องเป็นอุปกรณ์ชนิดเดียวกัน ห้ามคละ Counter 16-bit (C0~C199) กับ 32-bit (C200~C255)'],
+      ['c07','FNC 41','DECO','Decode','ถอดรหัสตัวเลขใน S (n บิต) ไปสั่ง ON บิตปลายทาง 1 บิตจากทั้งหมด 2^n บิต',7,'16P',[['S','ตัวเลขต้นทาง'],['D','ปลายทาง (Bit หรือ Word)'],['n','จำนวนบิต (Bit:1~8, Word:1~4)']],'DECO D0 M0 K4','box'],
+      ['c07','FNC 42','ENCO','Encode','เข้ารหัสตำแหน่งบิตที่ ON สูงสุดในกลุ่ม S (2^n บิต) ออกมาเป็นตัวเลขเก็บที่ D',7,'16P',[['S','กลุ่มบิตหรือ Word ต้นทาง'],['D','รีจิสเตอร์เก็บเลขตำแหน่ง'],['n','ขนาดผลลัพธ์ (1~8 บิต)']],'ENCO M0 D0 K4','box','หากมีบิต ON พร้อมกันหลายบิต จะเข้ารหัสเฉพาะบิตที่อยู่ตำแหน่งสูงสุด (MSB)'],
+      ['c07','FNC 43','SUM','Sum of Active Bits','นับจำนวนบิตที่มีสถานะเป็น 1 (ON) ภายในข้อมูล S แล้วเก็บผลรวมไว้ที่ D',7,'16/32P',[['S','ข้อมูลที่ต้องการนับบิต ON'],['D','เก็บจำนวนบิตที่ ON']],'SUM D0 D10','box'],
+      ['c07','FNC 44','BON','Check Specified Bit Status','ตรวจสอบสถานะบิตตำแหน่งที่ n ของข้อมูล S แล้วส่งผล ON/OFF ออกไปยังบิต D',7,'16/32P',[['S','ข้อมูล Word ที่ตรวจสอบ'],['D','บิตแสดงผล ON/OFF'],['n','ตำแหน่งบิต (0~15 / 0~31)']],'BON D0 M0 K5','box'],
+      ['c07','FNC 45','MEAN','Mean','คำนวณค่าเฉลี่ยของข้อมูลต่อเนื่อง n ตัวตั้งแต่ S เป็นต้นไป แล้วเก็บผลที่ D (ตัดเศษทิ้ง)',7,'16/32P',[['S','จุดเริ่มต้นชุดข้อมูล'],['D','เก็บค่าเฉลี่ย'],['n','จำนวนข้อมูล (1~64)']],'MEAN D0 D100 K10','box'],
+      ['c07','FNC 46','ANS','Timed Annunciator Set','ตั้งเวลาตรวจสอบความผิดปกติ หากเงื่อนไข ON นานเกิน m×100ms จะสั่ง SET Annunciator S900~S999',6,'16',[['S','ไทเมอร์ตรวจจับ (T0~T199)'],['m','เวลาหน่วง (×100ms)'],['D','Annunciator (S900~S999)']],'ANS T0 K20 S900','box','ต้องเปิดใช้งาน M8049=ON เพื่อให้ระบบเก็บหมายเลข Alarm ต่ำสุดลง D8049 และสั่ง M8048=ON'],
+      ['c07','FNC 47','ANR','Annunciator Reset','รีเซ็ต Annunciator (S900~S999) ที่กำลัง ON อยู่ โดยรีเซ็ตตัวที่หมายเลขต่ำสุดทีละตัว',6,'16P',[],'ANRP','box'],
+      ['c07','FNC 48','SQR','Square Root','หารากที่สอง (Square Root) ของเลขจำนวนเต็มบวก S แล้วเก็บผลจำนวนเต็มไว้ที่ D',4,'16/32P',[['S','ค่าต้นทาง (≥0)'],['D','เก็บค่ารากที่สอง']],'SQR D0 D10','box','ตัดเศษทศนิยมทิ้ง (หากต้องการทศนิยมให้ใช้ DESQR FNC 127)'],
+      ['c07','FNC 49','FLT','Conversion to Floating Point','แปลงเลขจำนวนเต็ม BIN (16/32-bit) เป็นเลขทศนิยม Floating Point 32-bit เก็บที่ [D+1, D]',7,'16/32P',[['S','เลขจำนวนเต็ม BIN'],['D','เก็บค่าทศนิยม 32-bit']],'FLT D0 D10','box','ใช้เตรียมข้อมูลก่อนเข้าสู่คำสั่งคำนวณทศนิยม FNC 110~137'],
+
+      // --- 8. High-Speed Processing FNC 50–59 (10) ---
+      ['c08','FNC 50','REF','Refresh','อัปเดตสถานะ Input (X) หรือ Output (Y) จริงทันทีกลางโปรแกรมโดยไม่ต้องรอคำสั่ง END',7,'16P',[['D','X หรือ Y ที่ลงท้ายด้วย 0'],['n','จำนวนจุด (พหุคูณของ 8)']],'REF X000 K8 / REF Y000 K16','box','หมายเลข D ต้องลงท้ายด้วย 0 (เช่น X000, Y010) และ n ต้องเป็นพหุคูณของ 8 (8, 16, 24...)'],
+      ['c08','FNC 51','REFF','Refresh and Filter Adjust','ปรับค่าดิจิทัลฟิลเตอร์ของอินพุต X000~X017 (0~60ms) พร้อมรีเฟรชค่าอินพุตทันที',4,'16P',[['n','ค่าฟิลเตอร์ (K0~K60 ms)']],'REFF K5','box'],
+      ['c08','FNC 52','MTR','Input Matrix','อ่านสวิตช์แบบเมทริกซ์ 8 อินพุต × n เอาต์พุต (สูงสุด 64 จุด) ใช้ได้ 1 ครั้งต่อโปรแกรม',7,'16',[['S','อินพุตเริ่มต้น 8 จุด'],['D1','เอาต์พุตสแกน n จุด'],['D2','บิตปลายทางเก็บสถานะ'],['n','จำนวนคอลัมน์ (2~8)']],'MTR X020 Y020 M30 K4','box','ต้องใช้ PLC รุ่น Transistor Output และต่อไดโอดป้องกันไฟย้อนที่สวิตช์ทุกตัว'],
+      ['c08','FNC 53','HSCS','High-Speed Counter Set','เปรียบเทียบค่า High-Speed Counter (C235~C255) ทันทีเมื่อตรงกับ S1 จะสั่ง SET D แบบ Interrupt',7,'32',[['S1','ค่าที่ต้องการเปรียบเทียบ'],['S2','High-Speed Counter'],['D','เอาต์พุตหรือ Interrupt (I010~I060)']],'DHSCS K1000 C235 Y000','box','ใช้รูปแบบ 32-bit (DHSCS) เสมอ สามารถสั่งกระโดดไป Counter Interrupt I010~I060 ได้ (FX3U)'],
+      ['c08','FNC 54','HSCR','High-Speed Counter Reset','เปรียบเทียบค่า High-Speed Counter ทันทีเมื่อตรงกับ S1 จะสั่ง RST D (หรือรีเซ็ตตัวมันเอง)',7,'32',[['S1','ค่าที่ต้องการเปรียบเทียบ'],['S2','High-Speed Counter'],['D','บิตหรือ Counter ที่รีเซ็ต']],'DHSCR K2000 C235 C235','box','หากระบุ D เป็น Counter ตัวเดียวกับ S2 จะทำ Self-Reset ทันทีเมื่อนับถึงเป้า'],
+      ['c08','FNC 55','HSZ','High-Speed Counter Zone Compare','เปรียบเทียบช่วงค่า [S1..S2] กับ High-Speed Counter ส่งผลออก 3 บิตแบบ Interrupt ทันที',7,'32',[['S1','ขอบเขตล่าง'],['S2','ขอบเขตบน'],['S','High-Speed Counter'],['D','บิตเริ่มต้นแสดงผล (3 บิต)']],'DHSZ K1000 K2000 C251 Y000','box'],
+      ['c08','FNC 56','SPD','Speed Detection','นับจำนวนพัลส์ที่อินพุต S1 ภายในช่วงเวลา S2 (ms) เพื่อคำนวณความเร็วรอบ (RPM)',7,'16/32',[['S1','อินพุตความเร็วสูง (X0~X7)'],['S2','ช่วงเวลาตรวจจับ (ms)'],['D','D=ค่านับ, D+1=ปัจจุบัน, D+2=เวลาเหลือ']],'SPD X000 K1000 D0','box','สูตรคำนวณความเร็วรอบ: RPM = (D × 60 × 1000) ÷ (พัลส์ต่อรอบ × S2)'],
+      ['c08','FNC 57','PLSY','Pulse Y Output','ส่งสัญญาณพัลส์ความถี่ S1 (Hz) ตามจำนวน S2 พัลส์ ออกทางเอาต์พุตทรานซิสเตอร์ Y000/Y001',7,'16/32',[['S1','ความถี่ (Hz)'],['S2','จำนวนพัลส์ (0=ส่งต่อเนื่อง)'],['D','เอาต์พุต (Y000, Y001)']],'DPLSY K10000 K50000 Y000','box','ใช้ได้เฉพาะรุ่น Transistor Output (สูงสุด 100kHz บนเมนยูนิต) เมื่อส่งครบ M8029 จะ ON'],
+      ['c08','FNC 58','PWM','Pulse Width Modulation','สร้างสัญญาณพัลส์แบบปรับความกว้าง ON ได้ (Pulse Width = S1 ms, คาบเวลา = S2 ms)',7,'16',[['S1','เวลา ON (0~32767 ms)'],['S2','คาบเวลาทั้งหมด (1~32767 ms)'],['D','เอาต์พุตทรานซิสเตอร์ (Y0~Y3)']],'PWM D0 K100 Y000','box','ต้องกำหนดค่า S1 ≤ S2 เสมอ และห้ามใช้กับรุ่น Relay Output'],
+      ['c08','FNC 59','PLSR','Acceleration/Deceleration Pulse','ส่งพัลส์พร้อมระบบเร่ง/ลดความเร็วแบบสี่เหลี่ยมคางหมู (Ramp) ออกที่ Y000/Y001',7,'16/32',[['S1','ความถี่สูงสุด (Hz)'],['S2','จำนวนพัลส์ทั้งหมด'],['S3','เวลาเร่ง/ลด (50~5000ms)'],['D','เอาต์พุต (Y000, Y001)']],'DPLSR K20000 K100000 K200 Y000','box','ห้ามรันคำสั่ง Pulse/Positioning สองคำสั่งพร้อมกันบนเอาต์พุต Y ตัวเดียวกัน'],
+
+      // --- 9. Handy Instructions FNC 60–69 (10) ---
+      ['c09','FNC 60','IST','Initial State','จัดการโหมดการทำงานอัตโนมัติ (Manual, Zero Return, Step, Cycle, Auto) สำหรับโปรแกรม SFC/STL',7,'16',[['S','อินพุตเลือกโหมด 8 จุดต่อเนื่อง'],['D1','State ต่ำสุดโหมด Auto'],['D2','State สูงสุดโหมด Auto']],'IST X020 S20 S50','box','ใช้ได้เพียง 1 ครั้งต่อโปรแกรม และต้องวางก่อนวงจร STL ทั้งหมด'],
+      ['c09','FNC 61','SER','Search a Data Stack','ค้นหาข้อมูล S2 ในตาราง S1 ความยาว n รายงานจำนวนที่พบ ตำแหน่งแรก/สุดท้าย และตำแหน่งค่าต่ำสุด/สูงสุด',7,'16/32P',[['S1','หัวตารางข้อมูล'],['S2','ค่าที่ต้องการค้นหา'],['D','เก็บผลลัพธ์ 5 จุด (D~D+4)'],['n','ขนาดตาราง']],'SER D0 K100 D100 K20','box','ผลลัพธ์ 16-bit ใช้ 5 Word (D~D+4), 32-bit ใช้ 10 Word'],
+      ['c09','FNC 62','ABSD','Absolute Drum Sequencer','สร้างรูปแบบเอาต์พุตหลายช่อง (Cam Switch) ตามค่าปัจจุบันของเคาน์เตอร์ S2 เทียบตารางจุด ON/OFF',7,'16/32',[['S1','หัวตารางจุด ON/OFF'],['S2','เคาน์เตอร์อ้างอิง'],['D','บิตเอาต์พุตเริ่มต้น'],['n','จำนวนเอาต์พุต (1~64)']],'ABSD D100 C0 Y000 K8','box'],
+      ['c09','FNC 63','INCD','Incremental Drum Sequencer','ควบคุมลำดับเอาต์พุตทีละขั้นตามค่าที่ตั้งในตาราง เมื่อครบแต่ละขั้นจะรีเซ็ตเคาน์เตอร์และเลื่อนไปขั้นถัดไป',7,'16',[['S1','หัวตารางค่าตั้งแต่ละขั้น'],['S2','เคาน์เตอร์เริ่มต้น (ใช้ 2 ตัว)'],['D','บิตเอาต์พุตเริ่มต้น'],['n','จำนวนขั้น (1~64)']],'INCD D100 C0 M0 K4','box'],
+      ['c09','FNC 64','TTMR','Teaching Timer','วัดระยะเวลาการกดสวิตช์หน้าคำสั่ง (วินาที) คูณตัวคูณ 10^n เพื่อนำค่าไปตั้งเวลา Timer',4,'16',[['D','D=เวลาที่สอนได้, D+1=เวลาปัจจุบัน'],['n','ตัวคูณ (K0=×1, K1=×10, K2=×100)']],'TTMR D10 K0','box'],
+      ['c09','FNC 65','STMR','Special Timer','สร้างวงจร Off-Delay, One-Shot และ Flicker Timer สำเร็จรูปในคำสั่งเดียว (ใช้ 4 บิต D~D+3)',4,'16',[['S','Timer (T0~T199)'],['m','ค่าตั้งเวลา (×100ms)'],['D','บิตผลลัพธ์ 4 บิต (D=Off-Delay, D+1=One-Shot)']],'STMR T10 K50 M0','box','ห้ามนำ Timer ที่ระบุใน S ไปใช้ในวงจร OUT ปกติซ้ำ'],
+      ['c09','FNC 66','ALT','Alternate State','สลับสถานะบิต D (ON↔OFF) ทุกครั้งที่สั่งทำงาน (ปุ่มเดียวกดติด-กดดับ ควรใช้ ALTP)',7,'16P',[['D','บิตที่ต้องการสลับสถานะ']],'ALTP Y000','box','ต้องใช้ ALTP หรือหน้าสัมผัสแบบ Pulse มิฉะนั้นเอาต์พุตจะกระพริบสลับทุก Scan'],
+      ['c09','FNC 67','RAMP','Ramp Variable Value','ค่อยๆ เปลี่ยนค่า D จากค่าเริ่มต้น S1 ไปยังเป้าหมาย S2 ภายใน n รอบสแกน (นิยมใช้คุม Analog Soft-Start)',7,'16',[['S1','ค่าเริ่มต้น'],['S2','ค่าเป้าหมาย'],['D','D=ค่าปัจจุบัน, D+1=ตัวนับรอบ'],['n','จำนวนสแกน (1~32767)']],'RAMP D0 D2 D10 K100','box','แนะนำให้ใช้คู่กับ Constant Scan (M8039/D8039) หรือ Timer Interrupt เพื่อให้เวลา Ramp แม่นยำ'],
+      ['c09','FNC 68','ROTC','Rotary Table Control','คำนวณทิศทางการหมุนโต๊ะหมุน (Rotary Table) ที่ใกล้ที่สุด (เดินหน้า/ถอยหลัง เร็ว/ช้า/หยุด)',4,'16',[['S','S=ตำแหน่งปัจจุบัน, S+1=Port, S+2=Product'],['m1','จำนวนช่องแบ่ง'],['m2','ช่วงลดความเร็ว'],['D','บิต I/O 8 จุด (D~D+7)']],'ROTC D200 K10 K2 M0','box'],
+      ['c09','FNC 69','SORT','Sort Tabulated Data','เรียงลำดับข้อมูลในตาราง (น้อยไปมาก) โดยจัดเก็บข้อมูลเรียงตามคอลัมน์ (ใช้ได้ 1 ครั้ง/โปรแกรม)',4,'16',[['S','หัวตารางต้นทาง'],['m1','จำนวนแถว (1~32)'],['m2','จำนวนคอลัมน์ (1~6)'],['D','หัวตารางปลายทาง'],['n','คอลัมน์หลักที่ใช้เรียง']],'SORT D0 K5 K4 D100 K2','box','ใช้เวลา m1 รอบสแกน เมื่อเรียงเสร็จ M8029 จะ ON'],
+
+      // --- 10. External FX I/O Device FNC 70–79 (10) ---
+      ['c10','FNC 70','TKY','Ten Key Input','รับค่าตัวเลขจากแป้นกด 0~9 (ใช้อินพุต 10 จุด) แปลงเป็นเลข BIN เก็บที่ D1 พร้อมสถานะปุ่มที่ D2',4,'16/32',[['S','อินพุตเริ่มต้น 10 จุด'],['D1','เก็บค่าตัวเลขที่กด'],['D2','สถานะการกด 11 บิต']],'TKY X000 D0 M0','box'],
+      ['c10','FNC 71','HKY','Hexadecimal Input','รับค่าจากแป้นกดเมทริกซ์ 16 ปุ่ม (0~9 และ A~F) ใช้ 4 อินพุต + 4 เอาต์พุต',4,'16/32',[['S','อินพุต 4 จุด'],['D1','เอาต์พุตสแกน 4 จุด'],['D2','เก็บค่าตัวเลข'],['D3','สถานะปุ่มฟังก์ชัน 8 บิต']],'HKY X000 Y000 D0 M0','box'],
+      ['c10','FNC 72','DSW','Digital Switch (Thumbwheel)','อ่านค่าจากสวิตช์ตัวเลข BCD แบบแบ่งเวลา (1 ชุด 4 หลัก หรือ 2 ชุด 4 หลัก) แปลงเป็น BIN อัตโนมัติ',7,'16',[['S','อินพุต BCD (4 หรือ 8 จุด)'],['D1','เอาต์พุต Strobe 4 จุด'],['D2','เก็บค่าตัวเลข BIN'],['n','จำนวนชุด (K1 หรือ K2)']],'DSW X010 Y010 D0 K1','box'],
+      ['c10','FNC 73','SEGD','Seven Segment Decoder','ถอดรหัสเลขฐาน 16 (0~F) ใน 4 บิตล่างของ S เป็นรหัสขับหลอด LED 7-Segment (เก็บใน 8 บิตล่างของ D)',4,'16P',[['S','เลขฐาน 16 ต้นทาง'],['D','ปลายทางรหัส 7-Segment']],'SEGD D0 K2Y000','box'],
+      ['c10','FNC 74','SEGL','Seven Segment With Latch','ส่งตัวเลข BIN (0~9999) ออกแสดงผลบนจอ 7-Segment แบบมี Latch (1 ชุด หรือ 2 ชุด 4 หลัก)',7,'16',[['S','ตัวเลข BIN ที่แสดงผล'],['D','เอาต์พุตเริ่มต้น (8 หรือ 12 จุด)'],['n','พารามิเตอร์ลอจิก/จำนวนชุด (0~7)']],'SEGL D0 Y000 K0','box'],
+      ['c10','FNC 75','ARWS','Arrow Switch','รับค่าตัวเลขด้วยปุ่มลูกศร 4 ปุ่ม (เลื่อนหลัก/เพิ่ม/ลด) พร้อมแสดงผลบนจอ 7-Segment',4,'16',[['S','อินพุตปุ่มลูกศร 4 จุด'],['D1','รีจิสเตอร์เก็บค่าตัวเลข'],['D2','เอาต์พุตจอ 7-Segment 8 จุด'],['n','พารามิเตอร์ลอจิก (0~3)']],'ARWS X000 D0 Y000 K0','box'],
+      ['c10','FNC 76','ASC','ASCII Code Data Input','แปลงข้อความตัวอักษร 8 ตัวที่พิมพ์ไว้ในคำสั่งเป็นรหัส ASCII เก็บในรีจิสเตอร์ D (4 หรือ 8 Word)',4,'16',[['S','ข้อความ 8 ตัวอักษร'],['D','รีจิสเตอร์เริ่มต้นเก็บ ASCII']],'ASC ABCDEFGH D100','box'],
+      ['c10','FNC 77','PR','Print (ASCII Code)','ส่งรหัส ASCII (8 หรือ 16 ตัวอักษรเมื่อ M8027=ON) ออกทางเอาต์พุตขนาน 8 บิตพร้อมสัญญาณ Strobe',4,'16',[['S','ข้อมูล ASCII ต้นทาง'],['D','เอาต์พุตเริ่มต้น 10 จุด']],'PR D100 Y020','box'],
+      ['c10','FNC 78','FROM','Read From Special Function Block','อ่านข้อมูลจาก Buffer Memory (BFM) ของโมดูลเสริม (Analog, CC-Link, ฯลฯ) เข้ามาเก็บใน PLC',6,'16/32P',[['m1','หมายเลขโมดูล (0~7)'],['m2','หมายเลข BFM เริ่มต้น'],['D','รีจิสเตอร์รับค่าใน PLC'],['n','จำนวนจุดที่อ่าน']],'FROM K0 K5 D0 K4','box','บน FX3U/FX3UC สามารถใช้ MOV U0\\G5 D0 แทน FROM ได้โดยตรง'],
+      ['c10','FNC 79','TO','Write To Special Function Block','เขียนข้อมูลจาก PLC ไปยัง Buffer Memory (BFM) ของโมดูลเสริม',6,'16/32P',[['m1','หมายเลขโมดูล (0~7)'],['m2','หมายเลข BFM เริ่มต้น'],['S','ข้อมูลที่จะเขียน'],['n','จำนวนจุดที่เขียน']],'TOP K0 K0 H0000 K1','box','บน FX3U/FX3UC สามารถใช้ MOVP H0000 U0\\G0 แทน TOP ได้โดยตรง'],
+
+      // --- 11. External FX Device FNC 80–89 (9) ---
+      ['c11','FNC 80','RS','Serial Communication','สื่อสารอนุกรมแบบ Non-Protocol (RS-232C / RS-485) ผ่านพอร์ต ch1 (เช่น เครื่องอ่านบาร์โค้ด, เครื่องชั่ง)',7,'16',[['S','รีจิสเตอร์ข้อมูลส่ง'],['m','จำนวนไบต์ที่ส่ง (0~4096)'],['D','รีจิสเตอร์เก็บข้อมูลรับ'],['n','จำนวนไบต์ที่รับ (0~4096)']],'RS D100 K10 D200 K10','box','ใช้ได้เฉพาะ ch1 เท่านั้น สั่งส่งด้วย M8122 และตรวจรับข้อมูลเสร็จด้วย M8123'],
+      ['c11','FNC 81','PRUN','Parallel Run (Octal Mode)','คัดลอกกลุ่มบิตแบบอ้างอิงเลขฐาน 8 (ข้ามเลข 8,9 ของ M เช่น X000~X017 → M0~M7, M10~M17)',7,'16/32P',[['S','กลุ่มบิตต้นทาง (KnX, KnM)'],['D','กลุ่มบิตปลายทาง (KnY, KnM)']],'PRUN K4X000 K4M0','box'],
+      ['c11','FNC 82','ASCI','Hexadecimal to ASCII','แปลงเลขฐาน 16 (HEX) จำนวน n หลัก เป็นรหัส ASCII (รองรับโหมด 16-bit และ 8-bit ผ่าน M8161)',7,'16P',[['S','ข้อมูล HEX ต้นทาง'],['D','ปลายทางเก็บ ASCII'],['n','จำนวนตัวอักษร (1~256)']],'ASCI D100 D200 K4','box'],
+      ['c11','FNC 83','HEX','ASCII to Hexadecimal','แปลงรหัส ASCII ("0"~"9", "A"~"F") จำนวน n ตัว เป็นเลขฐาน 16 (HEX)',7,'16P',[['S','ข้อมูล ASCII ต้นทาง'],['D','ปลายทางเก็บ HEX'],['n','จำนวนตัวอักษร (1~256)']],'HEX D200 D100 K4','box'],
+      ['c11','FNC 84','CCD','Check Code','คำนวณผลรวม (Sum Check) เก็บที่ D และ Horizontal Parity (XOR) เก็บที่ D+1 สำหรับตรวจสอบข้อมูลสื่อสาร',7,'16P',[['S','ข้อมูลต้นทาง'],['D','D=Sum Check, D+1=Parity'],['n','จำนวนไบต์ (1~256)']],'CCD D100 D0 K10','box'],
+      ['c11','FNC 85','VRRD','Volume Read','อ่านค่าโวลุ่มปรับค่าอนาล็อกบนบอร์ดเสริม (FX3G-8AV-BD / FX3U-8AV-BD) เป็นตัวเลข 0~255',7,'16P',[['S','หมายเลขโวลุ่ม (K0~K7)'],['D','เก็บค่าที่อ่านได้ (0~255)']],'VRRD K0 D0','box'],
+      ['c11','FNC 86','VRSC','Volume Scale','อ่านตำแหน่งสเกลของโวลุ่มปรับค่าอนาล็อกบนบอร์ดเสริมเป็นตัวเลข 0~10 (ใช้แทนสวิตช์เลือกตำแหน่ง)',7,'16P',[['S','หมายเลขโวลุ่ม (K0~K7)'],['D','เก็บค่าสเกล (0~10)']],'VRSC K0 D1','box'],
+      ['c11','FNC 87','RS2','Serial Communication 2','สื่อสารอนุกรม Non-Protocol รุ่นปรับปรุง รองรับหลายช่อง (ch0/ch1/ch2), Header/Terminator 4 ไบต์ และ Sum Check อัตโนมัติ',7,'16',[['S','ข้อมูลส่ง'],['m','จำนวนไบต์ส่ง'],['D','ข้อมูลรับ'],['n','จำนวนไบต์รับ'],['n1','ช่องสื่อสาร (K0~K2)']],'RS2 D100 K10 D200 K10 K1','box','ห้ามใช้ RS/RS2 ร่วมกับคำสั่ง Inverter/MODBUS บนพอร์ตสื่อสารเดียวกัน'],
+      ['c11','FNC 88','PID','PID Control Loop','ควบคุมระบบป้อนกลับแบบ PID (รองรับ Auto-Tuning) คำนวณค่าเอาต์พุต MV จากค่าเป้าหมาย SV และค่าวัด PV',7,'16',[['S1','ค่าเป้าหมาย (SV)'],['S2','ค่าวัดจริง (PV)'],['S3','หัวตารางพารามิเตอร์ (20~29 Word)'],['D','ค่าเอาต์พุตควบคุม (MV)']],'PID D0 D1 D100 D10','box','ต้องกำหนด Sampling Time (S3) ให้มากกว่า Scan Time ของ PLC และห้ามใช้พื้นที่ S3~S3+28 ซ้ำ'],
+
+      // --- 12. Data Transfer 2 FNC 102–103 (2) ---
+      ['c12','FNC 102','ZPUSH','Batch Store of Index Register','บันทึกค่าปัจจุบันของ Index Register ทั้งหมด (V0~V7, Z0~Z7) ลงพื้นที่พัก D (นิยมใช้ก่อนเข้า Subroutine)',4,'16P',[['D','หัวตารางเก็บค่า (ใช้ 1+16×ระดับ)']],'ZPUSHP D500','box','ต้องเคลียร์ค่า D เป็น 0 ก่อนเรียกใช้ ZPUSH ครั้งแรก และใช้คู่กับ ZPOP เสมอ'],
+      ['c12','FNC 103','ZPOP','Batch POP of Index Register','ดึงค่า Index Register (V0~V7, Z0~Z7) ที่บันทึกไว้ด้วย ZPUSH กลับมาคืนสภาพเดิม',4,'16P',[['D','หัวตารางที่บันทึกไว้ด้วย ZPUSH']],'ZPOPP D500','box'],
+
+      // --- 13. Floating Point FNC 110–137 (25) ---
+      ['c13','FNC 110','ECMP','Floating Point Compare','เปรียบเทียบเลขทศนิยม 32-bit ระหว่าง S1 กับ S2 ส่งผลออก 3 บิตต่อเนื่อง (D, D+1, D+2)',7,'32P',[['S1','เลขทศนิยมที่ 1'],['S2','เลขทศนิยมที่ 2'],['D','บิตเริ่มต้นเก็บผล (3 บิต)']],'DECMP D0 E10.5 M0','box','คำสั่ง Floating Point ทุกตัวเป็น 32-bit ต้องใส่คำนำหน้า D เสมอ (เช่น DECMP, DEMOV)'],
+      ['c13','FNC 111','EZCP','Floating Point Zone Compare','เปรียบเทียบเลขทศนิยม S กับช่วง [S1..S2] ส่งผลออก 3 บิตต่อเนื่อง (D, D+1, D+2)',4,'32P',[['S1','ขอบเขตล่าง (Float)'],['S2','ขอบเขตบน (Float)'],['S','ค่าที่ตรวจ (Float)'],['D','บิตเริ่มต้นเก็บผล (3 บิต)']],'DEZCP E1.5 E5.5 D0 M0','box'],
+      ['c13','FNC 112','EMOV','Floating Point Move','คัดลอก/ย้ายเลขทศนิยม 32-bit จาก S ไปยัง D (สามารถใส่ค่าคงที่ E โดยตรงได้)',7,'32P',[['S','เลขทศนิยมต้นทาง หรือ E'],['D','ปลายทาง 32-bit [D+1,D]']],'DEMOVP E3.14159 D10','box'],
+      ['c13','FNC 116','ESTR','Float to Character String','แปลงเลขทศนิยม 32-bit เป็นข้อความ ASCII โดยกำหนดรูปแบบ (ทศนิยม/ยกกำลัง) และจำนวนหลักได้',4,'32P',[['S1','เลขทศนิยมต้นทาง'],['S2','พารามิเตอร์รูปแบบ 3 Word'],['D','ปลายทางเก็บข้อความ ASCII']],'DESTR D0 D10 D100','box'],
+      ['c13','FNC 117','EVAL','Character String to Float','แปลงข้อความ ASCII ตัวเลข (แบบทศนิยมหรือแบบ E) เป็นเลขทศนิยม 32-bit',4,'32P',[['S','ข้อความ ASCII ต้นทาง'],['D','ปลายทางเก็บค่าทศนิยม 32-bit']],'DEVAL D100 D0','box'],
+      ['c13','FNC 118','EBCD','Float to Scientific Notation','แปลงเลขทศนิยม Binary Floating Point เป็นรูปสัญกรณ์วิทยาศาสตร์ (Mantissa×10^Exp)',4,'32P',[['S','Binary Float 32-bit'],['D','D=Mantissa, D+1=Exponent']],'DEBCD D0 D10','box'],
+      ['c13','FNC 119','EBIN','Scientific Notation to Float','แปลงเลขรูปสัญกรณ์วิทยาศาสตร์ (Mantissa×10^Exp) เป็น Binary Floating Point 32-bit',4,'32P',[['S','S=Mantissa, S+1=Exponent'],['D','Binary Float 32-bit']],'DEBIN D10 D0','box'],
+      ['c13','FNC 120','EADD','Floating Point Addition','บวกเลขทศนิยม 32-bit: S1 + S2 → D',7,'32P',[['S1','ตัวตั้ง (Float/K/H)'],['S2','ตัวบวก (Float/K/H)'],['D','เก็บผลบวก 32-bit']],'DEADD D0 E2.5 D10','box'],
+      ['c13','FNC 121','ESUB','Floating Point Subtraction','ลบเลขทศนิยม 32-bit: S1 - S2 → D',7,'32P',[['S1','ตัวตั้ง (Float)'],['S2','ตัวลบ (Float)'],['D','เก็บผลลบ 32-bit']],'DESUB D0 D2 D10','box'],
+      ['c13','FNC 122','EMUL','Floating Point Multiplication','คูณเลขทศนิยม 32-bit: S1 × S2 → D',7,'32P',[['S1','ตัวตั้งคูณ (Float)'],['S2','ตัวคูณ (Float)'],['D','เก็บผลคูณ 32-bit']],'DEMUL D0 E0.01 D10','box'],
+      ['c13','FNC 123','EDIV','Floating Point Division','หารเลขทศนิยม 32-bit: S1 ÷ S2 → D (ได้ค่าทศนิยมละเอียด ไม่ตัดเศษเหมือน DIV)',7,'32P',[['S1','ตัวตั้งหาร (Float)'],['S2','ตัวหาร (Float)'],['D','เก็บผลหาร 32-bit']],'DEDIV D0 E100.0 D10','box'],
+      ['c13','FNC 124','EXP','Floating Point Exponent','คำนวณค่ายกกำลังฐานธรรมชาติ e^S (e ≈ 2.71828) แบบทศนิยม 32-bit',4,'32P',[['S','เลขชี้กำลัง (Float)'],['D','เก็บผลลัพธ์ e^S']],'DEXP D0 D10','box'],
+      ['c13','FNC 125','LOGE','Floating Point Natural Log','คำนวณค่าลอการิทึมธรรมชาติ ln(S) (ฐาน e) ของค่าบวก S',4,'32P',[['S','ค่าบวก (Float > 0)'],['D','เก็บผลลัพธ์ ln(S)']],'DLOGE D0 D10','box','หาก S ≤ 0 จะเกิด Operation Error (M8067)'],
+      ['c13','FNC 126','LOG10','Floating Point Common Log','คำนวณค่าลอการิทึมสามัญ log10(S) (ฐาน 10) ของค่าบวก S',4,'32P',[['S','ค่าบวก (Float > 0)'],['D','เก็บผลลัพธ์ log10(S)']],'DLOG10 D0 D10','box'],
+      ['c13','FNC 127','ESQR','Floating Point Square Root','หารากที่สอง √S แบบเลขทศนิยม 32-bit ที่มีความละเอียดสูง',7,'32P',[['S','ค่าบวก (Float ≥ 0)'],['D','เก็บค่ารากที่สอง']],'DESQR D0 D10','box'],
+      ['c13','FNC 128','ENEG','Floating Point Negation','กลับเครื่องหมายบวก/ลบของเลขทศนิยม 32-bit ใน D',4,'32P',[['D','เลขทศนิยมที่ต้องการกลับเครื่องหมาย']],'DENEGP D10','box'],
+      ['c13','FNC 129','INT','Float to Integer Conversion','แปลงเลขทศนิยม 32-bit เป็นเลขจำนวนเต็ม BIN 16-bit (INT) หรือ 32-bit (DINT) โดยตัดเศษทศนิยมทิ้ง',7,'16/32P',[['S','เลขทศนิยม 32-bit ต้นทาง'],['D','เก็บจำนวนเต็ม BIN']],'INT D10 D0 / DINT D10 D0','box'],
+      ['c13','FNC 130','SIN','Floating Point Sine','คำนวณค่าฟังก์ชันตรีโกณมิติ sin(S) โดย S มีหน่วยเป็นเรเดียน (Radian)',4,'32P',[['S','มุมหน่วยเรเดียน (Float)'],['D','เก็บค่า sin(S)']],'DSIN D0 D10','box','ต้องแปลงองศาเป็นเรเดียนด้วย DRAD ก่อนนำมาเข้า DSIN'],
+      ['c13','FNC 131','COS','Floating Point Cosine','คำนวณค่าฟังก์ชันตรีโกณมิติ cos(S) โดย S มีหน่วยเป็นเรเดียน',4,'32P',[['S','มุมหน่วยเรเดียน (Float)'],['D','เก็บค่า cos(S)']],'DCOS D0 D10','box'],
+      ['c13','FNC 132','TAN','Floating Point Tangent','คำนวณค่าฟังก์ชันตรีโกณมิติ tan(S) โดย S มีหน่วยเป็นเรเดียน',4,'32P',[['S','มุมหน่วยเรเดียน (Float)'],['D','เก็บค่า tan(S)']],'DTAN D0 D10','box'],
+      ['c13','FNC 133','ASIN','Floating Point Arc Sine','คำนวณค่า sin⁻¹(S) สำหรับ S ในช่วง -1.0 ถึง +1.0 ได้ผลลัพธ์เป็นมุมหน่วยเรเดียน (-π/2 ถึง π/2)',4,'32P',[['S','ค่า sin (-1.0~+1.0)'],['D','มุมหน่วยเรเดียน']],'DASIN D0 D10','box'],
+      ['c13','FNC 134','ACOS','Floating Point Arc Cosine','คำนวณค่า cos⁻¹(S) สำหรับ S ในช่วง -1.0 ถึง +1.0 ได้ผลลัพธ์เป็นมุมหน่วยเรเดียน (0 ถึง π)',4,'32P',[['S','ค่า cos (-1.0~+1.0)'],['D','มุมหน่วยเรเดียน']],'DACOS D0 D10','box'],
+      ['c13','FNC 135','ATAN','Floating Point Arc Tangent','คำนวณค่า tan⁻¹(S) ได้ผลลัพธ์เป็นมุมหน่วยเรเดียน (-π/2 ถึง π/2)',4,'32P',[['S','ค่า tan (Float)'],['D','มุมหน่วยเรเดียน']],'DATAN D0 D10','box'],
+      ['c13','FNC 136','RAD','Degrees to Radians','แปลงมุมจากหน่วยองศา (Degree) เป็นหน่วยเรเดียน (Radian = Deg × π/180)',4,'32P',[['S','มุมหน่วยองศา (Float)'],['D','มุมหน่วยเรเดียน']],'DRAD D0 D10','box'],
+      ['c13','FNC 137','DEG','Radians to Degrees','แปลงมุมจากหน่วยเรเดียน (Radian) เป็นหน่วยองศา (Degree = Rad × 180/π)',4,'32P',[['S','มุมหน่วยเรเดียน (Float)'],['D','มุมหน่วยองศา']],'DDEG D10 D20','box'],
+
+      // --- 14. Data Operation 2 FNC 140–149 (7) ---
+      ['c14','FNC 140','WSUM','Sum of Word Data','หาผลรวมของข้อมูล Word ต่อเนื่อง n ตัวตั้งแต่ S (ผลลัพธ์ 16-bit เก็บแบบ 32-bit, 32-bit เก็บแบบ 64-bit)',4,'16/32P',[['S','จุดเริ่มต้นชุดข้อมูล'],['D','เก็บผลรวม'],['n','จำนวนข้อมูล']],'WSUMP D10 D100 K5','box'],
+      ['c14','FNC 141','WTOB','WORD to BYTE','แยกข้อมูล 16-bit (Word) ออกเป็นไบต์ทีละ 8 บิต เก็บไว้ในไบต์ล่างของรีจิสเตอร์ D จำนวน n ตัว',4,'16P',[['S','ข้อมูล Word ต้นทาง'],['D','ปลายทางเก็บทีละ Byte'],['n','จำนวนไบต์ที่จะแยก']],'WTOBP D10 D20 K6','box'],
+      ['c14','FNC 142','BTOW','BYTE to WORD','รวมข้อมูล 8 บิตล่าง (Low Byte) ของรีจิสเตอร์ต่อเนื่อง n ตัว มาแพ็คเป็นข้อมูล 16-bit (Word) ที่ D',4,'16P',[['S','จุดเริ่มต้นข้อมูล Byte'],['D','ปลายทางเก็บ Word'],['n','จำนวนไบต์ที่จะรวม']],'BTOWP D20 D10 K6','box'],
+      ['c14','FNC 143','UNI','4-bit Linking of Word Data','นำ 4 บิตล่างของรีจิสเตอร์ต่อเนื่อง n ตัว (1~4) มารวมกันเป็นข้อมูล 16-bit เดียวใน D',4,'16P',[['S','จุดเริ่มต้นข้อมูล 4 บิต'],['D','รีจิสเตอร์ปลายทาง'],['n','จำนวนตัวที่รวม (1~4)']],'UNIP D0 D10 K4','box'],
+      ['c14','FNC 144','DIS','4-bit Grouping of Word Data','แยกข้อมูล 16-bit ใน S ออกเป็นกลุ่มละ 4 บิต เก็บใน 4 บิตล่างของรีจิสเตอร์ D จำนวน n ตัว',4,'16P',[['S','ข้อมูล 16-bit ต้นทาง'],['D','ปลายทางเก็บทีละ 4 บิต'],['n','จำนวนกลุ่ม (1~4)']],'DISP D0 D10 K4','box'],
+      ['c14','FNC 147','SWAP','Byte Swap','สลับไบต์สูง (8 บิตบน) และไบต์ต่ำ (8 บิตล่าง) ภายในรีจิสเตอร์ตัวเดียวกัน (เช่น 1234H → 3412H)',4,'16/32P',[['S','รีจิสเตอร์ที่ต้องการสลับ Byte']],'SWAPP D10','box','มีประโยชน์มากเมื่อต้องสลับ Endianness ในการสื่อสาร MODBUS / Ethernet'],
+      ['c14','FNC 149','SORT2','Sort Tabulated Data 2','เรียงลำดับตารางข้อมูลแบบจัดเก็บเป็นแถว รองรับทั้งน้อยไปมาก (M8165=OFF) และมากไปน้อย (M8165=ON)',4,'16/32',[['S','หัวตารางต้นทาง'],['m1','จำนวนแถว (1~32)'],['m2','จำนวนคอลัมน์ (1~6)'],['D','หัวตารางปลายทาง'],['n','คอลัมน์ที่ใช้เรียง']],'SORT2 D0 K5 K4 D100 K2','box'],
+
+      // --- 15. Positioning Control FNC 150–159 (8) ---
+      ['c15','FNC 150','DSZR','DOG Search Zero Return','สั่งกลับจุดศูนย์ (Home/Origin) พร้อมฟังก์ชันค้นหาเซนเซอร์ DOG อัตโนมัติเมื่อเลยจุดและรองรับ Zero-phase',7,'16',[['S1','อินพุต DOG (Near-point)'],['S2','อินพุต Zero-phase (X0~X7)'],['D1','เอาต์พุตพัลส์ (Y0~Y3)'],['D2','เอาต์พุตทิศทาง']],'DSZR X002 X003 Y000 Y004','box','ต้องใช้ร่วมกับลิมิตสวิตช์ M8343/M8344 (แกน Y0) เพื่อให้ระบบค้นหา DOG อัตโนมัติได้'],
+      ['c15','FNC 151','DVIT','Interrupt Positioning','สั่งเคลื่อนที่ด้วยพัลส์ เมื่อได้รับสัญญาณ Interrupt ภายนอกจะเดินต่ออีก S1 พัลส์แล้วหยุดอย่างแม่นยำ',4,'16/32',[['S1','จำนวนพัลส์หลัง Interrupt'],['S2','ความถี่พัลส์ (Hz)'],['D1','เอาต์พุตพัลส์ (Y0~Y3)'],['D2','เอาต์พุตทิศทาง']],'DDVIT K5000 K20000 Y000 Y004','box'],
+      ['c15','FNC 152','TBL','Batch Data Positioning Mode','สั่งทำงานกำหนดตำแหน่งตามตารางที่ตั้งค่าไว้ในพารามิเตอร์ของ GX Works2 (หมายเลข 1~100)',6,'32',[['D','เอาต์พุตพัลส์ (Y0~Y3)'],['n','หมายเลขตาราง (K1~K100)']],'DTBL Y000 K1','box','ต้องเปิดใช้งาน Positioning Instruction Setting ใน PLC Parameter (ใช้พื้นที่ 9,000 สเต็ป)'],
+      ['c15','FNC 155','ABS','Absolute Current Value Read','อ่านตำแหน่งสัมบูรณ์ (Absolute Position) จากเซอร์โวแอมป์ Mitsubishi (MR-J4/J3/J2S-A) เข้ามาใน PLC',7,'32',[['S','อินพุตข้อมูล ABS (3 จุด)'],['D1','เอาต์พุตควบคุม ABS (3 จุด)'],['D2','เก็บค่าตำแหน่ง 32-bit']],'DABS X010 Y010 D8340','box','หมายเหตุสำคัญ: คำสั่งนี้คือการอ่านตำแหน่ง Absolute จาก Servo Amplifier ไม่ใช่การหาค่าสัมบูรณ์ทางคณิตศาสตร์ (|x|)'],
+      ['c15','FNC 156','ZRN','Zero Return','สั่งเคลื่อนที่กลับจุดศูนย์ (Zero Return) ด้วยความเร็ว S1 และลดเป็น Creep Speed S2 เมื่อชน DOG S3',7,'16/32',[['S1','ความเร็วกลับศูนย์ (Hz)'],['S2','ความเร็วช้า Creep (Hz)'],['S3','อินพุตเซนเซอร์ DOG'],['D','เอาต์พุตพัลส์ (Y0~Y3)']],'DZRN K50000 K1000 X002 Y000','box','เมื่อกลับศูนย์เสร็จ ระบบจะรีเซ็ตค่าตำแหน่งปัจจุบัน (เช่น D8340/D8341) เป็น 0 อัตโนมัติ'],
+      ['c15','FNC 157','PLSV','Variable Speed Pulse Output','ส่งพัลส์ปรับความเร็วได้ตลอดเวลาขณะทำงาน (ค่าบวกเดินหน้า ค่าลบถอยหลัง ค่า 0 หยุด)',7,'16/32',[['S','ความถี่และทิศทาง (±Hz)'],['D1','เอาต์พุตพัลส์ (Y0~Y3)'],['D2','เอาต์พุตทิศทาง']],'DPLSV D0 Y000 Y004','box','เปิด M8338=ON เพื่อเปิดใช้งานโหมดเร่ง/ลดความเร็วอย่างนุ่มนวลขณะเปลี่ยนความถี่'],
+      ['c15','FNC 158','DRVI','Drive to Increment','สั่งเคลื่อนที่แบบระยะสัมพัทธ์ (Incremental) จากตำแหน่งปัจจุบันไปอีก S1 พัลส์ (+เดินหน้า, -ถอยหลัง)',7,'16/32',[['S1','ระยะทางสัมพัทธ์ (±พัลส์)'],['S2','ความถี่ (Hz)'],['D1','เอาต์พุตพัลส์ (Y0~Y3)'],['D2','เอาต์พุตทิศทาง']],'DDRVI K10000 K5000 Y000 Y004','box','ใช้รุ่น Transistor Output เท่านั้น เช็กสถานะกำลังวิ่งด้วย M8340 (Y0) และเสร็จสิ้นด้วย M8029'],
+      ['c15','FNC 159','DRVA','Drive to Absolute','สั่งเคลื่อนที่แบบพิกัดสัมบูรณ์ (Absolute) ไปยังตำแหน่งเป้าหมาย S1 เทียบจากจุดศูนย์ (0)',7,'16/32',[['S1','พิกัดเป้าหมาย (±พัลส์)'],['S2','ความถี่ (Hz)'],['D1','เอาต์พุตพัลส์ (Y0~Y3)'],['D2','เอาต์พุตทิศทาง']],'DDRVA K25000 K10000 Y000 Y004','box','ควรสั่ง Zero Return (DSZR/ZRN) ก่อนใช้งาน DRVA เพื่อให้พิกัดจริงตรงกับ D8340'],
+
+      // --- 16. Real Time Clock FNC 160–169 (9) ---
+      ['c16','FNC 160','TCMP','RTC Data Compare','เปรียบเทียบเวลาตั้ง S1:S2:S3 (ชม.:นาที:วินาที) กับเวลาในชุด S (3 Word) ส่งผลออก 3 บิต D~D+2',7,'16P',[['S1','ชั่วโมง (0~23)'],['S2','นาที (0~59)'],['S3','วินาที (0~59)'],['S','เวลาที่เทียบ (3 Word)'],['D','บิตผลลัพธ์ 3 บิต']],'TCMP K8 K30 K0 D13 M0','box','ใช้ TRD อ่านเวลาลง D10~D16 ก่อน แล้วนำ D13 (ชม./นาที/วินาที) มาเปรียบเทียบ'],
+      ['c16','FNC 161','TZCP','RTC Data Zone Compare','เปรียบเทียบเวลา S ว่าอยู่ในช่วงเวลา [S1..S2] หรือไม่ ส่งผลออก 3 บิต D~D+2',7,'16P',[['S1','เวลาเริ่มต้น (3 Word)'],['S2','เวลาสิ้นสุด (3 Word)'],['S','เวลาปัจจุบัน (3 Word)'],['D','บิตผลลัพธ์ 3 บิต']],'TZCP D20 D30 D13 M10','box'],
+      ['c16','FNC 162','TADD','RTC Data Addition','บวกข้อมูลเวลา (ชม., นาที, วินาที) ระหว่าง S1 กับ S2 เก็บผลลัพธ์ 3 Word ที่ D (เกิน 24 ชม. ตั้ง M8022)',7,'16P',[['S1','เวลาที่ 1 (3 Word)'],['S2','เวลาที่ 2 (3 Word)'],['D','ผลบวกเวลา (3 Word)']],'TADD D10 D20 D30','box'],
+      ['c16','FNC 163','TSUB','RTC Data Subtraction','ลบข้อมูลเวลา (ชม., นาที, วินาที) S1 - S2 เก็บผลลัพธ์ 3 Word ที่ D (ติดลบตั้ง M8021)',7,'16P',[['S1','เวลาตัวตั้ง (3 Word)'],['S2','เวลาตัวลบ (3 Word)'],['D','ผลลบเวลา (3 Word)']],'TSUB D10 D20 D30','box'],
+      ['c16','FNC 164','HTOS','Hour to Second Conversion','แปลงข้อมูลเวลา (ชม., นาที, วินาที ใน 3 Word) เป็นจำนวนวินาทีรวมเก็บที่ D',4,'16/32P',[['S','เวลาต้นทาง (3 Word)'],['D','จำนวนวินาทีรวม']],'DHTOS D13 D100','box'],
+      ['c16','FNC 165','STOH','Second to Hour Conversion','แปลงจำนวนวินาทีรวมใน S กลับเป็นรูปแบบ ชม., นาที, วินาที เก็บใน 3 Word ที่ D~D+2',4,'16/32P',[['S','จำนวนวินาทีต้นทาง'],['D','ผลลัพธ์ ชม./นาที/วินาที (3 Word)']],'DSTOH D100 D200','box'],
+      ['c16','FNC 166','TRD','Read RTC Data','อ่านวันและเวลาจากนาฬิกาจริงใน PLC (D8013~D8019) มาเก็บใน 7 Word (ปี,เดือน,วัน,ชม.,นาที,วินาที,วันสัปดาห์)',7,'16P',[['D','รีจิสเตอร์เริ่มต้น (ใช้ 7 Word)']],'TRD D10','box'],
+      ['c16','FNC 167','TWR','Set RTC Data','ตั้งค่าวันและเวลาใหม่ให้นาฬิกาจริงใน PLC จากชุดข้อมูล 7 Word ที่เตรียมไว้ใน S',7,'16P',[['S','รีจิสเตอร์วันเวลา (7 Word)']],'TWRP D10','box','วันในสัปดาห์ (S+6) จะถูกคำนวณและแก้ไขอัตโนมัติตามวันที่ที่ตั้ง'],
+      ['c16','FNC 169','HOUR','Hour Meter','มิเตอร์นับชั่วโมงการทำงานสะสมเมื่อหน้าสัมผัส ON หากครบ S ชั่วโมงจะสั่ง ON เอาต์พุตเตือน D2',7,'16/32',[['S','จำนวนชั่วโมงเป้าหมาย'],['D1','D1=ชม.สะสม, D1+1=วินาที (ควรใช้ Latch)'],['D2','บิตแจ้งเตือนเมื่อครบเวลา']],'HOUR K500 D200 Y005','box','ควรใช้ Data Register ช่วง Latch/EEPROM เพื่อไม่ให้ชั่วโมงสะสมหายเมื่อไฟดับ'],
+
+      // --- 17. External Device FNC 170–177 (4) ---
+      ['c17','FNC 170','GRY','Decimal to Gray Code','แปลงข้อมูลเลขฐานสอง (BIN) เป็นรหัสเกรย์ (Gray Code)',7,'16/32P',[['S','ข้อมูล BIN ต้นทาง'],['D','ปลายทางรหัส Gray Code']],'GRY D0 K3Y010','box'],
+      ['c17','FNC 171','GBIN','Gray Code to Decimal','แปลงรหัสเกรย์ (Gray Code) จาก Absolute Rotary Encoder เป็นเลขฐานสอง (BIN)',7,'16/32P',[['S','ข้อมูล Gray Code ต้นทาง'],['D','ปลายทางเลข BIN']],'GBIN K3X000 D10','box'],
+      ['c17','FNC 176','RD3A','Read From Dedicated Analog','อ่านค่าอนาล็อกอินพุตจากโมดูล FX0N-3A หรือ FX2N-2AD โดยตรง',6,'16P',[['m1','หมายเลขโมดูล (0~7)'],['m2','ช่องอินพุต (3A:1~2, 2AD:21~22)'],['D','เก็บค่าดิจิทัลที่อ่านได้']],'RD3A K0 K1 D0','box'],
+      ['c17','FNC 177','WR3A','Write To Dedicated Analog','เขียนค่าอนาล็อกเอาต์พุตไปยังโมดูล FX0N-3A หรือ FX2N-2DA โดยตรง',6,'16P',[['m1','หมายเลขโมดูล (0~7)'],['m2','ช่องเอาต์พุต (3A:1, 2DA:21~22)'],['S','ค่าดิจิทัลที่ต้องการส่งออก']],'WR3A K0 K1 D10','box'],
+
+      // --- 18. Others FNC 182–189 (5) ---
+      ['c18','FNC 182','COMRD','Read Device Comment Data','อ่านข้อความคอมเมนต์ของอุปกรณ์ S ที่บันทึกไว้ใน PLC ออกมาเป็นรหัส ASCII เก็บที่ D',4,'16P',[['S','อุปกรณ์ที่มีคอมเมนต์'],['D','ปลายทางเก็บข้อความ (16 ตัวอักษร)']],'COMRDP D100 D0','box'],
+      ['c18','FNC 184','RND','Random Number Generation','สุ่มสร้างตัวเลขสุ่มเทียม (Pseudo-random) ในช่วง 0 ถึง 32,767 เก็บไว้ที่ D',4,'16P',[['D','รีจิสเตอร์เก็บตัวเลขที่สุ่มได้']],'RNDP D100','box','สามารถใส่ค่า Seed ตั้งต้นลงใน [D8311, D8310] เพื่อให้ลำดับการสุ่มไม่ซ้ำเดิม'],
+      ['c18','FNC 186','DUTY','Timing Pulse Generation','สร้างสัญญาณพัลส์จังหวะตามจำนวนรอบสแกน (ON นาน n1 สแกน, OFF นาน n2 สแกน) ออกที่ M8330~M8334',4,'16',[['n1','จำนวนสแกนที่ ON'],['n2','จำนวนสแกนที่ OFF'],['D','M8330~M8334 เท่านั้น']],'DUTY K1 K3 M8330','box'],
+      ['c18','FNC 188','CRC','Cyclic Redundancy Check','คำนวณค่ารหัสตรวจสอบความถูกต้อง CRC-16 (เหมาะสำหรับสร้างเฟรม MODBUS RTU)',4,'16P',[['S','หัวข้อมูลต้นทาง'],['D','เก็บค่า CRC-16'],['n','จำนวนไบต์ข้อมูล (1~256)']],'CRCP D100 D0 K6','box','ใช้พหุนาม CRC-16 (X¹⁶ + X¹⁵ + X² + 1) ค่าเริ่มต้น FFFFH'],
+      ['c18','FNC 189','HCMOV','High-Speed Counter Move','ย้ายค่าปัจจุบันล่าสุดของ High-Speed Counter หรือ Ring Counter ทันที (เลือกเคลียร์ค่าเป็น 0 ได้ด้วย n=K1)',4,'32',[['S','C235~C255 หรือ D8099/D8398'],['D','ปลายทาง 32-bit'],['n','K0=ไม่เคลียร์, K1=เคลียร์ค่าหลังย้าย']],'DHCMOV C235 D0 K0','box','ช่วยให้ Hardware Counter ไม่ถูกปรับลดเป็น Software Counter เมื่อต้องการอ่านค่าไปเปรียบเทียบ'],
+
+      // --- 19. Block Data Operation FNC 192–199 (8) ---
+      ['c19','FNC 192','BK+','Block Data Addition','บวกข้อมูลเป็นชุดพร้อมกัน n ตัว: (S1+i) + (S2+i) → (D+i)',4,'16/32P',[['S1','ชุดข้อมูลที่ 1'],['S2','ชุดข้อมูลที่ 2 หรือค่าคงที่'],['D','ชุดปลายทางผลลัพธ์'],['n','จำนวนข้อมูล']],'BK+P D100 D150 D200 K10','box'],
+      ['c19','FNC 193','BK-','Block Data Subtraction','ลบข้อมูลเป็นชุดพร้อมกัน n ตัว: (S1+i) - (S2+i) → (D+i)',4,'16/32P',[['S1','ชุดข้อมูลตัวตั้ง'],['S2','ชุดข้อมูลตัวลบ หรือค่าคงที่'],['D','ชุดปลายทางผลลัพธ์'],['n','จำนวนข้อมูล']],'BK-P D100 K100 D200 K5','box'],
+      ['c19','FNC 194','BKCMP=','Block Data Compare (=)','เปรียบเทียบเท่ากับ (=) เป็นชุด n ตัว เก็บผลลงบิต D~D+n-1 (หากเป็นจริงทุกตัว M8090=ON)',4,'16/32P',[['S1','ชุดที่ 1 หรือค่าคงที่'],['S2','ชุดที่ 2'],['D','บิตเก็บผลลัพธ์ n บิต'],['n','จำนวนข้อมูล']],'BKCMP= D100 D200 M0 K4','box'],
+      ['c19','FNC 195','BKCMP>','Block Data Compare (>)','เปรียบเทียบมากกว่า (>) เป็นชุด n ตัว เก็บผลลงบิต D~D+n-1 (จริงทุกตัว M8090=ON)',4,'16/32P',[['S1','ชุดที่ 1 หรือค่าคงที่'],['S2','ชุดที่ 2'],['D','บิตเก็บผลลัพธ์ n บิต'],['n','จำนวนข้อมูล']],'BKCMP> D100 D200 M0 K4','box'],
+      ['c19','FNC 196','BKCMP<','Block Data Compare (<)','เปรียบเทียบน้อยกว่า (<) เป็นชุด n ตัว เก็บผลลงบิต D~D+n-1 (จริงทุกตัว M8090=ON)',4,'16/32P',[['S1','ชุดที่ 1 หรือค่าคงที่'],['S2','ชุดที่ 2'],['D','บิตเก็บผลลัพธ์ n บิต'],['n','จำนวนข้อมูล']],'BKCMP< D100 D200 M0 K4','box'],
+      ['c19','FNC 197','BKCMP<>','Block Data Compare (≠)','เปรียบเทียบไม่เท่ากับ (≠) เป็นชุด n ตัว เก็บผลลงบิต D~D+n-1 (จริงทุกตัว M8090=ON)',4,'16/32P',[['S1','ชุดที่ 1 หรือค่าคงที่'],['S2','ชุดที่ 2'],['D','บิตเก็บผลลัพธ์ n บิต'],['n','จำนวนข้อมูล']],'BKCMP<> K1000 D10 M0 K4','box'],
+      ['c19','FNC 198','BKCMP<=','Block Data Compare (≤)','เปรียบเทียบน้อยกว่าหรือเท่ากับ (≤) เป็นชุด n ตัว เก็บผลลงบิต D~D+n-1',4,'16/32P',[['S1','ชุดที่ 1 หรือค่าคงที่'],['S2','ชุดที่ 2'],['D','บิตเก็บผลลัพธ์ n บิต'],['n','จำนวนข้อมูล']],'BKCMP<= D100 D200 M0 K4','box'],
+      ['c19','FNC 199','BKCMP>=','Block Data Compare (≥)','เปรียบเทียบมากกว่าหรือเท่ากับ (≥) เป็นชุด n ตัว เก็บผลลงบิต D~D+n-1',4,'16/32P',[['S1','ชุดที่ 1 หรือค่าคงที่'],['S2','ชุดที่ 2'],['D','บิตเก็บผลลัพธ์ n บิต'],['n','จำนวนข้อมูล']],'BKCMP>= D100 D200 M0 K4','box'],
+
+      // --- 20. Character String Control FNC 200–209 (10) ---
+      ['c20','FNC 200','STR','BIN to Character String','แปลงเลขจำนวนเต็ม BIN เป็นข้อความ ASCII พร้อมแทรกจุดทศนิยมตามรูปแบบที่กำหนดใน S1 (2 Word)',4,'16/32P',[['S1','S1=จำนวนหลักรวม, S1+1=ทศนิยม'],['S2','ตัวเลข BIN ต้นทาง'],['D','ปลายทางเก็บข้อความ ASCII']],'STRP D0 D10 D20','box'],
+      ['c20','FNC 201','VAL','Character String to BIN','แปลงข้อความตัวเลข ASCII (ที่มีจุดทศนิยมได้) เป็นเลข BIN พร้อมคืนค่าจำนวนหลักรวมและหลักทศนิยม',4,'16/32P',[['S','ข้อความตัวเลข ASCII'],['D1','D1=หลักรวม, D1+1=หลักทศนิยม'],['D2','เก็บค่าเลข BIN (ไม่รวมจุด)']],'VALP D20 D10 D0','box','ไบต์แรกของข้อความต้องเป็นเครื่องหมายเว้นวรรค (20H) หรือลบ (2DH)'],
+      ['c20','FNC 202','$+','Link Character Strings','ต่อข้อความ S2 เข้ากับท้ายข้อความ S1 แล้วเก็บผลลัพธ์ที่ D (ปิดท้ายด้วย 00H อัตโนมัติ)',4,'16P',[['S1','ข้อความชุดแรก หรือ "String"'],['S2','ข้อความชุดที่สอง'],['D','ปลายทางเก็บข้อความที่ต่อแล้ว']],'$+P "FX3U-" D10 D100','box'],
+      ['c20','FNC 203','LEN','Character String Length','นับความยาวของข้อความ (จำนวนไบต์) ตั้งแต่ S จนถึงรหัสสิ้นสุด 00H แล้วเก็บไว้ที่ D',4,'16P',[['S','ข้อความต้นทาง'],['D','เก็บความยาวข้อความ (ไบต์)']],'LEN D0 D10','box'],
+      ['c20','FNC 204','RIGHT','Extract String from Right','ตัด/ดึงตัวอักษรจากทางขวาสุด (ท้ายข้อความ) ของ S มาจำนวน n ตัวอักษร เก็บที่ D',4,'16P',[['S','ข้อความต้นทาง'],['D','ปลายทางเก็บข้อความที่ตัด'],['n','จำนวนตัวอักษร']],'RIGHTP D100 D0 K4','box'],
+      ['c20','FNC 205','LEFT','Extract String from Left','ตัด/ดึงตัวอักษรจากทางซ้ายสุด (ต้นข้อความ) ของ S มาจำนวน n ตัวอักษร เก็บที่ D',4,'16P',[['S','ข้อความต้นทาง'],['D','ปลายทางเก็บข้อความที่ตัด'],['n','จำนวนตัวอักษร']],'LEFTP D100 D0 K6','box'],
+      ['c20','FNC 206','MIDR','Random Selection of String','ดึงข้อความบางส่วนจากตำแหน่งที่ระบุ (S2=ตำแหน่งเริ่มต้น, S2+1=จำนวนตัวอักษร) เก็บที่ D',4,'16P',[['S1','ข้อความต้นทาง'],['D','ปลายทางเก็บข้อความที่ดึง'],['S2','S2=ตำแหน่งเริ่ม, S2+1=จำนวนตัว']],'MIDRP D10 D0 R0','box'],
+      ['c20','FNC 207','MIDW','Random Replacement of String','แทนที่ตัวอักษรบางส่วนในข้อความ D ด้วยข้อความจาก S1 ตามตำแหน่งและจำนวนที่ระบุใน S2',4,'16P',[['S1','ข้อความที่จะนำไปแทรกทับ'],['D','ข้อความเป้าหมายที่ถูกแก้'],['S2','S2=ตำแหน่งเริ่ม, S2+1=จำนวนตัว']],'MIDWP D0 D100 R0','box'],
+      ['c20','FNC 208','INSTR','Character String Search','ค้นหาข้อความ S1 ภายในข้อความ S2 โดยเริ่มหาจากตำแหน่งที่ n คืนค่าตำแหน่งที่พบลง D (ไม่พบ=0)',4,'16P',[['S1','ข้อความที่ต้องการหา'],['S2','ข้อความหลักที่ถูกค้นหา'],['D','เก็บตำแหน่งที่พบ (0=ไม่พบ)'],['n','ตำแหน่งเริ่มค้นหา']],'INSTR "AB" D10 D100 K1','box'],
+      ['c20','FNC 209','$MOV','Character String Transfer','คัดลอกข้อความทั้งหมดจาก S ไปยัง D จนถึงรหัสสิ้นสุด 00H (พิมพ์ค่าคงที่ "ABC" ได้สูงสุด 32 ตัว)',4,'16P',[['S','ข้อความต้นทาง หรือ "String"'],['D','ปลายทางเก็บข้อความ']],'$MOVP "READY" D100','box'],
+
+      // --- 21. Data Operation 3 FNC 210–214 (5) ---
+      ['c21','FNC 210','FDEL','Deleting Data from Tables','ลบข้อมูลลำดับที่ n ออกจากตาราง D เก็บค่าที่ลบไว้ที่ S แล้วเลื่อนข้อมูลถัดไปขึ้นมาแทนพร้อมลดตัวนับ',4,'16P',[['S','เก็บค่าข้อมูลที่ถูกลบ'],['D','หัวตาราง (D=จำนวนข้อมูล)'],['n','ตำแหน่งที่ต้องการลบ']],'FDELP D0 D100 K2','box'],
+      ['c21','FNC 211','FINS','Inserting Data to Tables','แทรกข้อมูล S ลงในตำแหน่งที่ n ของตาราง D โดยเลื่อนข้อมูลเดิมถอยหลังไป 1 ช่องพร้อมเพิ่มตัวนับ',4,'16P',[['S','ข้อมูลที่ต้องการแทรก'],['D','หัวตาราง (D=จำนวนข้อมูล)'],['n','ตำแหน่งที่ต้องการแทรก']],'FINSP D100 D0 K3','box'],
+      ['c21','FNC 212','POP','Shift Last Data Read (FILO)','อ่านข้อมูลตัวล่าสุด (Last-In First-Out) ที่เขียนด้วย SFWR ออกจากตาราง S ไปที่ D พร้อมลด Pointer',4,'16P',[['S','หัวตาราง FILO (S=Pointer)'],['D','รับข้อมูลตัวล่าสุด'],['n','ขนาดตารางรวม Pointer (2~512)']],'POPP D100 D10 K20','box'],
+      ['c21','FNC 213','SFR','Bit Shift Right with Carry','เลื่อนบิตในรีจิสเตอร์ 16-bit D ไปทางขวา n บิต เติม 0 ด้านซ้าย และส่งบิตสุดท้ายเข้า M8022',4,'16P',[['D','รีจิสเตอร์ 16-bit'],['n','จำนวนบิตที่เลื่อน (0~15)']],'SFRP D0 K4','box'],
+      ['c21','FNC 214','SFL','Bit Shift Left with Carry','เลื่อนบิตในรีจิสเตอร์ 16-bit D ไปทางซ้าย n บิต เติม 0 ด้านขวา และส่งบิตสุดท้ายเข้า M8022',4,'16P',[['D','รีจิสเตอร์ 16-bit'],['n','จำนวนบิตที่เลื่อน (0~15)']],'SFLP D0 K4','box'],
+
+      // --- 22. Data Comparison FNC 224–246 (18) ---
+      ['c22','FNC 224','LD=','Load Compare (=)','หน้าสัมผัสเปรียบเทียบที่เส้นไฟซ้าย จะ ON เมื่อ S1 = S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'LD= C10 K200','cmp','หากเปรียบเทียบ 32-bit Counter (C200~C255) ต้องใช้รูปแบบ LDD= เสมอ'],
+      ['c22','FNC 225','LD>','Load Compare (>)','หน้าสัมผัสเปรียบเทียบที่เส้นไฟซ้าย จะ ON เมื่อ S1 > S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'LD> D0 K100','cmp'],
+      ['c22','FNC 226','LD<','Load Compare (<)','หน้าสัมผัสเปรียบเทียบที่เส้นไฟซ้าย จะ ON เมื่อ S1 < S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'LD< D0 K50','cmp'],
+      ['c22','FNC 228','LD<>','Load Compare (≠)','หน้าสัมผัสเปรียบเทียบที่เส้นไฟซ้าย จะ ON เมื่อ S1 ≠ S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'LD<> D0 K0','cmp'],
+      ['c22','FNC 229','LD<=','Load Compare (≤)','หน้าสัมผัสเปรียบเทียบที่เส้นไฟซ้าย จะ ON เมื่อ S1 ≤ S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'LDD<= C200 K50000','cmp'],
+      ['c22','FNC 230','LD>=','Load Compare (≥)','หน้าสัมผัสเปรียบเทียบที่เส้นไฟซ้าย จะ ON เมื่อ S1 ≥ S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'LD>= D10 K1000','cmp'],
+      ['c22','FNC 232','AND=','AND Compare (=)','ต่ออนุกรมหน้าสัมผัสเปรียบเทียบ จะ ON เมื่อ S1 = S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'AND= D0 K10','cmp'],
+      ['c22','FNC 233','AND>','AND Compare (>)','ต่ออนุกรมหน้าสัมผัสเปรียบเทียบ จะ ON เมื่อ S1 > S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'AND> D0 K0','cmp'],
+      ['c22','FNC 234','AND<','AND Compare (<)','ต่ออนุกรมหน้าสัมผัสเปรียบเทียบ จะ ON เมื่อ S1 < S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'AND< D0 K100','cmp'],
+      ['c22','FNC 236','AND<>','AND Compare (≠)','ต่ออนุกรมหน้าสัมผัสเปรียบเทียบ จะ ON เมื่อ S1 ≠ S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'AND<> D0 K-1','cmp'],
+      ['c22','FNC 237','AND<=','AND Compare (≤)','ต่ออนุกรมหน้าสัมผัสเปรียบเทียบ จะ ON เมื่อ S1 ≤ S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'AND<= D0 K500','cmp'],
+      ['c22','FNC 238','AND>=','AND Compare (≥)','ต่ออนุกรมหน้าสัมผัสเปรียบเทียบ จะ ON เมื่อ S1 ≥ S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'ANDD>= D10 K100000','cmp'],
+      ['c22','FNC 240','OR=','OR Compare (=)','ต่อขนานหน้าสัมผัสเปรียบเทียบ จะ ON เมื่อ S1 = S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'OR= C0 K5','cmp'],
+      ['c22','FNC 241','OR>','OR Compare (>)','ต่อขนานหน้าสัมผัสเปรียบเทียบ จะ ON เมื่อ S1 > S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'OR> D0 K100','cmp'],
+      ['c22','FNC 242','OR<','OR Compare (<)','ต่อขนานหน้าสัมผัสเปรียบเทียบ จะ ON เมื่อ S1 < S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'OR< D0 K10','cmp'],
+      ['c22','FNC 244','OR<>','OR Compare (≠)','ต่อขนานหน้าสัมผัสเปรียบเทียบ จะ ON เมื่อ S1 ≠ S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'OR<> D0 K0','cmp'],
+      ['c22','FNC 245','OR<=','OR Compare (≤)','ต่อขนานหน้าสัมผัสเปรียบเทียบ จะ ON เมื่อ S1 ≤ S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'OR<= D0 K20','cmp'],
+      ['c22','FNC 246','OR>=','OR Compare (≥)','ต่อขนานหน้าสัมผัสเปรียบเทียบ จะ ON เมื่อ S1 ≥ S2',7,'16/32',[['S1','ค่าที่ 1'],['S2','ค่าที่ 2']],'ORD>= D100 K100000','cmp'],
+
+      // --- 23. Data Table Operation FNC 256–269 (7) ---
+      ['c23','FNC 256','LIMIT','Limit Control','จำกัดขอบเขตค่า S3 ให้อยู่ในช่วง [S1..S2] (ต่ำกว่า S1 ออก S1, สูงกว่า S2 ออก S2) เก็บที่ D',4,'16/32P',[['S1','ค่าต่ำสุด (Min)'],['S2','ค่าสูงสุด (Max)'],['S3','ค่าอินพุต'],['D','ค่าเอาต์พุตหลังจำกัด']],'LIMIT K0 K4000 D0 D10','box','ต้องกำหนดให้ S1 ≤ S2 มิฉะนั้นจะเกิด Operation Error (K6706)'],
+      ['c23','FNC 257','BAND','Dead Band Control','สร้างย่านบอด (Dead Band) ช่วง [S1..S2] หากค่า S3 อยู่ในช่วงนี้จะให้เอาต์พุต D เป็น 0',4,'16/32P',[['S1','ขอบเขตล่าง Dead Band'],['S2','ขอบเขตบน Dead Band'],['S3','ค่าอินพุต'],['D','ค่าเอาต์พุต']],'BAND K-100 K100 D0 D10','box'],
+      ['c23','FNC 258','ZONE','Zone Control','เพิ่มค่า Bias ให้ค่าอินพุต S3 (ถ้า S3<0 บวก S1, ถ้า S3>0 บวก S2, ถ้า S3=0 ออก 0)',4,'16/32P',[['S1','ค่า Bias ด้านลบ'],['S2','ค่า Bias ด้านบวก'],['S3','ค่าอินพุต'],['D','ค่าเอาต์พุต']],'ZONE K-500 K500 D0 D10','box'],
+      ['c23','FNC 259','SCL','Scaling (Point Data)','แปลงสเกลเชิงเส้น/หลายช่วง (Scaling) ตามตารางพิกัด (X1,Y1, X2,Y2,...) ที่ตั้งไว้ใน S2 (นิยมใช้กับ Analog)',4,'16/32P',[['S1','ค่าอินพุต (แกน X)'],['S2','หัวตาราง [จำนวนจุด, X1,Y1,...]'],['D','ค่าเอาต์พุต (แกน Y)']],'SCL D0 R0 D10','box','ค่า X ในตารางต้องเรียงจากน้อยไปมากเสมอ และค่าอินพุต S1 ต้องอยู่ในช่วง [X1..Xn]'],
+      ['c23','FNC 260','DABIN','Decimal ASCII to BIN','แปลงข้อความตัวเลขฐาน 10 พร้อมเครื่องหมาย (3 Word / 6 Word) เป็นเลข BIN',4,'16/32P',[['S','ASCII ต้นทาง (3 หรือ 6 Word)'],['D','ปลายทางเลข BIN']],'DABINP D20 D0','box'],
+      ['c23','FNC 261','BINDA','BIN to Decimal ASCII','แปลงเลข BIN (16/32-bit) เป็นข้อความตัวเลขฐาน 10 ASCII พร้อมเครื่องหมาย (ตัดศูนย์นำหน้าเป็นช่องว่าง)',4,'16/32P',[['S','เลข BIN ต้นทาง'],['D','ปลายทางเก็บ ASCII']],'BINDAP D0 D20','box'],
+      ['c23','FNC 269','SCL2','Scaling 2 (X/Y Data)','แปลงสเกลตามตารางเหมือน SCL แต่จัดเรียงตารางแยกชุด X ทั้งหมดก่อนแล้วตามด้วยชุด Y ทั้งหมด',4,'16/32P',[['S1','ค่าอินพุต (แกน X)'],['S2','หัวตาราง [จำนวนจุด, X1..Xn, Y1..Yn]'],['D','ค่าเอาต์พุต (แกน Y)']],'SCL2 D0 R0 D10','box'],
+
+      // --- 24. External Device Communication FNC 270–276 (7) ---
+      ['c24','FNC 270','IVCK','Inverter Status Check','อ่านสถานะการทำงานของอินเวอร์เตอร์ Mitsubishi (เช่น ความถี่ H6F, กระแส H70, แรงดัน H71) ผ่าน RS-485',7,'16',[['S1','Station No. (K0~K31)'],['S2','รหัสคำสั่งอินเวอร์เตอร์ (Hex)'],['D','เก็บค่าที่อ่านได้'],['n','ช่องสื่อสาร (K1, K2)']],'IVCK K1 H6F D100 K1','box','รองรับอินเวอร์เตอร์ FREQROL ซีรีส์ 500/700/800 โดยต้องตั้งค่าพารามิเตอร์สื่อสาร ch1/ch2 ให้ตรงกัน'],
+      ['c24','FNC 271','IVDR','Inverter Drive','สั่งขับเคลื่อน/ควบคุมอินเวอร์เตอร์ (เช่น สั่งหมุน HFA, ตั้งความถี่ HED, รีเซ็ต HFD) ผ่าน RS-485',7,'16',[['S1','Station No. (K0~K31)'],['S2','รหัสคำสั่งควบคุม (Hex)'],['S3','ค่าคำสั่งหรือรีจิสเตอร์'],['n','ช่องสื่อสาร (K1, K2)']],'IVDR K1 HED K5000 K1','box','การสั่งรีเซ็ตอินเวอร์เตอร์ (HFD) ให้ใส่ค่า S3 เป็น H9696'],
+      ['c24','FNC 272','IVRD','Inverter Parameter Read','อ่านค่าพารามิเตอร์ (Pr.) ของอินเวอร์เตอร์ Mitsubishi ผ่าน RS-485',7,'16',[['S1','Station No. (K0~K31)'],['S2','หมายเลขพารามิเตอร์ (Pr.)'],['D','เก็บค่าพารามิเตอร์ที่อ่านได้'],['n','ช่องสื่อสาร (K1, K2)']],'IVRD K1 K7 D10 K1','box'],
+      ['c24','FNC 273','IVWR','Inverter Parameter Write','เขียนแก้ไขค่าพารามิเตอร์ (Pr.) ลงในอินเวอร์เตอร์ Mitsubishi ผ่าน RS-485',7,'16',[['S1','Station No. (K0~K31)'],['S2','หมายเลขพารามิเตอร์ (Pr.)'],['S3','ค่าที่ต้องการเขียน'],['n','ช่องสื่อสาร (K1, K2)']],'IVWR K1 K7 K50 K1','box'],
+      ['c24','FNC 274','IVBWR','Inverter Parameter Block Write','เขียนพารามิเตอร์อินเวอร์เตอร์ทีละหลายตัวพร้อมกันตามตาราง S3 (คู่ Pr. และค่าตั้ง)',4,'16',[['S1','Station No. (K0~K31)'],['S2','จำนวนพารามิเตอร์ที่เขียน'],['S3','หัวตารางพารามิเตอร์'],['n','ช่องสื่อสาร (K1, K2)']],'IVBWR K1 K5 D200 K1','box'],
+      ['c24','FNC 275','IVMC','Inverter Multi Command','ส่งคำสั่งขับ+ความถี่ และอ่านสถานะ+ความถี่จริงของอินเวอร์เตอร์ (ตระกูล 700/800) พร้อมกันในคำสั่งเดียว',7,'16',[['S1','Station No. (K0~K31)'],['S2','รูปแบบรับส่ง (H0000~H0011)'],['S3','ข้อมูลส่ง 2 Word'],['D','ข้อมูลรับ 2 Word'],['n','ช่องสื่อสาร']],'IVMC K1 H0000 D10 D20 K1','box'],
+      ['c24','FNC 276','ADPRW','MODBUS Read / Write','สื่อสารโปรโตคอล MODBUS (RTU/ASCII) ในฐานะ Master เพื่ออ่าน/เขียน Coil และ Register ของอุปกรณ์ Slave',7,'16',[['S','Slave Address (0~32)'],['S1','Function Code (H1~H17)'],['S2','MODBUS Address'],['S3','จำนวนจุด (Count)'],['S4/D','รีจิสเตอร์ต้นทาง/ปลายทางใน PLC']],'ADPRW K1 H3 H0 K10 D100','box','ต้องใช้ร่วมกับอะแดปเตอร์สื่อสารรุ่น -MB (เช่น FX3U-485ADP-MB / FX3U-232ADP-MB) และตั้ง D8400/D8401'],
+
+      // --- 25. Data Transfer 3 FNC 278–279 (2) ---
+      ['c25','FNC 278','RBFM','Divided BFM Read','แบ่งอ่านข้อมูล Buffer Memory (BFM) ขนาดใหญ่จากโมดูลเสริมทีละ n2 จุดต่อสแกน เพื่อไม่ให้ Scan Time ยาวเกิน',4,'16',[['m1','หมายเลขโมดูล (0~7)'],['m2','BFM เริ่มต้น'],['D','ปลายทางใน PLC'],['n1','จำนวนจุดทั้งหมด'],['n2','จำนวนจุดต่อ 1 สแกน']],'RBFM K2 K2001 D200 K80 K16','box','ต้องคงเงื่อนไขหน้าคำสั่ง ON ไว้จนกว่า M8029 (สำเร็จ) หรือ M8329 (ผิดพลาด) จะ ON'],
+      ['c25','FNC 279','WBFM','Divided BFM Write','แบ่งเขียนข้อมูลไปยัง Buffer Memory (BFM) ขนาดใหญ่ของโมดูลเสริมทีละ n2 จุดต่อสแกน',4,'16',[['m1','หมายเลขโมดูล (0~7)'],['m2','BFM เริ่มต้น'],['S','ข้อมูลต้นทางใน PLC'],['n1','จำนวนจุดทั้งหมด'],['n2','จำนวนจุดต่อ 1 สแกน']],'WBFM K2 K1001 D100 K80 K16','box'],
+
+      // --- 26. High-Speed Processing 2 FNC 280 (1) ---
+      ['c26','FNC 280','HSCT','High-Speed Counter Compare Table','เปรียบเทียบค่า High-Speed Counter กับตารางสูงสุด 128 จุด เพื่อสั่ง ON/OFF เอาต์พุตพร้อมกันสูงสุด 16 จุดทันที',4,'32',[['S1','หัวตารางเปรียบเทียบ'],['m','จำนวนจุดในตาราง (1~128)'],['S2','High-Speed Counter'],['D','เอาต์พุตเริ่มต้น'],['n','จำนวนเอาต์พุต (1~16)']],'DHSCT D200 K5 C235 Y010 K8','box','ใช้ได้เพียง 1 ครั้งต่อโปรแกรม และหากใช้กับ Hardware Counter จะถูกสลับเป็น Software Counter'],
+
+      // --- 27. Extension File Register FNC 290–295 (6) ---
+      ['c27','FNC 290','LOADR','Load From ER','โหลดข้อมูลจาก Extension File Register (ER ในตลับหน่วยความจำ/EEPROM) มายัง Extension Register (R ใน RAM)',6,'16P',[['S','R เริ่มต้น (โหลดจาก ER เลขเดียวกัน)'],['n','จำนวนจุดที่โหลด']],'LOADRP R0 K1000','box','บน FX3U/FX3UC ต้องติดตั้ง Memory Cassette จึงจะใช้งาน ER ได้'],
+      ['c27','FNC 291','SAVER','Save to ER','บันทึกข้อมูลจาก R ลง ER ในตลับ Flash Memory ทีละ 1 Sector (2048 จุด) ต้องเคลียร์ด้วย INITER ก่อน',4,'16',[['S','หัว Sector (R0, R2048,...)'],['m','จำนวนจุดที่เขียนต่อสแกน'],['D','เก็บจำนวนจุดที่เขียนแล้ว']],'SAVER R0 K128 D0','box','ต้องใช้ INITER ล้าง Sector เป้าหมายก่อนเขียนทุกครั้ง'],
+      ['c27','FNC 292','INITR','Initialize R and ER','ล้างค่าเริ่มต้นทั้ง R (RAM) และ ER (Flash Memory) ให้เป็น HFFFF ทีละ n Sector (1 Sector = 2048 จุด)',4,'16P',[['S','หัว Sector (R0, R2048,...)'],['n','จำนวน Sector (1~16)']],'INITRP R0 K1','box','Flash Memory มีอายุการเขียนซ้ำประมาณ 10,000 ครั้ง ต้องใช้แบบ Pulse (INITRP) เสมอ'],
+      ['c27','FNC 293','LOGR','Logging R and ER','บันทึกข้อมูล Log จากชุดอุปกรณ์ S ลงใน R และ ER ต่อเนื่องตามลำดับ พร้อมเก็บจำนวนข้อมูลที่ Log แล้วใน D2',4,'16P',[['S','หัวข้อมูลที่จะ Log'],['m','จำนวน Word ต่อครั้ง'],['D1','หัว Sector ที่เก็บ Log'],['n','จำนวน Sector'],['D2','เก็บจำนวนข้อมูลที่ Log แล้ว']],'LOGRP D1 K4 R2048 K2 D100','box'],
+      ['c27','FNC 294','RWER','Rewrite to ER','เขียนทับข้อมูลจาก R ลง ER ตามจำนวนจุด n ที่ต้องการได้ทันทีโดยไม่ต้องลบ Sector ก่อน',6,'16P',[['S','R เริ่มต้นที่ต้องการบันทึก'],['n','จำนวนจุดที่บันทึก']],'RWERP R10 K20','box','ใช้เวลา ~47ms ต่อ Sector ควรใช้ RWERP และขยาย Watchdog Timer (D8000) ก่อนรัน'],
+      ['c27','FNC 295','INITER','Initialize ER','ล้างค่าเริ่มต้นเฉพาะ ER ในตลับ Flash Memory ให้เป็น HFFFF ทีละ n Sector (ไม่ลบข้อมูลใน R)',4,'16P',[['S','หัว Sector (R0, R2048,...)'],['n','จำนวน Sector (1~16)']],'INITERP R0 K1','box'],
+
+      // --- 28. FX3U-CF-ADP FNC 300–305 (6) ---
+      ['c28','FNC 300','FLCRT','File Create / Check','สร้างไฟล์ CSV ใหม่บนการ์ด CF ผ่านโมดูล FX3U-CF-ADP หรือตรวจสอบการผูกหมายเลข File ID (0~63)',4,'16',[['S1','File ID (0=FIFO, 1~63)'],['S2','ชื่อไฟล์ (สูงสุด 8 ตัวอักษร)'],['S3','พารามิเตอร์สร้างไฟล์ (4 Word)'],['n','ช่องสื่อสาร (K1, K2)']],'FLCRT K1 "LOG01" D100 K1','box','รองรับบน FX3U/FX3UC Ver. 2.61 ขึ้นไป และห้ามใช้พอร์ตสื่อสารซ้ำกับ RS/RS2/MODBUS'],
+      ['c28','FNC 301','FLDEL','File Delete / CF Card Format','ลบไฟล์ CSV บนการ์ด CF ตาม File ID หรือฟอร์แมตการ์ด CF เป็นระบบ FAT16 (S1=K512, S2=K256)',4,'16',[['S1','File ID (-1=ทั้งหมด, 512=Format)'],['S2','วิธีลบ (0=ลบไฟล์, 1=ปลด ID)'],['n','ช่องสื่อสาร (K1, K2)']],'FLDEL K1 K0 K1','box'],
+      ['c28','FNC 302','FLWR','Data Write (CF Card)','เขียนข้อมูลจาก PLC ลงในไฟล์ CSV บนการ์ด CF หรือบัฟเฟอร์ของ FX3U-CF-ADP (เพิ่มแถวหรือเขียนทับได้)',4,'16',[['S1','File ID (0~63)'],['S2','หัวข้อมูลที่จะเขียน'],['S3','พารามิเตอร์การเขียน (5 Word)'],['D','ตำแหน่งแถว/คอลัมน์หลังเขียน (2 Word)'],['n','ช่องสื่อสาร']],'FLWR K1 D0 D100 D200 K1','box'],
+      ['c28','FNC 303','FLRD','Data Read (CF Card)','อ่านข้อมูลจากไฟล์ CSV บนการ์ด CF ตามตำแหน่งแถวและคอลัมน์ที่ระบุกลับมาเก็บในอุปกรณ์ PLC',4,'16',[['S1','File ID (0~63)'],['S2','พารามิเตอร์การอ่าน (4 Word)'],['D1','ปลายทางเก็บข้อมูลที่อ่าน'],['D2','จำนวนจุดข้อมูลในแถวนั้น'],['n','ช่องสื่อสาร']],'FLRD K1 D100 D0 D200 K1','box'],
+      ['c28','FNC 304','FLCMD','FX3U-CF-ADP Command','สั่งงานควบคุมโมดูล FX3U-CF-ADP เช่น บังคับเขียนบัฟเฟอร์ลงการ์ด (K-1), Mount (H100), Unmount (H200), ล้าง Error (H500)',4,'16',[['S','รหัสคำสั่งควบคุม'],['n','ช่องสื่อสาร (K1, K2)']],'FLCMD H200 K1','box','ควรสั่ง Unmount (H200) ก่อนถอดการ์ด CF ทุกครั้งเพื่อป้องกันข้อมูลเสียหาย'],
+      ['c28','FNC 305','FLSTRD','FX3U-CF-ADP Status Read','อ่านสถานะของโมดูล FX3U-CF-ADP และการ์ด CF เช่น พื้นที่ว่าง (H200), เวอร์ชัน (H300), Error Code (H500)',4,'16',[['S','รหัสสถานะที่ต้องการอ่าน'],['D','ปลายทางเก็บค่าสถานะ'],['n','ช่องสื่อสาร (K1, K2)']],'FLSTRD H200 D300 K1','box']
+    ];
+
+    const INSTRUCTIONS = RAW_INSTRUCTIONS.map((r, idx) => ({
+      id: idx,
+      cat: r[0],
+      catName: CAT_MAP[r[0]],
+      fnc: r[1],
+      m: r[2],
+      en: r[3],
+      th: r[4],
+      models: r[5],
+      flags: r[6],
+      ops: r[7],
+      ex: r[8],
+      ltype: r[9],
+      tip: r[10] || '',
+      searchBlob: `${r[1]} ${r[2]} ${r[3]} ${r[4]} ${CAT_MAP[r[0]]} ${r[8]} ${r[10] || ''}`.toLowerCase()
+    }));
+
+    // =========================================================================
+    // 3. DEVICE COMPARISON TABLE & SPECIAL DEVICES DATA
+    // =========================================================================
+    const DEVICE_TABLE = [
+      { name: 'Input Relay (X)', sub: 'เลขฐาน 8 (Octal)', fx3s: 'X000 ~ X017 (16 จุด)', fx3g: 'X000 ~ X177 (สูงสุด 128 จุด รวม X+Y)', fx3u: 'X000 ~ X367 (สูงสุด 248 จุด, รวม X+Y สูงสุด 256 จุด)', note: 'ไม่มีเลข 8 และ 9 (เช่น X007 → X010)' },
+      { name: 'Output Relay (Y)', sub: 'เลขฐาน 8 (Octal)', fx3s: 'Y000 ~ Y015 (14 จุด)', fx3g: 'Y000 ~ Y177 (สูงสุด 128 จุด รวม X+Y)', fx3u: 'Y000 ~ Y367 (สูงสุด 248 จุด, รวม X+Y สูงสุด 256 จุด)', note: 'Y000~Y002 (รุ่นทรานซิสเตอร์) ใช้ส่งพัลส์ความเร็วสูง' },
+      { name: 'Auxiliary Relay (M)', sub: 'รีเลย์ช่วยภายใน', fx3s: 'General: M0~M383, M512~M1535<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: M384~M511 (128 จุด)</span><br>Special: M8000~M8511', fx3g: 'General: M0~M383, M1536~M7679*<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: M384~M1535 (1152 จุด)</span><br>Special: M8000~M8511', fx3u: 'General: M0~M499 (ปรับช่วงได้)<br><span class="text-amber-600 dark:text-amber-400 font-semibold">Battery Latch: M500~M1023 (ปรับได้), M1024~M7679 (คงที่)</span><br>Special: M8000~M8511', note: '*FX3G/3GC เปลี่ยนช่วง General เป็น Battery Latch ได้เมื่อใส่ถ่านเสริม' },
+      { name: 'State Relay (S)', sub: 'สำหรับ SFC / Step Ladder', fx3s: '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Initial (EEPROM): S0~S9</span><br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: S10~S127</span><br>General: S128~S255', fx3g: '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Initial (EEPROM): S0~S9</span><br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: S10~S899, Annunc: S900~S999</span><br>General: S1000~S4095', fx3u: 'Initial: S0~S9, General: S10~S499<br><span class="text-amber-600 dark:text-amber-400 font-semibold">Battery Latch: S500~S899, Annunc: S900~S999</span><br><span class="text-amber-600 dark:text-amber-400 font-semibold">Fixed Latch: S1000~S4095</span>', note: 'S900~S999 ใช้เป็น Annunciator แจ้งเตือน Error (FX3G/3U)' },
+      { name: 'Timer (T)', sub: 'On-Delay Timer', fx3s: '100ms: T0~T31<br>100/10ms: T32~T62 (M8028)<br>1ms: T63~T127<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">Retentive (EEPROM): T128~T131 (1ms), T132~T137 (100ms)</span>', fx3g: '100ms: T0~T191 (T192~T199 สำหรับ Routine)<br>10ms: T200~T245 | 1ms: T256~T319<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">Retentive (EEPROM): T246~T249 (1ms), T250~T255 (100ms)</span>', fx3u: '100ms: T0~T191 (T192~T199 สำหรับ Routine)<br>10ms: T200~T245 | 1ms: T256~T511<br><span class="text-amber-600 dark:text-amber-400 font-semibold">Retentive (Battery): T246~T249 (1ms), T250~T255 (100ms)</span>', note: 'Retentive Timer จำเวลาสะสม ต้องใช้ RST เพื่อรีเซ็ต' },
+      { name: 'Counter (C)', sub: '16-bit Up & 32-bit Up/Down', fx3s: '16-bit General: C0~C15<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">16-bit EEPROM: C16~C31</span><br>32-bit General: C200~C234', fx3g: '16-bit General: C0~C15<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">16-bit EEPROM: C16~C199</span><br>32-bit General: C200~C219<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">32-bit EEPROM: C220~C234</span>', fx3u: '16-bit General: C0~C99<br><span class="text-amber-600 dark:text-amber-400 font-semibold">16-bit Battery: C100~C199</span><br>32-bit General: C200~C219<br><span class="text-amber-600 dark:text-amber-400 font-semibold">32-bit Battery: C220~C234</span>', note: '32-bit Counter เปลี่ยนทิศทางนับลงด้วย M8200~M8234' },
+      { name: 'High-Speed Counter (C)', sub: '32-bit นับความเร็วสูง', fx3s: '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">C235~C255 (EEPROM)</span><br>1-phase: 60kHz×2, 10kHz×4<br>2-phase: 30kHz×1, 5kHz×1', fx3g: '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">C235~C255 (EEPROM)</span><br>1-phase: 60kHz×4, 10kHz×2<br>2-phase: 30kHz×2, 5kHz×1', fx3u: '<span class="text-amber-600 dark:text-amber-400 font-semibold">C235~C255 (Battery, สูงสุด 8 จุด)</span><br>H/W 1-ph: 100kHz×6 (200kHz กับ ADP)<br>H/W 2-ph: 50kHz (100kHz กับ ADP)', note: 'ใช้กับอินพุต X000~X007 (ห้ามใช้ซ้ำกับ Input Interrupt/SPD)' },
+      { name: 'Data Register (D)', sub: '16-bit (ใช้คู่เป็น 32-bit)', fx3s: 'General: D0~D127, D256~D2999<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: D128~D255</span><br>File Reg: D1000~D2999 (สูงสุด 2,000)<br>Special: D8000~D8511', fx3g: 'General: D0~D127, D1100~D7999<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: D128~D1099</span><br>File Reg: D1000~D7999 (สูงสุด 7,000)<br>Special: D8000~D8511', fx3u: 'General: D0~D199 (ปรับได้)<br><span class="text-amber-600 dark:text-amber-400 font-semibold">Battery: D200~D511 (ปรับได้), D512~D7999 (คงที่)</span><br>File Reg: D1000~D7999 (สูงสุด 7,000)<br>Special: D8000~D8511', note: 'File Register ตั้งค่าได้ทีละ 500 จุด (1 บล็อก = 500 สเต็ป)' },
+      { name: 'Extension Register (R / ER)', sub: 'รีจิสเตอร์ขยายความจุสูง', fx3s: '<span class="text-slate-400">ไม่รองรับ</span>', fx3g: 'R0 ~ R23999 (24,000 จุด)<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">ER0 ~ ER23999 (EEPROM ในเครื่อง)</span>', fx3u: '<span class="text-amber-600 dark:text-amber-400 font-semibold">R0 ~ R32767 (32,768 จุด, Battery)</span><br>ER0 ~ ER32767 (ต้องใส่ Memory Cassette)', note: 'ER อ่านเขียนผ่านคำสั่ง LOADR, SAVER, RWER, LOGR' },
+      { name: 'Index Register (V, Z)', sub: '16-bit เลื่อนแอดเดรส', fx3s: 'V0~V7, Z0~Z7 (16 จุด)', fx3g: 'V0~V7, Z0~Z7 (16 จุด)', fx3u: 'V0~V7, Z0~Z7 (16 จุด)', note: 'เมื่อใช้ 32-bit ให้ใช้ Z เป็นบิตต่ำ คู่กับ V เป็นบิตสูง' },
+      { name: 'Pointer (P, I) & Nesting (N)', sub: 'ป้ายกระโดด & อินเทอร์รัปต์', fx3s: 'Branch: P0~P255 (256 จุด)<br>Input Int: I0~I5 | Timer Int: I6~I8<br>MC Nesting: N0~N7', fx3g: 'Branch: P0~P2047 (2,048 จุด)<br>Input Int: I0~I5 | Timer Int: I6~I8<br>MC Nesting: N0~N7', fx3u: 'Branch: P0~P4095 (4,096 จุด)<br>Input Int: I0~I5 | Timer Int: I6~I8<br>Counter Int: I010~I060 | Nesting: N0~N7', note: 'P63 สงวนไว้สำหรับ CJ กระโดดไป END (ห้ามสร้างป้าย P63)' },
+      { name: 'Constants (K, H, E)', sub: 'ค่าคงที่', fx3s: 'K (16/32-bit), H (16/32-bit), E (32-bit Float)', fx3g: 'K (16/32-bit), H (16/32-bit), E (32-bit Float Ver.1.10+)', fx3u: 'K (16/32-bit), H (16/32-bit), E (32-bit Float), "String" (สูงสุด 32 ตัว)', note: 'ค่าคงที่ K ในคำสั่ง Float จะถูกแปลงเป็น Float อัตโนมัติ' }
+    ];
+
+    const SPECIAL_M_LIST = [
+      ['M8000', 'RUN Monitor (NO) — ON ตลอดเวลาขณะที่ PLC อยู่ในโหมด RUN'],
+      ['M8002', 'Initial Pulse (NO) — ON เพียง 1 Scan แรกเมื่อ PLC เปลี่ยนจาก STOP → RUN'],
+      ['M8011', 'Clock Pulse 10 ms (ON 5ms / OFF 5ms)'],
+      ['M8012', 'Clock Pulse 100 ms (ON 50ms / OFF 50ms)'],
+      ['M8013', 'Clock Pulse 1 วินาที (ON 0.5s / OFF 0.5s) นิยมใช้ทำไฟกระพริบ'],
+      ['M8014', 'Clock Pulse 1 นาที (ON 30s / OFF 30s)'],
+      ['M8020', 'Zero Flag — ON เมื่อผลลัพธ์การคำนวณเป็น 0'],
+      ['M8021', 'Borrow Flag — ON เมื่อผลลัพธ์ติดลบต่ำกว่าขีดจำกัด (Underflow)'],
+      ['M8022', 'Carry Flag — ON เมื่อผลลัพธ์เกินขีดจำกัด (Overflow) หรือบิตล้นจากการ Shift'],
+      ['M8029', 'Instruction Execution Complete — ON เมื่อคำสั่งที่ใช้หลาย Scan ทำงานเสร็จ'],
+      ['M8033', 'Memory Hold STOP — คงสถานะเอาต์พุตและข้อมูลเดิมไว้แม้ PLC หยุด (STOP)'],
+      ['M8034', 'All Outputs Disable — ปิดเอาต์พุตจริงทั้งหมด (Y) ขณะที่โปรแกรมยังรันอยู่'],
+      ['M8067', 'Operation Error Flag — ON เมื่อเกิดข้อผิดพลาดระหว่างรันคำสั่ง (ดูรหัสที่ D8067)']
+    ];
+
+    const SPECIAL_D_LIST = [
+      ['D8000', 'Watchdog Timer — ค่าตั้งเวลาตรวจสอบ Scan Time (ค่าเริ่มต้น 200 ms)'],
+      ['D8010', 'Present Scan Time — เวลาสแกนปัจจุบัน (หน่วย 0.1 ms)'],
+      ['D8011', 'Minimum Scan Time — เวลาสแกนต่ำสุด (หน่วย 0.1 ms)'],
+      ['D8012', 'Maximum Scan Time — เวลาสแกนสูงสุด (หน่วย 0.1 ms)'],
+      ['D8013', 'RTC วินาที (0 ~ 59)'],
+      ['D8014', 'RTC นาที (0 ~ 59)'],
+      ['D8015', 'RTC ชั่วโมง (0 ~ 23)'],
+      ['D8016', 'RTC วันที่ (1 ~ 31)'],
+      ['D8017', 'RTC เดือน (1 ~ 12)'],
+      ['D8018', 'RTC ปี ค.ศ. (00 ~ 99 หรือ 4 หลักเมื่อย้าย K2000 ใส่ตอนเริ่มต้น)'],
+      ['D8019', 'RTC วันในสัปดาห์ (0=อาทิตย์ ~ 6=เสาร์)'],
+      ['D8020', 'Input Filter Adjustment — ปรับเวลาฟิลเตอร์อินพุต X000~X017 (เริ่มต้น 10 ms)'],
+      ['D8030 / D8031', 'Built-in Analog Volume VR1 / VR2 (0 ~ 255) บนเครื่อง FX3S / FX3G']
+    ];
+
+    // =========================================================================
+    // 4. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const state = {
+      search: '',
+      category: 'all',
+      model: 'all',
+      onlyBookmarks: false,
+      bookmarks: new Set(),
+      selectedInstruction: null
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('fx3_bookmarks_v2') || '[]');
+      if (Array.isArray(saved)) saved.forEach(m => state.bookmarks.add(m));
+    } catch (e) {}
+
+    function saveBookmarks() {
+      try { localStorage.setItem('fx3_bookmarks_v2', JSON.stringify([...state.bookmarks])); } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. THEME TOGGLE
+    // =========================================================================
+    const htmlEl = document.documentElement;
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(isDark) {
+      htmlEl.classList.toggle('dark', isDark);
+      themeLabel.textContent = isDark ? 'โหมดสว่าง' : 'โหมดมืด';
+      try { localStorage.setItem('fx3_theme_v2', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    try {
+      const savedTheme = localStorage.getItem('fx3_theme_v2');
+      applyTheme(savedTheme ? savedTheme === 'dark' : true);
+    } catch (e) { applyTheme(true); }
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      applyTheme(!htmlEl.classList.contains('dark'));
+    });
+
+    // =========================================================================
+    // 6. TABS NAVIGATION
+    // =========================================================================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          const active = b.dataset.tab === target;
+          b.className = active
+            ? 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 shrink-0 cursor-pointer bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+            : 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 shrink-0 cursor-pointer bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        });
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+      });
+    });
+
+    // =========================================================================
+    // 7. BADGES & DYNAMIC SVG LADDER DIAGRAM
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderModelBadges(mask, compact) {
+      const pad = compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs';
+      const items = [
+        { bit: 1, label: 'FX3S' },
+        { bit: 2, label: 'FX3G-3GC' },
+        { bit: 4, label: 'FX3U-3UC' }
+      ];
+      return items.map(it => {
+        const ok = (mask & it.bit) !== 0;
+        if (compact && !ok) return '';
+        const cls = ok
+          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
+          : 'bg-slate-100 text-slate-400 dark:bg-slate-800/50 dark:text-slate-600 border-slate-200 dark:border-slate-800 line-through';
+        return `<span class="${pad} rounded-md font-mono font-semibold border ${cls}">${it.label}</span>`;
+      }).join('');
+    }
+
+    function renderFlagBadges(flags, compact) {
+      const pad = compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-1 text-xs';
+      const out = [];
+      if (flags === 'B') {
+        out.push(`<span class="${pad} rounded-md font-mono font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Basic</span>`);
+      } else if (flags === 'IND') {
+        out.push(`<span class="${pad} rounded-md font-mono font-semibold bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300">Independent</span>`);
+      } else {
+        if (flags.includes('16')) out.push(`<span class="${pad} rounded-md font-mono font-semibold bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300">16-bit</span>`);
+        if (flags.includes('32')) out.push(`<span class="${pad} rounded-md font-mono font-semibold bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">32-bit (D)</span>`);
+        if (flags.includes('P')) out.push(`<span class="${pad} rounded-md font-mono font-semibold bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300">Pulse (P)</span>`);
+      }
+      return out.join('');
+    }
+
+    function renderLadderSVG(inst) {
+      // ---------- helpers ----------
+      const WIRE = '#94a3b8', BLUE = '#38bdf8', AMBER = '#fbbf24', GREEN = '#34d399', RED = '#E60012', GREY = '#475569';
+      const esc = escapeHtml;
+      const line = (x1, y1, x2, y2, c = WIRE, w = 2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+      const txt = (x, y, s, c = '#cbd5e1', sz = 11, wt = 600) => `<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${sz}" font-weight="${wt}">${esc(s)}</text>`;
+      const dot = (x, y, c = WIRE) => `<circle cx="${x}" cy="${y}" r="3" fill="${c}"/>`;
+
+      // contact centred at (cx, y). kind: no | nc | p | f. hl = this is the instruction being explained
+      function contact(cx, y, kind, label, hl, tag) {
+        const c = hl ? AMBER : BLUE;
+        let s = line(cx - 9, y - 13, cx - 9, y + 13, c, 2.5) + line(cx + 9, y - 13, cx + 9, y + 13, c, 2.5);
+        if (kind === 'nc') s += line(cx - 6, y + 11, cx + 6, y - 11, hl ? AMBER : '#f43f5e', 2.2);
+        if (kind === 'p') s += `<path d="M${cx} ${y + 8} V${y - 8} M${cx - 4} ${y - 4} L${cx} ${y - 9} L${cx + 4} ${y - 4}" fill="none" stroke="${hl ? AMBER : GREEN}" stroke-width="2"/>`;
+        if (kind === 'f') s += `<path d="M${cx} ${y - 8} V${y + 8} M${cx - 4} ${y + 4} L${cx} ${y + 9} L${cx + 4} ${y + 4}" fill="none" stroke="${hl ? AMBER : AMBER}" stroke-width="2"/>`;
+        s += txt(cx, y - 19, label, hl ? AMBER : '#cbd5e1', 11, hl ? 800 : 600);
+        if (tag) s += txt(cx, y + 28, tag, AMBER, 10, 800);
+        return s;
+      }
+      function coil(cx, y, label, hl) {
+        const c = hl ? AMBER : GREEN;
+        return `<path d="M${cx - 22} ${y - 13} C${cx - 31} ${y - 6} ${cx - 31} ${y + 6} ${cx - 22} ${y + 13}" fill="none" stroke="${c}" stroke-width="2.5"/>` +
+               `<path d="M${cx + 22} ${y - 13} C${cx + 31} ${y - 6} ${cx + 31} ${y + 6} ${cx + 22} ${y + 13}" fill="none" stroke="${c}" stroke-width="2.5"/>` +
+               txt(cx, y + 4, label, c, 12, 700);
+      }
+      function box(x, y, w, label, hl, sub) {
+        const c = hl ? AMBER : GREEN;
+        return `<rect x="${x}" y="${y - 17}" width="${w}" height="34" rx="6" fill="#0f172a" stroke="${c}" stroke-width="2"/>` +
+               txt(x + w / 2, y + 5, label, c, 12, 700) + (sub ? txt(x + w / 2, y - 22, sub, '#94a3b8', 10) : '');
+      }
+      // comparison contact: |[ = D0 K100 ]|
+      function cmpContact(cx, y, label, hl) {
+        const c = hl ? AMBER : BLUE, w = 124;
+        return line(cx - w / 2, y - 13, cx - w / 2, y + 13, c, 2.5) + line(cx + w / 2, y - 13, cx + w / 2, y + 13, c, 2.5) +
+               txt(cx, y + 4, label, c, 11, 700);
+      }
+      const wrap = (w, h, body, rightBus = true) => `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-lg h-auto font-mono">
+          ${line(20, 6, 20, h - 6, RED, 3)}
+          ${rightBus ? line(w - 20, 6, w - 20, h - 6, GREY, 2) : ''}
+          ${body}
+        </svg>`;
+      const listing = (rows, hlIdx) => `
+        <div class="mt-3 inline-block text-left font-mono text-xs leading-relaxed text-slate-400 border-t border-slate-800 pt-2">` +
+        rows.map((r, i) => `<div class="${i === hlIdx ? 'text-amber-300 font-bold' : ''}">${i === hlIdx ? '▶' : '&nbsp;'} ${esc(r)}</div>`).join('') + `</div>`;
+      const out = (svg, rows, hlIdx) => `<div class="flex flex-col items-center w-full">${svg}${rows ? listing(rows, hlIdx) : ''}</div>`;
+
+      const m = inst.m;
+      const exFirst = String(inst.ex || m).split('/')[0].trim();            // e.g. "OUT Y000", "SET Y000", "MC N0 M100"
+      const exOps = exFirst.split(/\s+/).slice(1);                          // operands only
+      const dev = exOps[0] || 'X001';
+      const Y = 'Y000';
+
+      // ---------- 1) LD / LDI / LDP / LDF ----------
+      const kindOf = { LD: 'no', LDI: 'nc', LDP: 'p', LDF: 'f', AND: 'no', ANI: 'nc', ANDP: 'p', ANDF: 'f', OR: 'no', ORI: 'nc', ORP: 'p', ORF: 'f' };
+      if (/^(LD|LDI|LDP|LDF)$/.test(m)) {
+        const d = dev;
+        const body = line(20, 40, 150, 40) + contact(150, 40, kindOf[m], d, true, m) +
+                     line(168, 40, 330, 40) + coil(360, 40, Y) + line(391, 40, 440, 40);
+        return out(wrap(460, 76, body), [`${m}  ${d}`, `OUT ${Y}`], 0);
+      }
+
+      // ---------- 2) AND family: series ----------
+      if (/^(AND|ANI|ANDP|ANDF)$/.test(m)) {
+        const d = dev === 'X000' ? 'X001' : dev, first = d === 'X000' ? 'X001' : 'X000';
+        const body = line(20, 40, 100, 40) + contact(100, 40, 'no', first, false) +
+                     line(118, 40, 212, 40) + contact(230, 40, kindOf[m], d, true, m) +
+                     line(248, 40, 330, 40) + coil(360, 40, Y) + line(391, 40, 440, 40);
+        return out(wrap(460, 76, body), [`LD  ${first}`, `${m}  ${d}`, `OUT ${Y}`], 1);
+      }
+
+      // ---------- 3) OR family: parallel ----------
+      if (/^(OR|ORI|ORP|ORF)$/.test(m)) {
+        const d = dev === 'X000' ? 'X001' : dev, first = 'X000';
+        const y1 = 40, y2 = 92, xa = 90, xb = 250, cx = 170;
+        const body = line(20, y1, xa, y1) + line(xa, y1, xb, y1) + contact(cx, y1, 'no', first, false) +
+                     // lower (parallel) branch
+                     line(xa, y1, xa, y2) + line(xa, y2, cx - 9, y2) + contact(cx, y2, kindOf[m], d, true, m) +
+                     line(cx + 9, y2, xb, y2) + line(xb, y2, xb, y1) + dot(xa, y1) + dot(xb, y1) +
+                     line(xb, y1, 330, y1) + coil(360, y1, Y) + line(391, y1, 440, y1);
+        return out(wrap(460, 128, body), [`LD  ${first}`, `${m}  ${d}`, `OUT ${Y}`], 1);
+      }
+
+      // ---------- 4) ANB : (X000 // X001) in series with (X002 // X003) ----------
+      if (m === 'ANB') {
+        const y1 = 40, y2 = 92;
+        const blk = (xa, xb, cx, n1, n2) =>
+          line(xa, y1, xb, y1) + contact(cx, y1, 'no', n1, false) +
+          line(xa, y1, xa, y2) + line(xa, y2, cx - 9, y2) + contact(cx, y2, 'no', n2, false) + line(cx + 9, y2, xb, y2) +
+          line(xb, y2, xb, y1) + dot(xa, y1) + dot(xb, y1);
+        const body = line(20, y1, 60, y1) + blk(60, 180, 120, 'X000', 'X001') +
+                     line(180, y1, 200, y1, AMBER, 3) + txt(190, y1 - 20, 'ANB', AMBER, 11, 800) +
+                     blk(200, 320, 260, 'X002', 'X003') + line(320, y1, 340, y1) + coil(370, y1, Y) + line(401, y1, 440, y1);
+        return out(wrap(460, 128, body), ['LD  X000', 'OR  X001', 'LD  X002', 'OR  X003', 'ANB', `OUT ${Y}`], 4);
+      }
+
+      // ---------- 5) ORB : (X000-X001) // (X002-X003) ----------
+      if (m === 'ORB') {
+        const y1 = 40, y2 = 92, xa = 50, xb = 290;
+        const body = line(20, y1, xa, y1) + line(xa, y1, 110, y1) + contact(110, y1, 'no', 'X000', false) + line(128, y1, 192, y1) +
+                     contact(210, y1, 'no', 'X001', false) + line(228, y1, xb, y1) +
+                     line(xa, y1, xa, y2, AMBER, 3) + line(xa, y2, 110 - 9, y2) + contact(110, y2, 'no', 'X002', false) + line(128, y2, 192, y2) +
+                     contact(210, y2, 'no', 'X003', false) + line(228, y2, xb, y2) + line(xb, y2, xb, y1, AMBER, 3) +
+                     dot(xa, y1, AMBER) + dot(xb, y1, AMBER) + txt(xa + 2, y1 - 20, 'ORB', AMBER, 11, 800) +
+                     line(xb, y1, 330, y1) + coil(360, y1, Y) + line(391, y1, 440, y1);
+        return out(wrap(460, 128, body), ['LD  X000', 'AND X001', 'LD  X002', 'AND X003', 'ORB', `OUT ${Y}`], 4);
+      }
+
+      // ---------- 6) MPS / MRD / MPP : branch outputs ----------
+      if (m === 'MPS' || m === 'MRD' || m === 'MPP') {
+        const idx = { MPS: 0, MRD: 1, MPP: 2 }[m];
+        const ys = [40, 92, 144], xj = 120;
+        const tags = ['MPS', 'MRD', 'MPP'];
+        let body = line(20, ys[0], 70, ys[0]) + contact(80, ys[0], 'no', 'X000', false) + line(98, ys[0], xj, ys[0]) +
+                   line(xj, ys[0], xj, ys[2]);
+        ys.forEach((y, i) => { body += dot(xj, y, i === idx ? AMBER : WIRE) + txt(xj + 4, y - 8, tags[i], i === idx ? AMBER : '#64748b', 10, i === idx ? 800 : 600).replace('text-anchor="middle"', 'text-anchor="start"'); });
+        // branch 1 and 2 have a series contact; branch 3 goes straight to the coil
+        body += line(xj, ys[0], 200, ys[0]) + contact(215, ys[0], 'no', 'X001', false) + line(233, ys[0], 330, ys[0]) + coil(360, ys[0], 'Y000') + line(391, ys[0], 440, ys[0]);
+        body += line(xj, ys[1], 200, ys[1]) + contact(215, ys[1], 'no', 'X002', false) + line(233, ys[1], 330, ys[1]) + coil(360, ys[1], 'Y001') + line(391, ys[1], 440, ys[1]);
+        body += line(xj, ys[2], 330, ys[2]) + coil(360, ys[2], 'Y002') + line(391, ys[2], 440, ys[2]);
+        const rows = ['LD  X000', 'MPS', 'AND X001', 'OUT Y000', 'MRD', 'AND X002', 'OUT Y001', 'MPP', 'OUT Y002'];
+        return out(wrap(460, 170, body), rows, [1, 4, 7][idx]);
+      }
+
+      // ---------- 7) INV ----------
+      if (m === 'INV') {
+        const body = line(20, 40, 110, 40) + contact(110, 40, 'no', 'X000', false) + line(128, 40, 200, 40) +
+                     line(200, 40, 240, 40, AMBER, 2.5) + line(228, 22, 212, 58, AMBER, 3) + txt(220, 14, 'INV', AMBER, 11, 800) +
+                     line(240, 40, 330, 40) + coil(360, 40, Y) + line(391, 40, 440, 40);
+        return out(wrap(460, 76, body), ['LD  X000', 'INV', `OUT ${Y}`], 1);
+      }
+
+      // ---------- 8) MEP / MEF ----------
+      if (m === 'MEP' || m === 'MEF') {
+        const up = m === 'MEP';
+        const sym = `<rect x="204" y="25" width="32" height="30" rx="4" fill="#0f172a" stroke="${AMBER}" stroke-width="2"/>` +
+          (up ? `<path d="M220 49 V31 M215 36 L220 30 L225 36" fill="none" stroke="${AMBER}" stroke-width="2"/>`
+              : `<path d="M220 31 V49 M215 44 L220 50 L225 44" fill="none" stroke="${AMBER}" stroke-width="2"/>`);
+        const body = line(20, 40, 80, 40) + contact(90, 40, 'no', 'X000', false) + line(108, 40, 150, 40) + contact(160, 40, 'no', 'X001', false) +
+                     line(178, 40, 204, 40) + sym + txt(220, 14, m, AMBER, 11, 800) + line(236, 40, 330, 40) + coil(360, 40, Y) + line(391, 40, 440, 40);
+        return out(wrap(460, 76, body), ['LD  X000', 'AND X001', m, `OUT ${Y}`], 2);
+      }
+
+      // ---------- 9) OUT ----------
+      if (m === 'OUT') {
+        const d = exOps[0] || Y;
+        const body = line(20, 40, 150, 40) + contact(150, 40, 'no', 'X000', false) + line(168, 40, 330, 40) + coil(360, 40, d, true) + line(391, 40, 440, 40);
+        return out(wrap(460, 76, body), ['LD  X000', `OUT ${d}`], 1);
+      }
+
+      // ---------- 10) SET / RST / PLS / PLF : coil-type box ----------
+      if (inst.ltype === 'coil_box') {
+        const label = exFirst;
+        const w = Math.max(110, label.length * 9 + 24), bx = 250;
+        const body = line(20, 40, 120, 40) + contact(120, 40, 'no', 'X000', false) + line(138, 40, bx, 40) +
+                     box(bx, 40, w, label, true) + line(bx + w, 40, 440, 40);
+        return out(wrap(460, 76, body), ['LD  X000', label], 1);
+      }
+
+      // ---------- 11) comparison contacts (LD= / AND> / OR<= ...) ----------
+      if (inst.ltype === 'cmp') {
+        const mm = /^(LD|AND|OR)(D?)(.*)$/.exec(m) || [];
+        const kind = mm[1] || 'LD', op = (mm[3] || '=');
+        const cmpLabel = `${op}  S1  S2`;
+        if (kind === 'LD') {
+          const body = line(20, 40, 118, 40) + cmpContact(180, 40, cmpLabel, true) + line(242, 40, 330, 40) + coil(360, 40, Y) + line(391, 40, 440, 40);
+          return out(wrap(460, 76, body), [`${m}  S1 S2`, `OUT ${Y}`], 0);
+        }
+        if (kind === 'AND') {
+          const body = line(20, 40, 60, 40) + contact(70, 40, 'no', 'X000', false) + line(88, 40, 138, 40) + cmpContact(200, 40, cmpLabel, true) +
+                       line(262, 40, 330, 40) + coil(360, 40, Y) + line(391, 40, 440, 40);
+          return out(wrap(460, 76, body), ['LD  X000', `${m}  S1 S2`, `OUT ${Y}`], 1);
+        }
+        // OR
+        const y1 = 40, y2 = 92, xa = 50, xb = 290, cx = 170;
+        const body = line(20, y1, xa, y1) + line(xa, y1, xb, y1) + contact(cx, y1, 'no', 'X000', false) +
+                     line(xa, y1, xa, y2) + line(xa, y2, cx - 62, y2) + cmpContact(cx, y2, cmpLabel, true) + line(cx + 62, y2, xb, y2) + line(xb, y2, xb, y1) +
+                     dot(xa, y1) + dot(xb, y1) + line(xb, y1, 330, y1) + coil(360, y1, Y) + line(391, y1, 440, y1);
+        return out(wrap(460, 128, body), ['LD  X000', `${m}  S1 S2`, `OUT ${Y}`], 1);
+      }
+
+      // ---------- 12) rail-style boxes (MCR, STL, RET, NOP, END) and MC ----------
+      if (inst.ltype === 'rail' || inst.ltype === 'box' && /^(MC)$/.test(m)) {
+        const label = exFirst;
+        const w = Math.max(100, label.length * 9 + 28), bx = 110;
+        if (m === 'MC') {
+          const body = line(20, 40, 90, 40) + contact(100, 40, 'no', 'X000', false) + line(118, 40, 170, 40) + box(170, 40, w, label, true) + line(170 + w, 40, 440, 40);
+          return out(wrap(460, 76, body), ['LD  X000', label], 1);
+        }
+        const body = line(20, 40, bx, 40) + box(bx, 40, w, label, true) + line(bx + w, 40, 440, 40);
+        return out(wrap(460, 76, body), [label], 0);
+      }
+
+      // ---------- 13) applied instruction box (FNC) ----------
+      const opLabels = inst.ops.map(o => o[0]);
+      const parts = [m, ...opLabels];
+      const boxW = Math.min(360, Math.max(180, parts.length * 56 + 26));
+      const boxX = 135, totalW = boxX + boxW + 40, cellW = boxW / parts.length;
+      const cells = parts.map((p, i) => {
+        const cx = boxX + i * cellW + cellW / 2;
+        const sep = i > 0 ? line(boxX + i * cellW, 22, boxX + i * cellW, 58, '#334155', 1.5) : '';
+        return sep + txt(cx, 45, p, i === 0 ? GREEN : '#e2e8f0', 12, i === 0 ? 700 : 600);
+      }).join('');
+      const body = line(20, 40, 65, 40) + contact(74, 40, 'no', 'X000', false) + line(92, 40, boxX, 40) +
+                   `<rect x="${boxX}" y="22" width="${boxW}" height="36" rx="6" fill="#0f172a" stroke="${GREEN}" stroke-width="2"/>` + cells +
+                   txt(boxX + boxW / 2, 15, inst.fnc, '#94a3b8', 10) + line(boxX + boxW, 40, totalW - 20, 40);
+      return out(wrap(totalW, 76, body), null);
+    }
+
+    // =========================================================================
+    // 8. RENDER UI LISTS & TABLES
+    // =========================================================================
+    const categoryPillsEl = document.getElementById('categoryPills');
+    const categorySelectEl = document.getElementById('categorySelect');
+    const cardsGridEl = document.getElementById('cardsGrid');
+    const emptyStateEl = document.getElementById('emptyState');
+    const resultCountEl = document.getElementById('resultCount');
+    const totalCountEl = document.getElementById('totalCount');
+    const headerTotalCountEl = document.getElementById('headerTotalCount');
+    const bookmarkCountEl = document.getElementById('bookmarkCount');
+
+    totalCountEl.textContent = INSTRUCTIONS.length;
+    headerTotalCountEl.textContent = INSTRUCTIONS.length;
+
+    const CAT_COUNTS = {};
+    INSTRUCTIONS.forEach(i => { CAT_COUNTS[i.cat] = (CAT_COUNTS[i.cat] || 0) + 1; });
+
+    function initCategorySelect() {
+      let opts = `<option value="all">ทุกหมวดหมู่ (${INSTRUCTIONS.length} คำสั่ง)</option>`;
+      CATEGORIES.forEach(c => {
+        opts += `<option value="${c.id}">${c.name} (${CAT_COUNTS[c.id] || 0})</option>`;
+      });
+      categorySelectEl.innerHTML = opts;
+      categorySelectEl.addEventListener('change', (e) => {
+        state.category = e.target.value;
+        renderCategoryPills();
+        renderCards();
+      });
+    }
+
+    function renderCategoryPills() {
+      categorySelectEl.value = state.category;
+      const allActive = state.category === 'all';
+      let html = `
+        <button data-cat="all" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer border ${
+          allActive
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+            : 'bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+        }">ทั้งหมด (${INSTRUCTIONS.length})</button>`;
+
+      CATEGORIES.forEach(c => {
+        const active = state.category === c.id;
+        html += `
+          <button data-cat="${c.id}" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer border ${
+            active
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+              : 'bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+          }">${c.name} <span class="opacity-70">(${CAT_COUNTS[c.id] || 0})</span></button>`;
+      });
+
+      categoryPillsEl.innerHTML = html;
+      categoryPillsEl.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          renderCategoryPills();
+          renderCards();
+        });
+      });
+    }
+
+    function getFilteredInstructions() {
+      const q = state.search.trim().toLowerCase();
+      const modelBit = state.model === 'all' ? 0 : parseInt(state.model, 10);
+      return INSTRUCTIONS.filter(inst => {
+        if (state.onlyBookmarks && !state.bookmarks.has(inst.m)) return false;
+        if (state.category !== 'all' && inst.cat !== state.category) return false;
+        if (modelBit && (inst.models & modelBit) === 0) return false;
+        if (q) {
+          const tokens = q.split(/\s+/);
+          for (const t of tokens) {
+            if (!inst.searchBlob.includes(t)) return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    function renderCards() {
+      const list = getFilteredInstructions();
+      resultCountEl.textContent = list.length;
+      bookmarkCountEl.textContent = state.bookmarks.size;
+
+      if (list.length === 0) {
+        cardsGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+      emptyStateEl.classList.add('hidden');
+
+      const frag = document.createDocumentFragment();
+      list.forEach(inst => {
+        const isStarred = state.bookmarks.has(inst.m);
+        const card = document.createElement('article');
+        card.className = 'group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-400 p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between cursor-pointer';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-[#E60012] group-hover:text-white transition shrink-0">
+                  ${escapeHtml(inst.fnc)}
+                </span>
+                <h3 class="font-mono font-bold text-lg text-slate-900 dark:text-white truncate">${escapeHtml(inst.m)}</h3>
+              </div>
+              <button type="button" data-star="${escapeHtml(inst.m)}" title="บุ๊กมาร์กคำสั่ง"
+                class="star-btn px-1.5 py-0.5 -mr-1 -mt-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer shrink-0 text-base leading-none ${isStarred ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600 hover:text-amber-400'}">
+                ${isStarred ? '&#9733;' : '&#9734;'}
+              </button>
+            </div>
+            <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1.5 truncate">${escapeHtml(inst.en)}</div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed mb-3">${escapeHtml(inst.th)}</p>
+          </div>
+          <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-1.5 flex-wrap">
+            <div class="flex flex-wrap gap-1">${renderModelBadges(inst.models, true)}</div>
+            <div class="flex flex-wrap gap-1">${renderFlagBadges(inst.flags, true)}</div>
+          </div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.star-btn')) return;
+          openModal(inst);
+        });
+
+        card.querySelector('.star-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleBookmark(inst.m);
+        });
+
+        frag.appendChild(card);
+      });
+
+      cardsGridEl.innerHTML = '';
+      cardsGridEl.appendChild(frag);
+    }
+
+    function renderStaticTables() {
+      document.getElementById('deviceTableBody').innerHTML = DEVICE_TABLE.map(row => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+          <td class="p-3.5 align-top">
+            <div class="font-bold text-slate-900 dark:text-white">${row.name}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${row.sub}</div>
+          </td>
+          <td class="p-3.5 align-top text-slate-700 dark:text-slate-300 leading-relaxed">${row.fx3s}</td>
+          <td class="p-3.5 align-top text-slate-700 dark:text-slate-300 leading-relaxed">${row.fx3g}</td>
+          <td class="p-3.5 align-top text-slate-700 dark:text-slate-300 leading-relaxed">${row.fx3u}</td>
+          <td class="p-3.5 align-top text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${row.note}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('specialMTable').innerHTML = SPECIAL_M_LIST.map(([code, desc]) => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="px-3.5 py-2.5 font-mono font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">${code}</td>
+          <td class="px-3.5 py-2.5 text-slate-700 dark:text-slate-300">${desc}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('specialDTable').innerHTML = SPECIAL_D_LIST.map(([code, desc]) => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="px-3.5 py-2.5 font-mono font-bold text-sky-600 dark:text-sky-400 whitespace-nowrap">${code}</td>
+          <td class="px-3.5 py-2.5 text-slate-700 dark:text-slate-300">${desc}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. MODAL, BOOKMARK & CLIPBOARD
+    // =========================================================================
+    const detailModal = document.getElementById('detailModal');
+    const modalStarBtn = document.getElementById('modalStarBtn');
+
+    function updateModalStar(mnemonic) {
+      const starred = state.bookmarks.has(mnemonic);
+      modalStarBtn.innerHTML = starred ? '&#9733;' : '&#9734;';
+      modalStarBtn.className = `p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 transition cursor-pointer text-xl leading-none ${starred ? 'text-amber-400' : 'text-slate-400'}`;
+    }
+
+    function openModal(inst) {
+      state.selectedInstruction = inst;
+      document.getElementById('modalFnc').textContent = inst.fnc;
+      document.getElementById('modalMnemonic').textContent = inst.m;
+      document.getElementById('modalCat').textContent = inst.catName;
+      document.getElementById('modalEn').textContent = inst.en;
+      document.getElementById('modalModels').innerHTML = renderModelBadges(inst.models, false);
+      document.getElementById('modalFlags').innerHTML = renderFlagBadges(inst.flags, false);
+      document.getElementById('modalLadder').innerHTML = renderLadderSVG(inst);
+      document.getElementById('modalTh').textContent = inst.th;
+      document.getElementById('modalExample').textContent = inst.ex;
+
+      const opsSec = document.getElementById('modalOpsSection');
+      const opsBody = document.getElementById('modalOpsBody');
+      if (inst.ops && inst.ops.length > 0) {
+        opsSec.classList.remove('hidden');
+        opsBody.innerHTML = inst.ops.map(op => `
+          <tr>
+            <td class="px-3.5 py-2 font-mono font-bold text-[#E60012] dark:text-red-400">${escapeHtml(op[0])}</td>
+            <td class="px-3.5 py-2 text-slate-700 dark:text-slate-300">${escapeHtml(op[1])}</td>
+          </tr>
+        `).join('');
+      } else {
+        opsSec.classList.add('hidden');
+      }
+
+      const tipBox = document.getElementById('modalTipBox');
+      if (inst.tip) {
+        document.getElementById('modalTipText').textContent = inst.tip;
+        tipBox.classList.remove('hidden');
+      } else {
+        tipBox.classList.add('hidden');
+      }
+
+      updateModalStar(inst.m);
+      detailModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      detailModal.classList.add('hidden');
+      document.body.style.overflow = '';
+      state.selectedInstruction = null;
+    }
+
+    function toggleBookmark(mnemonic) {
+      if (state.bookmarks.has(mnemonic)) {
+        state.bookmarks.delete(mnemonic);
+        showToast(`นำ ${mnemonic} ออกจากบุ๊กมาร์กแล้ว`);
+      } else {
+        state.bookmarks.add(mnemonic);
+        showToast(`บันทึก ${mnemonic} ลงบุ๊กมาร์กแล้ว`);
+      }
+      saveBookmarks();
+      renderCards();
+      if (state.selectedInstruction && state.selectedInstruction.m === mnemonic) {
+        updateModalStar(mnemonic);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`คัดลอก "${text}" เรียบร้อยแล้ว`);
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS
+    // =========================================================================
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const bookmarkFilterBtn = document.getElementById('bookmarkFilterBtn');
+
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', state.search.length === 0);
+      renderCards();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.search = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInput.focus();
+      renderCards();
+    });
+
+    document.querySelectorAll('.model-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.model = btn.dataset.model;
+        document.querySelectorAll('.model-btn').forEach(b => {
+          const active = b.dataset.model === state.model;
+          b.className = active
+            ? 'model-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-600 text-white'
+            : 'model-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        });
+        renderCards();
+      });
+    });
+
+    bookmarkFilterBtn.addEventListener('click', () => {
+      state.onlyBookmarks = !state.onlyBookmarks;
+      bookmarkFilterBtn.classList.toggle('ring-2', state.onlyBookmarks);
+      bookmarkFilterBtn.classList.toggle('ring-amber-400', state.onlyBookmarks);
+      bookmarkFilterBtn.classList.toggle('bg-amber-50', state.onlyBookmarks);
+      bookmarkFilterBtn.classList.toggle('dark:bg-amber-950/40', state.onlyBookmarks);
+      renderCards();
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      state.search = '';
+      state.category = 'all';
+      state.model = 'all';
+      state.onlyBookmarks = false;
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      bookmarkFilterBtn.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50', 'dark:bg-amber-950/40');
+      document.querySelectorAll('.model-btn').forEach(b => {
+        const active = b.dataset.model === 'all';
+        b.className = active
+          ? 'model-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-600 text-white'
+          : 'model-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      });
+      renderCategoryPills();
+      renderCards();
+      showToast('ล้างตัวกรองทั้งหมดแล้ว');
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !detailModal.classList.contains('hidden')) closeModal();
+    });
+    modalStarBtn.addEventListener('click', () => {
+      if (state.selectedInstruction) toggleBookmark(state.selectedInstruction.m);
+    });
+    document.getElementById('copyExampleBtn').addEventListener('click', () => {
+      if (state.selectedInstruction) copyText(state.selectedInstruction.ex);
+    });
+
+    // =========================================================================
+    // 11. BOOTSTRAP
+    // =========================================================================
+    initCategorySelect();
+    renderCategoryPills();
+    renderCards();
+    renderStaticTables();
+  </script>
+</body>
+</html>
