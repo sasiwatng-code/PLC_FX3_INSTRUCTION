@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#E60012" />
-  <meta name="description" content="สรุปคำสั่ง PLC Mitsubishi FX3S / FX3G / FX3U พร้อมภาพ Ladder Diagram" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="description" content="คู่มือสรุปคำสั่ง PLC Mitsubishi FX3 Series ภาษาไทย" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="FX3 PLC" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PLC FX3" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <title>คู่มือสรุปคำสั่ง PLC Mitsubishi FX3 Series (JY997D16601R)</title>
   <!-- Google Fonts: Sarabun & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,11 +52,6 @@
     }
     .animate-modal { animation: modalIn 0.16s ease-out forwards; }
   </style>
-<script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-    }
-  </script>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
 
@@ -473,6 +467,48 @@
           </div>
         </div>
 
+        <!-- Detailed Parameter / Table Breakdown -->
+        <div id="modalParamsSection" class="hidden">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div id="modalParamsTitle" class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              โครงสร้างพารามิเตอร์ย่อย / ตารางข้อมูล
+            </div>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">
+              รายละเอียดเชิงลึก
+            </span>
+          </div>
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-900/60 overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-indigo-50/90 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200">
+                <tr>
+                  <th class="px-3 py-2 font-mono whitespace-nowrap">ตำแหน่ง / รหัส</th>
+                  <th class="px-3 py-2 whitespace-nowrap">ชื่อพารามิเตอร์</th>
+                  <th class="px-3 py-2">หน้าที่ / ช่วงค่าที่ตั้งได้</th>
+                </tr>
+              </thead>
+              <tbody id="modalParamsBody" class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900/70"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Related Special Devices (M / D) -->
+        <div id="modalRelatedSection" class="hidden">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">
+            Special Devices (M / D) และอุปกรณ์ที่เกี่ยวข้อง
+          </div>
+          <div class="rounded-xl border border-emerald-200 dark:border-emerald-900/60 overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200">
+                <tr>
+                  <th class="px-3 py-2 font-mono whitespace-nowrap w-32">Device</th>
+                  <th class="px-3 py-2">หน้าที่ / ความหมายในการใช้งาน</th>
+                </tr>
+              </thead>
+              <tbody id="modalRelatedBody" class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900/70"></tbody>
+            </table>
+          </div>
+        </div>
+
         <!-- Practical Example + Copy Button -->
         <div>
           <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">ตัวอย่างการใช้งานจริง (IL / Mnemonic)</div>
@@ -557,7 +593,7 @@
       ['c01','Basic','ANI','AND Inverse','ต่อหน้าสัมผัสปกติปิด (NC) แบบอนุกรมกับวงจรก่อนหน้า',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'ANI X002','contact_nc'],
       ['c01','Basic','ANDP','AND Pulse','ต่อหน้าสัมผัสตรวจจับขอบขาขึ้น (OFF→ON) แบบอนุกรม',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'ANDP M0','contact_p'],
       ['c01','Basic','ANDF','AND Falling Pulse','ต่อหน้าสัมผัสตรวจจับขอบขาลง (ON→OFF) แบบอนุกรม',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'ANDF M0','contact_f'],
-      ['c01','Basic','OR','OR','ต่อหน้าสัมผัสปกติเปิด (NO) แบบขนานกับหน้าสัมผัสก่อนหน้า',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'OR Y000','contact_no'],
+      ['c01','Basic','OR','OR','ต่อหน้าสัมผัสปกติเปิด (NO) แบบขนานกับหน้าสัมผัสก่อนหน้า',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'OR X001','contact_no'],
       ['c01','Basic','ORI','OR Inverse','ต่อหน้าสัมผัสปกติปิด (NC) แบบขนานกับหน้าสัมผัสก่อนหน้า',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'ORI X003','contact_nc'],
       ['c01','Basic','ORP','OR Pulse','ต่อหน้าสัมผัสตรวจจับขอบขาขึ้น (OFF→ON) แบบขนาน',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'ORP X004','contact_p'],
       ['c01','Basic','ORF','OR Falling Pulse','ต่อหน้าสัมผัสตรวจจับขอบขาลง (ON→OFF) แบบขนาน',7,'B',[['Dev','X, Y, M, S, T, C, D.b']],'ORF X004','contact_f'],
@@ -855,114 +891,746 @@
       ['c28','FNC 305','FLSTRD','FX3U-CF-ADP Status Read','อ่านสถานะของโมดูล FX3U-CF-ADP และการ์ด CF เช่น พื้นที่ว่าง (H200), เวอร์ชัน (H300), Error Code (H500)',4,'16',[['S','รหัสสถานะที่ต้องการอ่าน'],['D','ปลายทางเก็บค่าสถานะ'],['n','ช่องสื่อสาร (K1, K2)']],'FLSTRD H200 D300 K1','box']
     ];
 
-    const INSTRUCTIONS = RAW_INSTRUCTIONS.map((r, idx) => ({
-      id: idx,
-      cat: r[0],
-      catName: CAT_MAP[r[0]],
-      fnc: r[1],
-      m: r[2],
-      en: r[3],
-      th: r[4],
-      models: r[5],
-      flags: r[6],
-      ops: r[7],
-      ex: r[8],
-      ltype: r[9],
-      tip: r[10] || '',
-      searchBlob: `${r[1]} ${r[2]} ${r[3]} ${r[4]} ${CAT_MAP[r[0]]} ${r[8]} ${r[10] || ''}`.toLowerCase()
-    }));
-
     // =========================================================================
-    // 3. DEVICE COMPARISON TABLE & SPECIAL DEVICES DATA
+    // 2.5 DEEP PARAMETER BREAKDOWN & RELATED SPECIAL DEVICES (JY997D16601R)
     // =========================================================================
-    const DEVICE_TABLE = [
-      { name: 'Input Relay (X)', sub: 'เลขฐาน 8 (Octal)', fx3s: 'X000 ~ X017 (16 จุด)', fx3g: 'X000 ~ X177 (สูงสุด 128 จุด รวม X+Y)', fx3u: 'X000 ~ X367 (สูงสุด 248 จุด, รวม X+Y สูงสุด 256 จุด)', note: 'ไม่มีเลข 8 และ 9 (เช่น X007 → X010)' },
-      { name: 'Output Relay (Y)', sub: 'เลขฐาน 8 (Octal)', fx3s: 'Y000 ~ Y015 (14 จุด)', fx3g: 'Y000 ~ Y177 (สูงสุด 128 จุด รวม X+Y)', fx3u: 'Y000 ~ Y367 (สูงสุด 248 จุด, รวม X+Y สูงสุด 256 จุด)', note: 'Y000~Y002 (รุ่นทรานซิสเตอร์) ใช้ส่งพัลส์ความเร็วสูง' },
-      { name: 'Auxiliary Relay (M)', sub: 'รีเลย์ช่วยภายใน', fx3s: 'General: M0~M383, M512~M1535<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: M384~M511 (128 จุด)</span><br>Special: M8000~M8511', fx3g: 'General: M0~M383, M1536~M7679*<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: M384~M1535 (1152 จุด)</span><br>Special: M8000~M8511', fx3u: 'General: M0~M499 (ปรับช่วงได้)<br><span class="text-amber-600 dark:text-amber-400 font-semibold">Battery Latch: M500~M1023 (ปรับได้), M1024~M7679 (คงที่)</span><br>Special: M8000~M8511', note: '*FX3G/3GC เปลี่ยนช่วง General เป็น Battery Latch ได้เมื่อใส่ถ่านเสริม' },
-      { name: 'State Relay (S)', sub: 'สำหรับ SFC / Step Ladder', fx3s: '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Initial (EEPROM): S0~S9</span><br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: S10~S127</span><br>General: S128~S255', fx3g: '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Initial (EEPROM): S0~S9</span><br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: S10~S899, Annunc: S900~S999</span><br>General: S1000~S4095', fx3u: 'Initial: S0~S9, General: S10~S499<br><span class="text-amber-600 dark:text-amber-400 font-semibold">Battery Latch: S500~S899, Annunc: S900~S999</span><br><span class="text-amber-600 dark:text-amber-400 font-semibold">Fixed Latch: S1000~S4095</span>', note: 'S900~S999 ใช้เป็น Annunciator แจ้งเตือน Error (FX3G/3U)' },
-      { name: 'Timer (T)', sub: 'On-Delay Timer', fx3s: '100ms: T0~T31<br>100/10ms: T32~T62 (M8028)<br>1ms: T63~T127<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">Retentive (EEPROM): T128~T131 (1ms), T132~T137 (100ms)</span>', fx3g: '100ms: T0~T191 (T192~T199 สำหรับ Routine)<br>10ms: T200~T245 | 1ms: T256~T319<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">Retentive (EEPROM): T246~T249 (1ms), T250~T255 (100ms)</span>', fx3u: '100ms: T0~T191 (T192~T199 สำหรับ Routine)<br>10ms: T200~T245 | 1ms: T256~T511<br><span class="text-amber-600 dark:text-amber-400 font-semibold">Retentive (Battery): T246~T249 (1ms), T250~T255 (100ms)</span>', note: 'Retentive Timer จำเวลาสะสม ต้องใช้ RST เพื่อรีเซ็ต' },
-      { name: 'Counter (C)', sub: '16-bit Up & 32-bit Up/Down', fx3s: '16-bit General: C0~C15<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">16-bit EEPROM: C16~C31</span><br>32-bit General: C200~C234', fx3g: '16-bit General: C0~C15<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">16-bit EEPROM: C16~C199</span><br>32-bit General: C200~C219<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">32-bit EEPROM: C220~C234</span>', fx3u: '16-bit General: C0~C99<br><span class="text-amber-600 dark:text-amber-400 font-semibold">16-bit Battery: C100~C199</span><br>32-bit General: C200~C219<br><span class="text-amber-600 dark:text-amber-400 font-semibold">32-bit Battery: C220~C234</span>', note: '32-bit Counter เปลี่ยนทิศทางนับลงด้วย M8200~M8234' },
-      { name: 'High-Speed Counter (C)', sub: '32-bit นับความเร็วสูง', fx3s: '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">C235~C255 (EEPROM)</span><br>1-phase: 60kHz×2, 10kHz×4<br>2-phase: 30kHz×1, 5kHz×1', fx3g: '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">C235~C255 (EEPROM)</span><br>1-phase: 60kHz×4, 10kHz×2<br>2-phase: 30kHz×2, 5kHz×1', fx3u: '<span class="text-amber-600 dark:text-amber-400 font-semibold">C235~C255 (Battery, สูงสุด 8 จุด)</span><br>H/W 1-ph: 100kHz×6 (200kHz กับ ADP)<br>H/W 2-ph: 50kHz (100kHz กับ ADP)', note: 'ใช้กับอินพุต X000~X007 (ห้ามใช้ซ้ำกับ Input Interrupt/SPD)' },
-      { name: 'Data Register (D)', sub: '16-bit (ใช้คู่เป็น 32-bit)', fx3s: 'General: D0~D127, D256~D2999<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: D128~D255</span><br>File Reg: D1000~D2999 (สูงสุด 2,000)<br>Special: D8000~D8511', fx3g: 'General: D0~D127, D1100~D7999<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: D128~D1099</span><br>File Reg: D1000~D7999 (สูงสุด 7,000)<br>Special: D8000~D8511', fx3u: 'General: D0~D199 (ปรับได้)<br><span class="text-amber-600 dark:text-amber-400 font-semibold">Battery: D200~D511 (ปรับได้), D512~D7999 (คงที่)</span><br>File Reg: D1000~D7999 (สูงสุด 7,000)<br>Special: D8000~D8511', note: 'File Register ตั้งค่าได้ทีละ 500 จุด (1 บล็อก = 500 สเต็ป)' },
-      { name: 'Extension Register (R / ER)', sub: 'รีจิสเตอร์ขยายความจุสูง', fx3s: '<span class="text-slate-400">ไม่รองรับ</span>', fx3g: 'R0 ~ R23999 (24,000 จุด)<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">ER0 ~ ER23999 (EEPROM ในเครื่อง)</span>', fx3u: '<span class="text-amber-600 dark:text-amber-400 font-semibold">R0 ~ R32767 (32,768 จุด, Battery)</span><br>ER0 ~ ER32767 (ต้องใส่ Memory Cassette)', note: 'ER อ่านเขียนผ่านคำสั่ง LOADR, SAVER, RWER, LOGR' },
-      { name: 'Index Register (V, Z)', sub: '16-bit เลื่อนแอดเดรส', fx3s: 'V0~V7, Z0~Z7 (16 จุด)', fx3g: 'V0~V7, Z0~Z7 (16 จุด)', fx3u: 'V0~V7, Z0~Z7 (16 จุด)', note: 'เมื่อใช้ 32-bit ให้ใช้ Z เป็นบิตต่ำ คู่กับ V เป็นบิตสูง' },
-      { name: 'Pointer (P, I) & Nesting (N)', sub: 'ป้ายกระโดด & อินเทอร์รัปต์', fx3s: 'Branch: P0~P255 (256 จุด)<br>Input Int: I0~I5 | Timer Int: I6~I8<br>MC Nesting: N0~N7', fx3g: 'Branch: P0~P2047 (2,048 จุด)<br>Input Int: I0~I5 | Timer Int: I6~I8<br>MC Nesting: N0~N7', fx3u: 'Branch: P0~P4095 (4,096 จุด)<br>Input Int: I0~I5 | Timer Int: I6~I8<br>Counter Int: I010~I060 | Nesting: N0~N7', note: 'P63 สงวนไว้สำหรับ CJ กระโดดไป END (ห้ามสร้างป้าย P63)' },
-      { name: 'Constants (K, H, E)', sub: 'ค่าคงที่', fx3s: 'K (16/32-bit), H (16/32-bit), E (32-bit Float)', fx3g: 'K (16/32-bit), H (16/32-bit), E (32-bit Float Ver.1.10+)', fx3u: 'K (16/32-bit), H (16/32-bit), E (32-bit Float), "String" (สูงสุด 32 ตัว)', note: 'ค่าคงที่ K ในคำสั่ง Float จะถูกแปลงเป็น Float อัตโนมัติ' }
+    const POS_RELATED_DEVICES = [
+      ['M8029', 'Instruction Execution Complete — ON 1 Scan เมื่อเคลื่อนที่ถึงเป้าหมายหรือจบคำสั่ง'],
+      ['M8340 / M8350 / M8360 / M8370', 'Pulse Output Monitor (Y0~Y3) — ON = BUSY (กำลังส่งพัลส์), OFF = READY'],
+      ['M8341 / M8351 / M8361 / M8371', 'Clear Signal Output Enable (Y0~Y3) — เปิดส่งสัญญาณ Clear ไปที่ Servo เมื่อกลับศูนย์'],
+      ['M8342 / M8352 / M8362 / M8372', 'Zero Return Direction (Y0~Y3) — OFF = ถอยหลัง (ทิศลบ), ON = เดินหน้า (ทิศบวก)'],
+      ['M8343 / M8344', 'Forward Limit / Reverse Limit ของแกน Y0 (Y1=M8353/54, Y2=M8363/64)'],
+      ['M8345 / M8346', 'DOG Signal / Zero-Point Signal Logic Reverse ของแกน Y0'],
+      ['M8349 / M8359 / M8369 / M8379', 'Pulse Output Stop Command (Y0~Y3) — สั่งหยุดส่งพัลส์ทันที'],
+      ['D8340, D8341', 'Current Position (32-bit) ของแกน Y0 (Y1=D8350-51, Y2=D8360-61, Y3=D8370-71)'],
+      ['D8342 / D8343-44', 'Bias Speed (Hz) / Maximum Speed (Hz, ค่าเริ่มต้น 100,000 Hz) แกน Y0'],
+      ['D8345 / D8346-47', 'Creep Speed (เริ่มต้น 1,000 Hz) / Zero Return Speed (เริ่มต้น 50,000 Hz) แกน Y0'],
+      ['D8348 / D8349', 'Acceleration Time / Deceleration Time (ms, ค่าเริ่มต้น 100 ms) แกน Y0']
     ];
 
+    const INV_RELATED_DEVICES = [
+      ['M8029', 'Instruction Execution Complete — ON เมื่อสื่อสารกับอินเวอร์เตอร์เสร็จสมบูรณ์'],
+      ['M8151 / M8156', 'Inverter Communicating (ch1 / ch2) — ON ขณะกำลังรับ-ส่งข้อมูล'],
+      ['M8152 / M8157', 'Inverter Communication Error (ch1 / ch2) — ON เมื่อเกิดข้อผิดพลาดสื่อสาร'],
+      ['M8153 / M8158', 'Inverter Comm Error Latch (ch1 / ch2) — จำสถานะ Error ค้างไว้'],
+      ['D8150 / D8155', 'Response Wait Time (ch1 / ch2) — เวลาหน่วงรอการตอบกลับจากอินเวอร์เตอร์'],
+      ['D8152 / D8157', 'Error Code ของการสื่อสารอินเวอร์เตอร์ (ch1 / ch2)'],
+      ['M8063 / D8063', 'Serial Communication Error 1 (ch1) และรหัส Error (ch2 ใช้ M8438 / D8438)']
+    ];
+
+    const CF_RELATED_DEVICES = [
+      ['M8029', 'Instruction Execution Complete — ON เมื่อคำสั่ง CF-ADP ทำงานเสร็จ'],
+      ['M8329', 'Instruction Execution Abnormal End — ON เมื่อคำสั่ง CF-ADP ทำงานล้มเหลว'],
+      ['M8402 / M8422', 'CF-ADP Instruction Executing (ch1 / ch2) — ON ขณะกำลังอ่าน/เขียนการ์ด CF'],
+      ['M8404 / M8424', 'CF-ADP Unit Ready (ch1 / ch2) — ON เมื่อโมดูลพร้อมทำงาน'],
+      ['M8405 / M8425', 'CF Card Mount Status (ch1 / ch2) — ON เมื่อการ์ด CF ถูก Mount พร้อมใช้งาน'],
+      ['M8418 / M8438', 'CF-ADP Instruction Error (ch1 / ch2) — ดูรหัส Error ที่ D8418/D8417 (ch1)']
+    ];
+
+    const EXTRA_DETAILS = {
+      'PID': {
+        paramTitle: 'โครงสร้างพารามิเตอร์ S3 ~ S3+28 ของคำสั่ง PID (FNC 88)',
+        params: [
+          ['S3 + 0', 'Sampling Time (Ts)', 'คาบเวลาสุ่มคำนวณ: 1 ~ 32,767 ms (ต้องมากกว่า Scan Time ของ PLC เสมอ)'],
+          ['S3 + 1', 'Operation Setting (ACT)', 'ตั้งค่าโหมดแบบบิต: b0 (0=Forward/ทำความเย็น, 1=Backward/ทำความร้อน), b1 (1=เปิด PV Alarm), b2 (1=เปิด MV Alarm ห้าม ON พร้อม b5), b4 (1=สั่ง Auto-Tuning), b5 (1=เปิดจำกัดช่วง MV Upper/Lower Limit), b6 (โหมด AT: 0=Step Response, 1=Limit Cycle)'],
+          ['S3 + 2', 'Input Filter Constant (α)', 'ค่าฟิลเตอร์สัญญาณ PV: 0 ~ 99% (0 = ไม่ใช้ฟิลเตอร์, ค่ายิ่งมากยิ่งกรองสัญญาณแกว่งแรง)'],
+          ['S3 + 3', 'Proportional Gain (KP)', 'อัตราขยายสัดส่วน: 1 ~ 32,767%'],
+          ['S3 + 4', 'Integral Time (TI)', 'เวลาอินทิเกรต: 0 ~ 32,767 (หน่วย ×100 ms, 0 = ปิดส่วน I)'],
+          ['S3 + 5', 'Derivative Gain (KD)', 'อัตราขยายอนุพันธ์: 0 ~ 100% (0 = ไม่ใช้ KD)'],
+          ['S3 + 6', 'Derivative Time (TD)', 'เวลาดิฟเฟอเรนชิเอต: 0 ~ 32,767 (หน่วย ×10 ms, 0 = ปิดส่วน D)'],
+          ['S3 + 7 ~ +19', 'Internal Work Area (13 Word)', 'พื้นที่ประมวลผลภายในของระบบ PID — ห้ามเขียนค่าทับหรือนำไปใช้ในส่วนอื่นของโปรแกรมเด็ดขาด'],
+          ['S3 + 20', 'Input Variation (+) Alarm', 'ค่าแจ้งเตือนเมื่อ PV เพิ่มขึ้นเร็วเกินกำหนด (0 ~ 32,767) — ใช้งานเมื่อ ACT b1 = 1'],
+          ['S3 + 21', 'Input Variation (-) Alarm', 'ค่าแจ้งเตือนเมื่อ PV ลดลงเร็วเกินกำหนด (0 ~ 32,767) — ใช้งานเมื่อ ACT b1 = 1'],
+          ['S3 + 22', 'MV Upper Limit / (+) Alarm', 'เมื่อ ACT b5=1: ขอบเขตบนของเอาต์พุต MV (-32768~32767) | เมื่อ ACT b2=1: Alarm เมื่อ MV เพิ่มเกินกำหนด'],
+          ['S3 + 23', 'MV Lower Limit / (-) Alarm', 'เมื่อ ACT b5=1: ขอบเขตล่างของเอาต์พุต MV (-32768~32767) | เมื่อ ACT b2=1: Alarm เมื่อ MV ลดเกินกำหนด'],
+          ['S3 + 24', 'Alarm Output Flags', 'สถานะแจ้งเตือน: b0=PV เพิ่มเกิน, b1=PV ลดเกิน, b2=MV เพิ่มเกิน, b3=MV ลดเกิน'],
+          ['S3 + 25', 'PV Hysteresis (SHPV)', 'ช่วง Hysteresis สำหรับ Auto-Tuning แบบ Limit Cycle (ใช้เมื่อ ACT b6 = 1)'],
+          ['S3 + 26 / +27', 'AT Output ULV / LLV', 'ค่าเอาต์พุตสูงสุด (ULV) และต่ำสุด (LLV) ที่ใช้แกว่งระหว่างทำ Auto-Tuning แบบ Limit Cycle'],
+          ['S3 + 28', 'Wait Setting (Kw)', 'ตั้งค่าการรอหลังจบจูน (-50 ~ 32,717%) สำหรับ Limit Cycle AT (รวมพื้นที่ทั้งหมด 29 Word)']
+        ],
+        related: [
+          ['M8067', 'Operation Error Flag — ON เมื่อตั้งค่าพารามิเตอร์ PID ผิดช่วง หรือ Auto-Tuning ล้มเหลว'],
+          ['D8067', 'Error Code: K6730 (Ts≤0), K6732~6736 (α/KP/TI/KD/TD ผิด), K6740 (Ts≤Scan), K6742~6748 (Overflow/Limit), K6750~6759 (AT Error)'],
+          ['M8002', 'Initial Pulse — นิยมใช้ตั้งค่าพารามิเตอร์ S3~S3+6 และเคลียร์ MV (D) ตอนเริ่มเข้าโหมด RUN']
+        ]
+      },
+      'ADD': {
+        related: [
+          ['M8020', 'Zero Flag — ON เมื่อผลลัพธ์การบวกเท่ากับ 0'],
+          ['M8021', 'Borrow Flag — ON เมื่อผลลัพธ์ต่ำกว่า -32,768 (16-bit) หรือ -2,147,483,648 (32-bit)'],
+          ['M8022', 'Carry Flag — ON เมื่อผลลัพธ์เกิน +32,767 (16-bit) หรือ +2,147,483,647 (32-bit)']
+        ]
+      },
+      'SUB': {
+        related: [
+          ['M8020', 'Zero Flag — ON เมื่อผลลัพธ์การลบเท่ากับ 0'],
+          ['M8021', 'Borrow Flag — ON เมื่อผลลัพธ์ติดลบต่ำกว่าขีดจำกัด (Underflow)'],
+          ['M8022', 'Carry Flag — ON เมื่อผลลัพธ์เกินขีดจำกัดด้านบวก (Overflow)']
+        ]
+      },
+      'MUL': {
+        related: [
+          ['M8304', 'Zero Flag (FX3S/3G/3U Ver.2.30+) — ON เมื่อผลลัพธ์การคูณเท่ากับ 0']
+        ]
+      },
+      'DIV': {
+        related: [
+          ['M8304', 'Zero Flag — ON เมื่อผลหารเท่ากับ 0'],
+          ['M8306', 'Carry Flag — ON เมื่อผลหาร Overflow (เช่น -32,768 ÷ -1)'],
+          ['M8067 / D8067', 'Operation Error — ON เมื่อตัวหาร (S2) เท่ากับ 0']
+        ]
+      },
+      'BMOV': {
+        related: [
+          ['M8024', 'BMOV Direction Reverse Flag — OFF: S→D (ปกติ), ON: D→S (กลับทิศทางโอนย้าย / เขียนลง File Register)']
+        ]
+      },
+      'SMOV': {
+        related: [
+          ['M8168', 'SMOV HEX Mode — OFF: แปลงเป็นฐาน 10 (BCD) ก่อนเลื่อน, ON: เลื่อนข้อมูลทีละ 4 บิตโดยตรง (BIN/HEX)']
+        ]
+      },
+      'XCH': {
+        related: [
+          ['M8160', 'XCH SWAP Mode (FX3U/3UC) — เมื่อ ON และระบุ D1=D2 จะสลับไบต์สูง/ต่ำในตัวเดียวกัน (เหมือนคำสั่ง SWAP)']
+        ]
+      },
+      'SFWR': {
+        paramTitle: 'โครงสร้างตารางคิว D ของคำสั่ง SFWR / SFRD / POP',
+        params: [
+          ['D + 0', 'Pointer (ตัวนับข้อมูล)', 'เก็บจำนวนข้อมูลปัจจุบันในคิว (0 ถึง n-1) เพิ่มขึ้น +1 ทุกครั้งที่เขียนด้วย SFWRP'],
+          ['D + 1', 'ข้อมูลลำดับที่ 1 (เก่าสุด)', 'ข้อมูลตัวแรกสุดที่ถูกเขียนเข้าคิว (SFRD จะอ่านจากตำแหน่งนี้)'],
+          ['D + 2 ~ +(n-1)', 'ข้อมูลลำดับที่ 2 ถึง n-1', 'พื้นที่เก็บข้อมูลถัดไปตามลำดับ (POP จะอ่านจากตำแหน่ง D + Pointer)']
+        ],
+        related: [
+          ['M8022', 'Carry Flag — ON เมื่อคิวเต็ม (Pointer ≥ n-1) และจะไม่เขียนข้อมูลเพิ่ม']
+        ]
+      },
+      'SFRD': {
+        related: [
+          ['M8020', 'Zero Flag — ON เมื่อ Pointer ลดลงจนเป็น 0 (ไม่มีข้อมูลเหลือในคิว)']
+        ]
+      },
+      'POP': {
+        related: [
+          ['M8020', 'Zero Flag — ON เมื่อ Pointer เป็น 0 (ไม่มีข้อมูลให้อ่าน)']
+        ]
+      },
+      'ANS': {
+        related: [
+          ['M8049', 'Enable Annunciator — ต้องสั่ง ON เพื่อให้ระบบตรวจจับ S900~S999 และบันทึกค่าลง D8049'],
+          ['M8048', 'Annunciator Operate — ON อัตโนมัติเมื่อมี S900~S999 ตัวใดตัวหนึ่งติดขึ้น'],
+          ['D8049', 'Smallest Active Annunciator — เก็บหมายเลข S900~S999 ตัวที่ต่ำสุดที่กำลังแจ้งเตือนอยู่']
+        ]
+      },
+      'ANR': {
+        related: [
+          ['M8048 / M8049 / D8049', 'รีเซ็ต Annunciator ที่แสดงใน D8049 ออกทีละตัวตามลำดับหมายเลขต่ำสุด']
+        ]
+      },
+      'REF': {
+        related: [
+          ['D8020', 'Input Filter Adjustment — ค่าฟิลเตอร์อินพุต X000~X017 (ค่าเริ่มต้น 10 ms)']
+        ]
+      },
+      'HSCS': {
+        related: [
+          ['M8025', 'HSC External Reset Mode (FX3U/3UC) — ON เพื่อให้เปรียบเทียบและอัปเดตเอาต์พุตทันทีเมื่อรีเซ็ตจากขั้วภายนอก'],
+          ['M8139 / D8139', 'สถานะกำลังทำงานและจำนวนคำสั่งเปรียบเทียบ High-Speed Counter ที่กำลังรันอยู่ (FX3U/3UC)'],
+          ['M8235~M8255', 'กำหนด/ตรวจสอบทิศทางการนับขึ้น-ลงของ High-Speed Counter C235~C255']
+        ]
+      },
+      'HSCR': {
+        related: [
+          ['M8025', 'HSC External Reset Mode (FX3U/3UC)'],
+          ['M8139 / D8139', 'สถานะและจำนวนคำสั่งเปรียบเทียบ High-Speed Counter ที่ทำงานพร้อมกัน']
+        ]
+      },
+      'HSZ': {
+        paramTitle: 'โหมดพิเศษของคำสั่ง DHSZ (FX3U/FX3UC)',
+        params: [
+          ['โหมดปกติ', 'Zone Compare', 'D: S < S1 | D+1: S1 ≤ S ≤ S2 | D+2: S > S2 (ส่งออกทันทีแบบ Interrupt)'],
+          ['D = M8130', 'Table High-Speed Compare', 'เปรียบเทียบกับตารางข้อมูลใน S1 (4 Word/แถว: ค่า 32-bit, เลข Y, SET/RST) สูงสุด 128 แถว'],
+          ['D = M8132', 'Frequency Control Mode', 'ใช้คู่กับ DPLSY เปลี่ยนความถี่พัลส์อัตโนมัติตามตารางค่า C235~C255']
+        ],
+        related: [
+          ['M8130 / M8131 / D8130', 'เปิดโหมด Table Compare / ธงทำงานครบตาราง / ตัวนับแถวปัจจุบัน'],
+          ['M8132 / M8133 / D8131~D8135', 'เปิดโหมด Frequency Control / ธงทำงานครบ / ตัวนับแถวและความถี่ปัจจุบัน']
+        ]
+      },
+      'SPD': {
+        paramTitle: 'โครงสร้างรีจิสเตอร์ผลลัพธ์ D ของคำสั่ง SPD / DSPD',
+        params: [
+          ['D + 0', 'Measured Value (ค่าวัดล่าสุด)', 'จำนวนพัลส์ที่นับได้ในรอบเวลา S2 ที่ผ่านมา (32-bit ใช้ [D+1, D])'],
+          ['D + 1', 'Current Count (ค่านับปัจจุบัน)', 'จำนวนพัลส์ที่กำลังนับสะสมอยู่ในรอบปัจจุบัน (32-bit ใช้ [D+3, D+2])'],
+          ['D + 2', 'Remaining Time (เวลาที่เหลือ)', 'เวลาที่เหลือในรอบการวัดปัจจุบัน หน่วย ms (32-bit ใช้ [D+5, D+4])']
+        ],
+        related: [
+          ['X000 ~ X007', 'อินพุตความเร็วสูงที่ใช้ได้ (FX3S: X0~X5) ห้ามใช้ซ้ำกับ High-Speed Counter / Input Interrupt']
+        ]
+      },
+      'PLSY': {
+        related: [
+          ['M8029', 'Instruction Execution Complete — ON เมื่อส่งพัลส์ครบจำนวน S2'],
+          ['M8340 / M8350', 'Pulse Output Monitor (Y000 / Y001) — ON ขณะกำลังส่งพัลส์'],
+          ['M8349 / M8359', 'Pulse Output Stop (Y000 / Y001) — สั่งหยุดส่งพัลส์ทันที (FX3S/3G ใช้ M8145/M8146 ได้ด้วย)'],
+          ['D8140-41 / D8142-43', 'จำนวนพัลส์สะสม 32-bit ที่ส่งออกจาก Y000 และ Y001'],
+          ['D8136-D8137', 'จำนวนพัลส์สะสมรวม (32-bit) ของ Y000 และ Y001']
+        ]
+      },
+      'PWM': {
+        related: [
+          ['M8340 / M8350 / M8360 / M8370', 'Pulse Output Monitor (Y0~Y3) — ห้ามรันคำสั่งพัลส์อื่นบนเอาต์พุตเดียวกันขณะธงนี้ ON']
+        ]
+      },
+      'PLSR': {
+        related: [
+          ['M8029', 'Instruction Execution Complete — ON เมื่อส่งพัลส์ครบตามจำนวน S2'],
+          ['M8340 / M8350', 'Pulse Output Monitor (Y000 / Y001) — ON = BUSY'],
+          ['M8349 / M8359', 'Pulse Output Stop (Y000 / Y001) — สั่งหยุดส่งพัลส์ทันที'],
+          ['D8140-41 / D8142-43', 'จำนวนพัลส์สะสม 32-bit ที่ส่งออกจาก Y000 และ Y001']
+        ]
+      },
+      'IST': {
+        paramTitle: 'การกำหนดสวิตช์เลือกโหมด S ~ S+7 ของคำสั่ง IST (FNC 60)',
+        params: [
+          ['S + 0', 'Individual Operation', 'โหมดควบคุมทีละอุปกรณ์ด้วยมือ (Manual) — ขับ Initial State S0'],
+          ['S + 1', 'Zero Return Mode', 'โหมดกลับจุดศูนย์ (Home) — ขับ Initial State S1 (ใช้ S10~S19)'],
+          ['S + 2', 'Stepping Operation', 'โหมดเดินทีละขั้นตอน (กด Start 1 ครั้งเดิน 1 Step) — ขับ S2'],
+          ['S + 3', 'Cycle Operation', 'โหมดเดินอัตโนมัติ 1 รอบแล้วหยุดที่จุดศูนย์ — ขับ S2'],
+          ['S + 4', 'Continuous Operation', 'โหมดเดินอัตโนมัติต่อเนื่องจนกว่าจะกด Stop — ขับ S2'],
+          ['S + 5', 'Zero Return Start', 'ปุ่มเริ่มสั่งกลับจุดศูนย์'],
+          ['S + 6', 'Automatic Start', 'ปุ่มเริ่มสั่งเดินเครื่องโหมดอัตโนมัติ'],
+          ['S + 7', 'Stop', 'ปุ่มสั่งหยุดการทำงาน']
+        ],
+        related: [
+          ['S0 / S1 / S2', 'Initial State สำหรับโหมด Manual (S0), Zero Return (S1), Auto (S2) และ S10~S19 สำหรับลำดับกลับศูนย์'],
+          ['M8040 / M8041 / M8042', 'Transfer Disable / Transfer Start / Start Pulse (ระบบควบคุมให้อัตโนมัติ)'],
+          ['M8043 / M8044', 'Zero Return Complete (ผู้ใช้ต้องสั่ง SET เมื่อกลับศูนย์เสร็จ) / Zero Point Condition (เงื่อนไขจุดศูนย์)'],
+          ['M8045 / M8047', 'All Output Reset Disable (ไม่ล้างเอาต์พุตตอนสลับโหมด) / Enable STL Monitoring']
+        ]
+      },
+      'SER': {
+        paramTitle: 'โครงสร้างรีจิสเตอร์ผลลัพธ์ D ~ D+4 ของคำสั่ง SER (FNC 61)',
+        params: [
+          ['D + 0', 'Match Count', 'จำนวนข้อมูลทั้งหมดในตารางที่ตรงกับค่า S2 (0 = ไม่พบ)'],
+          ['D + 1', 'First Match Position', 'ตำแหน่งแรกที่พบข้อมูลตรงกัน (เริ่มนับจาก 0)'],
+          ['D + 2', 'Last Match Position', 'ตำแหน่งสุดท้ายที่พบข้อมูลตรงกัน'],
+          ['D + 3', 'Minimum Value Position', 'ตำแหน่งของข้อมูลที่มีค่าน้อยที่สุดในตาราง'],
+          ['D + 4', 'Maximum Value Position', 'ตำแหน่งของข้อมูลที่มีค่ามากที่สุดในตาราง (หมายเหตุ: DSER 32-bit ใช้ 2 Word ต่อรายการ)']
+        ]
+      },
+      'STMR': {
+        paramTitle: 'หน้าที่บิตผลลัพธ์ D ~ D+3 ของคำสั่ง STMR (FNC 65)',
+        params: [
+          ['D + 0', 'Off-Delay Output', 'ON ทันทีเมื่ออินพุต ON และหน่วงเวลา OFF ออกไปตามค่า m×100ms'],
+          ['D + 1', 'One-Shot / Flicker NO', 'ON หลังอินพุตเปลี่ยนจาก ON→OFF นาน m×100ms (หรือใช้เป็น Flicker NO)'],
+          ['D + 2', 'Flicker NC Output', 'สัญญาณกระพริบสลับสถานะกับ D+1 เมื่อต่อวงจร Flicker'],
+          ['D + 3', 'Feedback Contact', 'นำไปต่อเป็นหน้าสัมผัส NC (ANI) หน้าคำสั่ง STMR เพื่อสร้างวงจรไฟกระพริบ (Flicker)']
+        ]
+      },
+      'RAMP': {
+        related: [
+          ['M8029', 'Instruction Execution Complete — ON เมื่อค่า D เปลี่ยนจาก S1 ไปถึง S2 ครบ n รอบสแกน'],
+          ['M8026', 'RAMP Mode (FX3U/3UC) — OFF: จบแล้วรีเซ็ตกลับ S1, ON: จบแล้วค้างค่าที่ S2 ไว้'],
+          ['M8039 / D8039', 'Constant Scan Mode — แนะนำให้เปิดใช้เพื่อให้เวลา Ramp คงที่แม่นยำ']
+        ]
+      },
+      'ROTC': {
+        paramTitle: 'โครงสร้างรีจิสเตอร์ S (3 Word) และบิตควบคุม D (8 บิต) ของ ROTC',
+        params: [
+          ['S + 0', 'Current Position Counter', 'ตัวนับตำแหน่งปัจจุบันของโต๊ะหมุน (รีเซ็ตเป็น 0 เมื่อ D+2 ON)'],
+          ['S + 1 / S + 2', 'Call Port / Call Product', 'หมายเลขช่อง (Port No.) และหมายเลขชิ้นงาน (Product No.) ที่ต้องการเรียก'],
+          ['D + 0 / +1 / +2', 'Input Signals (A/B/Zero)', 'เฟส A, เฟส B สำหรับตรวจจับการหมุน และสัญญาณจุดศูนย์ (Zero Point)'],
+          ['D + 3 / +4', 'Forward High / Low Speed', 'เอาต์พุตสั่งหมุนเดินหน้าความเร็วสูง และเดินหน้าความเร็วต่ำ'],
+          ['D + 5', 'Stop Signal', 'เอาต์พุตสั่งหยุดเมื่อถึงตำแหน่งเป้าหมาย'],
+          ['D + 6 / +7', 'Reverse Low / High Speed', 'เอาต์พุตสั่งหมุนถอยหลังความเร็วต่ำ และถอยหลังความเร็วสูง']
+        ]
+      },
+      'SORT': {
+        related: [
+          ['M8029', 'Instruction Execution Complete — ON เมื่อเรียงลำดับข้อมูลเสร็จสิ้น (ใช้เวลา m1 สแกน)']
+        ]
+      },
+      'SORT2': {
+        related: [
+          ['M8029', 'Instruction Execution Complete — ON เมื่อเรียงลำดับเสร็จสิ้น'],
+          ['M8165', 'Sort Order — OFF: เรียงจากน้อยไปมาก (Ascending), ON: เรียงจากมากไปน้อย (Descending)']
+        ]
+      },
+      'FROM': {
+        related: [
+          ['M8028', 'Enable Interrupt during FROM/TO — OFF: ปิดอินเทอร์รัปต์ชั่วคราวขณะโอนย้าย, ON: อนุญาตให้อินเทอร์รัปต์แทรกได้'],
+          ['M8067 / D8067', 'Operation Error (K6708) เมื่อหมายเลข Unit หรือ BFM ไม่ถูกต้อง']
+        ]
+      },
+      'TO': {
+        related: [
+          ['M8028', 'Enable Interrupt during FROM/TO — OFF: ปิดอินเทอร์รัปต์ชั่วคราวขณะโอนย้าย, ON: อนุญาตให้อินเทอร์รัปต์แทรกได้'],
+          ['M8067 / D8067', 'Operation Error (K6708) เมื่อหมายเลข Unit หรือ BFM ไม่ถูกต้อง']
+        ]
+      },
+      'RS': {
+        related: [
+          ['D8120', 'Communication Format Setting — ตั้งค่า Baud rate, Data bit, Parity, Stop bit, Protocol (ch1)'],
+          ['M8121 / M8122 / M8123', 'Send Wait Flag / Send Request (สั่งส่งข้อมูล) / Receive Complete Flag (รับข้อมูลเสร็จ)'],
+          ['D8122 / D8123', 'จำนวนไบต์ที่เหลือต้องส่ง / จำนวนไบต์ที่รับเข้ามาแล้ว'],
+          ['D8124 / D8125 / D8129', 'Header (เริ่มต้น STX) / Terminator (เริ่มต้น ETX) / Timeout Setting'],
+          ['M8161', '8-bit Processing Mode — OFF: ใช้ 2 ไบต์ต่อ 1 Word, ON: ใช้เฉพาะไบต์ล่าง 1 ไบต์ต่อ Word'],
+          ['M8063 / D8063', 'Serial Communication Error (ch1) และรหัสข้อผิดพลาด']
+        ]
+      },
+      'RS2': {
+        related: [
+          ['D8400 / D8420', 'Communication Format Setting (ch1 / ch2) (ch0 บน FX3G ใช้ D8370)'],
+          ['M8401 / M8402 / M8403', 'Send Wait / Send Request / Receive Complete ของ ch1 (ch2 ใช้ M8421~M8423)'],
+          ['D8402 / D8403', 'จำนวนไบต์ที่เหลือต้องส่ง / จำนวนไบต์ที่รับแล้วของ ch1 (ch2 ใช้ D8422/D8423)'],
+          ['D8410~D8413', 'Header 1~4 และ Terminator 1~4 ของ ch1 (ch2 ใช้ D8430~D8433)'],
+          ['M8409 / D8409', 'Timeout Check Flag และค่าตั้งเวลา Timeout ของ ch1 (ch2 ใช้ M8429/D8429)']
+        ]
+      },
+      'ASCI': {
+        related: [['M8161', '8-bit/16-bit Mode — OFF: เก็บ 2 ตัวอักษร/Word (16-bit), ON: เก็บ 1 ตัวอักษรที่ไบต์ล่าง/Word (8-bit)']]
+      },
+      'HEX': {
+        related: [['M8161', '8-bit/16-bit Mode — OFF: อ่าน 2 ตัวอักษร/Word, ON: อ่านเฉพาะไบต์ล่าง 1 ตัวอักษร/Word']]
+      },
+      'CCD': {
+        related: [['M8161', '8-bit/16-bit Mode — OFF: คำนวณทั้งไบต์สูงและต่ำ, ON: คำนวณเฉพาะไบต์ล่างของแต่ละ Word']]
+      },
+      'CRC': {
+        related: [['M8161', '8-bit/16-bit Mode — OFF: คำนวณ 2 ไบต์/Word (เก็บ CRC ใน D), ON: คำนวณ 1 ไบต์/Word (เก็บ CRC ใน D, D+1)']]
+      },
+      'ESTR': {
+        paramTitle: 'พารามิเตอร์รูปแบบการแปลง S2 ~ S2+2 ของคำสั่ง DESTR',
+        params: [
+          ['S2 + 0', 'Display Format', '0 = รูปแบบจุดทศนิยมปกติ (Decimal) | 1 = รูปแบบยกกำลัง (Exponent)'],
+          ['S2 + 1', 'Total Digits', 'จำนวนหลักทั้งหมดรวมเครื่องหมายและจุด (2 ~ 24 หลัก)'],
+          ['S2 + 2', 'Decimal Digits', 'จำนวนหลักหลังจุดทศนิยม (0 ~ 7 หลัก)']
+        ]
+      },
+      'DSZR': { related: POS_RELATED_DEVICES },
+      'DVIT': {
+        related: [
+          ...POS_RELATED_DEVICES.slice(0, 8),
+          ['M8336 / D8336', 'เปิดการระบุขา Interrupt Input (X0~X7 หรือ User Interrupt M8460~M8463)'],
+          ['M8347 / M8357', 'Interrupt Signal Logic Reverse (Y0 / Y1)']
+        ]
+      },
+      'TBL':  { related: POS_RELATED_DEVICES.slice(0, 8) },
+      'ZRN':  { related: POS_RELATED_DEVICES },
+      'PLSV': {
+        related: [
+          ['M8338', 'Acceleration/Deceleration Operation — ON เพื่อเปิดโหมดเร่ง/ลดความเร็วอย่างนุ่มนวลขณะเปลี่ยนความถี่'],
+          ...POS_RELATED_DEVICES
+        ]
+      },
+      'DRVI': { related: POS_RELATED_DEVICES },
+      'DRVA': { related: POS_RELATED_DEVICES },
+      'TRD': {
+        paramTitle: 'โครงสร้างข้อมูลวันและเวลา 7 Word ของคำสั่ง TRD / TWR',
+        params: [
+          ['D + 0', 'ปี ค.ศ. (Year)', '0 ~ 99 (2 หลักท้าย หรือ 4 หลัก 1980~2079 เมื่อย้าย K2000 ใส่ D8018) ← D8018'],
+          ['D + 1', 'เดือน (Month)', '1 ~ 12 ← D8017'],
+          ['D + 2', 'วัน (Day)', '1 ~ 31 ← D8016'],
+          ['D + 3', 'ชั่วโมง (Hour)', '0 ~ 23 ← D8015'],
+          ['D + 4', 'นาที (Minute)', '0 ~ 59 ← D8014'],
+          ['D + 5', 'วินาที (Second)', '0 ~ 59 ← D8013'],
+          ['D + 6', 'วันในสัปดาห์ (Day of Week)', '0 (อาทิตย์) ~ 6 (เสาร์) ← D8019']
+        ],
+        related: [
+          ['D8013 ~ D8019', 'Special Data Registers ที่เก็บค่านาฬิกา Real Time Clock ภายใน PLC'],
+          ['M8015 / M8017 / M8019', 'หยุด-ตั้งเวลานาฬิกา / ปรับเวลา ±30 วินาที / แจ้งเตือน RTC Error']
+        ]
+      },
+      'TWR': {
+        paramTitle: 'โครงสร้างข้อมูลตั้งเวลา 7 Word (S ~ S+6) ของคำสั่ง TWR',
+        params: [
+          ['S + 0', 'ปี ค.ศ. (Year)', '0 ~ 99 (หรือ 4 หลัก) → เขียนลง D8018'],
+          ['S + 1 / +2', 'เดือน / วัน', 'เดือน 1 ~ 12 (D8017) และ วัน 1 ~ 31 (D8016)'],
+          ['S + 3 / +4 / +5', 'ชั่วโมง / นาที / วินาที', 'ชั่วโมง 0~23 (D8015), นาที 0~59 (D8014), วินาที 0~59 (D8013)'],
+          ['S + 6', 'วันในสัปดาห์', '0~6 (ระบบคำนวณและปรับให้ตรงกับวันที่โดยอัตโนมัติ → D8019)']
+        ],
+        related: [
+          ['M8017', '±30 Seconds Correction — สั่ง ON เพื่อปัดวินาทีให้ตรงนาทีที่ใกล้ที่สุด'],
+          ['M8019', 'RTC Error — ON หากกำหนดวันที่/เวลาที่เป็นไปไม่ได้ (เช่น 30 ก.พ.)']
+        ]
+      },
+      'RND': {
+        related: [['D8310, D8311', 'Random Seed (32-bit) — ค่าตั้งต้นสำหรับคำนวณเลขสุ่ม (ค่าเริ่มต้น K1)']]
+      },
+      'DUTY': {
+        related: [
+          ['M8330 ~ M8334', 'Timing Clock Output 1 ~ 5 — เอาต์พุตจังหวะที่สร้างจากคำสั่ง DUTY (ใช้ได้สูงสุด 5 ชุด)'],
+          ['D8330 ~ D8334', 'Scan Counter — ตัวนับจำนวนสแกนปัจจุบันของ M8330 ~ M8334']
+        ]
+      },
+      'HCMOV': {
+        related: [['M8394', 'Drive Contact for Interrupt Program — ใช้เป็นเงื่อนไขหน้า DHCMOV บรรทัดแรกใน Input Interrupt']]
+      },
+      'BKCMP=':  { related: [['M8090', 'Block Comparison Signal — ON เมื่อผลการเปรียบเทียบเป็นจริงครบทุกตัวในชุด']] },
+      'BKCMP>':  { related: [['M8090', 'Block Comparison Signal — ON เมื่อผลการเปรียบเทียบเป็นจริงครบทุกตัวในชุด']] },
+      'BKCMP<':  { related: [['M8090', 'Block Comparison Signal — ON เมื่อผลการเปรียบเทียบเป็นจริงครบทุกตัวในชุด']] },
+      'BKCMP<>': { related: [['M8090', 'Block Comparison Signal — ON เมื่อผลการเปรียบเทียบเป็นจริงครบทุกตัวในชุด']] },
+      'BKCMP<=': { related: [['M8090', 'Block Comparison Signal — ON เมื่อผลการเปรียบเทียบเป็นจริงครบทุกตัวในชุด']] },
+      'BKCMP>=': { related: [['M8090', 'Block Comparison Signal — ON เมื่อผลการเปรียบเทียบเป็นจริงครบทุกตัวในชุด']] },
+      'SCL': {
+        paramTitle: 'โครงสร้างตารางพิกัด S2 ของคำสั่ง SCL (Point Data)',
+        params: [
+          ['S2 + 0', 'Number of Points (n)', 'จำนวนจุดพิกัดทั้งหมดในกราฟสเกล (เช่น K2 สำหรับเส้นตรง 2 จุด)'],
+          ['S2 + 1 / +2', 'Point 1 (X1, Y1)', 'ค่าอินพุต X1 และค่าเอาต์พุต Y1 ของจุดที่ 1'],
+          ['S2 + 3 / +4', 'Point 2 (X2, Y2)', 'ค่าอินพุต X2 และค่าเอาต์พุต Y2 ของจุดที่ 2 (ค่า X ต้องเรียงจากน้อยไปมาก)'],
+          ['S2 +(2n-1)/+2n', 'Point n (Xn, Yn)', 'พิกัดของจุดสุดท้าย (32-bit DSCL ใช้ 2 Word ต่อแต่ละค่า X และ Y)']
+        ],
+        related: [['M8067 / D8067', 'Operation Error (K6706) หากค่า X ไม่เรียงลำดับ หรืออินพุต S1 อยู่นอกช่วงตาราง']]
+      },
+      'SCL2': {
+        paramTitle: 'โครงสร้างตารางพิกัด S2 ของคำสั่ง SCL2 (แยกชุด X และ Y)',
+        params: [
+          ['S2 + 0', 'Number of Points (n)', 'จำนวนจุดพิกัดทั้งหมดในตาราง'],
+          ['S2 + 1 ~ +n', 'ชุดค่า X (X1 ~ Xn)', 'เรียงค่าพิกัดแกน X ทั้งหมดต่อเนื่องกันจากน้อยไปมาก'],
+          ['S2 +(n+1) ~ +2n', 'ชุดค่า Y (Y1 ~ Yn)', 'เรียงค่าพิกัดแกน Y ที่คู่กันทั้งหมดต่อเนื่องตามหลังชุด X']
+        ],
+        related: [['M8067 / D8067', 'Operation Error (K6706) หากค่า X ไม่เรียงลำดับ หรืออินพุต S1 อยู่นอกช่วงตาราง']]
+      },
+      'IVCK': {
+        paramTitle: 'รหัสคำสั่ง S2 ที่ใช้บ่อยสำหรับ IVCK (อ่านสถานะอินเวอร์เตอร์)',
+        params: [
+          ['H6F', 'Output Frequency', 'อ่านความถี่เอาต์พุตจริง (หน่วย 0.01 Hz เช่น 5000 = 50.00 Hz)'],
+          ['H70 / H71', 'Output Current / Voltage', 'อ่านกระแสเอาต์พุต (0.01 A) / แรงดันเอาต์พุต (0.1 V)'],
+          ['H7A / H79', 'Inverter Status Monitor', 'อ่านสถานะบิตการทำงาน (RUN, เดินหน้า, ถอยหลัง, ถึงความถี่เป้า, Alarm)'],
+          ['H6D / H6E', 'Set Frequency (RAM/EEPROM)', 'อ่านค่าความถี่เป้าหมายที่ตั้งไว้ใน RAM / EEPROM'],
+          ['H74 ~ H77', 'Alarm History', 'อ่านรหัส Alarm ล่าสุดและประวัติย้อนหลัง']
+        ],
+        related: INV_RELATED_DEVICES
+      },
+      'IVDR': {
+        paramTitle: 'รหัสคำสั่ง S2 ที่ใช้บ่อยสำหรับ IVDR (สั่งงานอินเวอร์เตอร์)',
+        params: [
+          ['HFA', 'Run Command', 'สั่งเดินเครื่อง: b0=1 (STF เดินหน้า), b1=1 (STR ถอยหลัง), b2=1 (RL), b3=1 (RM), b4=1 (RH), 0=หยุด'],
+          ['HED / HEE', 'Set Frequency (RAM/EEPROM)', 'ตั้งความถี่เป้าหมาย (เช่น K5000 = 50.00 Hz) แนะนำใช้ HED (RAM) หากเปลี่ยนบ่อย'],
+          ['HFD', 'Inverter Reset', 'สั่งรีเซ็ตอินเวอร์เตอร์ (ต้องตั้งค่า S3 = H9696)'],
+          ['HFB', 'Operation Mode', 'เปลี่ยนโหมดควบคุม (เช่น NET / PU / EXT)'],
+          ['HF4', 'Alarm Clear', 'ล้างประวัติ Alarm ทั้งหมด']
+        ],
+        related: INV_RELATED_DEVICES
+      },
+      'IVRD':  { related: INV_RELATED_DEVICES },
+      'IVWR':  { related: INV_RELATED_DEVICES },
+      'IVBWR': {
+        related: [
+          ...INV_RELATED_DEVICES,
+          ['M8154 / D8154', 'IVBWR Instruction Error Flag และหมายเลขพารามิเตอร์ที่เกิด Error (ch2 ใช้ M8159/D8159)']
+        ]
+      },
+      'IVMC': {
+        paramTitle: 'รูปแบบการรับ-ส่งข้อมูล S2 ของคำสั่ง IVMC (ตระกูล 700/800)',
+        params: [
+          ['H0000', 'RAM Freq + Out Freq', 'ส่ง: Run(S3) + Freq RAM(S3+1) | รับ: Status(D) + Out Freq(D+1)'],
+          ['H0001', 'RAM Freq + Special Mon', 'ส่ง: Run(S3) + Freq RAM(S3+1) | รับ: Status(D) + Special Monitor(D+1)'],
+          ['H0010', 'EEPROM Freq + Out Freq', 'ส่ง: Run(S3) + Freq RAM/EEPROM(S3+1) | รับ: Status(D) + Out Freq(D+1)'],
+          ['H0011', 'EEPROM Freq + Special Mon', 'ส่ง: Run(S3) + Freq RAM/EEPROM(S3+1) | รับ: Status(D) + Special Monitor(D+1)']
+        ],
+        related: INV_RELATED_DEVICES
+      },
+      'ADPRW': {
+        paramTitle: 'รหัส Function Code (S1) ที่รองรับในคำสั่ง MODBUS ADPRW',
+        params: [
+          ['H1 / H2', 'Read Coils / Discrete Inputs', 'อ่านสถานะบิต 1 ~ 2,000 จุด จาก Slave มาเก็บที่ D, R, M, Y, S'],
+          ['H3 / H4', 'Read Holding / Input Regs', 'อ่านค่ารีจิสเตอร์ 1 ~ 125 Word จาก Slave มาเก็บที่ D, R'],
+          ['H5 / H6', 'Write Single Coil / Reg', 'เขียนบิตเดียว (H5) หรือรีจิสเตอร์เดียว (H6) ไปยัง Slave (ตั้ง S3 = K0)'],
+          ['HF (15)', 'Write Multiple Coils', 'เขียนบิตต่อเนื่อง 1 ~ 1,968 จุด ไปยัง Slave'],
+          ['H10 (16)', 'Write Multiple Registers', 'เขียนรีจิสเตอร์ต่อเนื่อง 1 ~ 123 Word ไปยัง Slave'],
+          ['H17 (23)', 'Read/Write Multiple Regs', 'อ่านและเขียนรีจิสเตอร์หลายตัวพร้อมกันในคำสั่งเดียว (เฉพาะ FX3U/3UC)']
+        ],
+        related: [
+          ['M8029', 'Instruction Execution Complete — ON เมื่อสื่อสาร MODBUS เสร็จสิ้น'],
+          ['M8401 / M8421', 'MODBUS Request in Process (ch1 / ch2) — ON ขณะกำลังรับ-ส่งข้อมูล'],
+          ['M8402 / M8403', 'MODBUS Comm Error / Error Latch ของ ch1 (ch2 ใช้ M8422 / M8423)'],
+          ['M8408 / M8409', 'Retry Flag / Timeout Flag ของ ch1 (ch2 ใช้ M8428 / M8429)'],
+          ['M8411', 'MODBUS Configuration Request — สั่ง ON ตอนเริ่มต้นเพื่อให้ค่าใน D8400/D8401 มีผล'],
+          ['D8400 / D8401', 'Communication Format (Baud/Parity) และ Protocol (RTU/ASCII, Master/Slave) ch1'],
+          ['D8402 / D8403', 'MODBUS Error Code และรายละเอียด Error ของ ch1 (ch2 ใช้ D8422 / D8423)']
+        ]
+      },
+      'RBFM': {
+        related: [
+          ['M8029', 'Instruction Execution Complete — ON เมื่อแบ่งอ่านข้อมูลครบทุกสแกนแล้ว'],
+          ['M8328', 'Instruction Non-Execution — ON เมื่อมี RBFM/WBFM อื่นกำลังใช้งานโมดูลเดียวกันอยู่'],
+          ['M8329', 'Instruction Execution Abnormal End — ON เมื่อการอ่านข้อมูลล้มเหลว']
+        ]
+      },
+      'WBFM': {
+        related: [
+          ['M8029', 'Instruction Execution Complete — ON เมื่อแบ่งเขียนข้อมูลครบทุกสแกนแล้ว'],
+          ['M8328', 'Instruction Non-Execution — ON เมื่อมี RBFM/WBFM อื่นกำลังใช้งานโมดูลเดียวกันอยู่'],
+          ['M8329', 'Instruction Execution Abnormal End — ON เมื่อการเขียนข้อมูลล้มเหลว']
+        ]
+      },
+      'HSCT': {
+        paramTitle: 'โครงสร้างตารางเปรียบเทียบ S1 (3 Word ต่อ 1 จุด) ของ DHSCT',
+        params: [
+          ['S1+0, +1', 'Comparison Value (32-bit)', 'ค่าเป้าหมายที่เปรียบเทียบกับ High-Speed Counter (จุดที่ 0)'],
+          ['S1 + 2', 'Output Pattern (16-bit)', 'รูปแบบบิต ON(1)/OFF(0) ที่จะส่งออกไปยัง D ~ D+n-1 ทันทีเมื่อตรงเป้า'],
+          ['S1 + 3k ...', 'จุดที่ 1 ถึง m-1', 'เรียงชุดละ 3 Word ต่อเนื่องกันไปสูงสุด 128 จุด']
+        ],
+        related: [
+          ['M8138', 'HSCT Execution Complete Flag — ON เมื่อทำงานครบจุดสุดท้าย (m-1) ในตาราง'],
+          ['D8138', 'HSCT Table Counter — เก็บหมายเลขจุดปัจจุบันที่กำลังรอเปรียบเทียบ'],
+          ['M8139 / D8139', 'สถานะกำลังทำงานและจำนวนคำสั่งเปรียบเทียบ High-Speed Counter']
+        ]
+      },
+      'FLCRT': {
+        paramTitle: 'พารามิเตอร์สร้างไฟล์ S3 ~ S3+3 ของคำสั่ง FLCRT (FNC 300)',
+        params: [
+          ['S3 + 0', 'Time Stamp Format', 'K0=ไม่ใส่เวลา, K1=yyyy/mm/dd hh:mm:ss, K2~K6=รูปแบบวันที่อื่นๆ, K7=hh:mm:ss'],
+          ['S3 + 1', 'Data Type', 'K0=ผสม, K1=Bit, K2=DEC 16-bit, K3=DEC 32-bit, K4/K5=HEX 16/32, K6=Float, K7=String'],
+          ['S3 + 2', 'Maximum Lines', 'จำนวนแถวสูงสุดของไฟล์ CSV (K1 ~ K32767)'],
+          ['S3 + 3', 'Full Action / CF Ratio', 'ถ้า ID=0 (FIFO): สัดส่วนพื้นที่การ์ด 10~90% | ถ้า ID=1~63: K0=หยุดเขียน, K1=วนทับแถวแรก (Ring Buffer)']
+        ],
+        related: CF_RELATED_DEVICES
+      },
+      'FLWR': {
+        paramTitle: 'พารามิเตอร์การเขียน S3 ~ S3+4 ของคำสั่ง FLWR (FNC 302)',
+        params: [
+          ['S3 + 0', 'Write Data Type', 'K0~K7 เหมือน FLCRT, K8 = เขียนชื่อหัวตาราง (Data Name) ที่แถวแรก'],
+          ['S3 + 1', 'Line Position', 'หมายเลขแถว (K1~Max) หรือ K-1 = เขียนต่อท้ายแถวล่าสุด (Append)'],
+          ['S3 + 2', 'Column Position', 'หมายเลขคอลัมน์ (K1~K254) หรือ K-1 = เขียนต่อท้ายคอลัมน์ล่าสุด'],
+          ['S3 + 3', 'Write Points', 'จำนวนจุดข้อมูลที่จะเขียน (K1 ~ K254)'],
+          ['S3 + 4', 'Write Destination', 'K0 = เขียนลงการ์ด CF ทันที | K1 = เก็บลง Buffer ของ CF-ADP ก่อน (ถนอมอายุการ์ด)'],
+          ['D + 0 / +1', 'Position After Write', 'คืนค่าหมายเลขแถว (D) และคอลัมน์ (D+1) หลังเขียนเสร็จ']
+        ],
+        related: CF_RELATED_DEVICES
+      },
+      'FLRD': {
+        paramTitle: 'พารามิเตอร์การอ่าน S2 ~ S2+3 ของคำสั่ง FLRD (FNC 303)',
+        params: [
+          ['S2 + 0', 'Read Data Type', 'K0=ผสม, K1=Bit, K2/K3=DEC 16/32, K4/K5=HEX 16/32, K6=Float, K7=String'],
+          ['S2 + 1 / +2', 'Line / Column Position', 'ตำแหน่งแถว (K1~Max) และคอลัมน์ (K1~K254) ที่ต้องการอ่าน'],
+          ['S2 + 3', 'Read Points', 'จำนวนจุดข้อมูลที่ต้องการอ่าน (K1 ~ K254)']
+        ],
+        related: CF_RELATED_DEVICES
+      },
+      'FLDEL':  { related: CF_RELATED_DEVICES },
+      'FLCMD':  { related: CF_RELATED_DEVICES },
+      'FLSTRD': { related: CF_RELATED_DEVICES }
+    };
+
+    const INSTRUCTIONS = RAW_INSTRUCTIONS.map((r, idx) => {
+      const extra = EXTRA_DETAILS[r[2]] || null;
+      const extraBlob = extra
+        ? [
+            extra.paramTitle || '',
+            ...(extra.params || []).map(p => p.join(' ')),
+            ...(extra.related || []).map(d => d.join(' '))
+          ].join(' ')
+        : '';
+      return {
+        id: idx,
+        cat: r[0],
+        catName: CAT_MAP[r[0]],
+        fnc: r[1],
+        m: r[2],
+        en: r[3],
+        th: r[4],
+        models: r[5],
+        flags: r[6],
+        ops: r[7],
+        ex: r[8],
+        ltype: r[9],
+        tip: r[10] || '',
+        extra,
+        searchBlob: `${r[1]} ${r[2]} ${r[3]} ${r[4]} ${CAT_MAP[r[0]]} ${r[8]} ${r[10] || ''} ${extraBlob}`.toLowerCase()
+      };
+    });
+
+    // =========================================================================
+    // 3. DEVICE COMPARISON TABLE DATA (Chapter 4 - JY997D16601R)
+    // =========================================================================
+    const DEVICE_TABLE = [
+      {
+        name: 'Input Relay (X)',
+        sub: 'เลขฐาน 8 (Octal)',
+        fx3s: 'X000 ~ X017 (16 จุด)',
+        fx3g: 'X000 ~ X177 (สูงสุด 128 จุด รวม I/O ≤ 128)',
+        fx3u: 'X000 ~ X367 (สูงสุด 248 จุด รวม I/O ≤ 256)',
+        note: 'ไม่มีเลข 8 และ 9 (เช่น X007 แล้วต่อด้วย X010)'
+      },
+      {
+        name: 'Output Relay (Y)',
+        sub: 'เลขฐาน 8 (Octal)',
+        fx3s: 'Y000 ~ Y015 (14 จุด)',
+        fx3g: 'Y000 ~ Y177 (สูงสุด 128 จุด รวม I/O ≤ 128)',
+        fx3u: 'Y000 ~ Y367 (สูงสุด 248 จุด รวม I/O ≤ 256)',
+        note: 'Y000~Y002 (รุ่น MT) รองรับ High-Speed Pulse สูงสุด 100kHz'
+      },
+      {
+        name: 'Auxiliary Relay (M)',
+        sub: 'รีเลย์ช่วยภายใน (ฐาน 10)',
+        fx3s: 'General: M0~M383, M512~M1535<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: M384~M511</span>',
+        fx3g: 'General: M0~M383, M1536~M7679<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: M384~M1535</span>',
+        fx3u: 'General: M0~M499<br><span class="text-amber-600 dark:text-amber-400 font-semibold">Battery Latch: M500~M1023 (ปรับได้), M1024~M7679 (คงที่)</span>',
+        note: 'Special M: M8000 ~ M8511 (512 จุด ทุกรุ่น)'
+      },
+      {
+        name: 'State Relay (S)',
+        sub: 'สำหรับ SFC / Step Ladder',
+        fx3s: '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Initial/EEPROM: S0~S9, S10~S127</span><br>General: S128~S255',
+        fx3g: '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Initial/EEPROM: S0~S9, S10~S899, S900~S999 (Alarm)</span><br>General: S1000~S4095',
+        fx3u: 'Initial/General: S0~S9, S10~S499<br><span class="text-amber-600 dark:text-amber-400 font-semibold">Battery Latch: S500~S899, S900~S999 (Alarm), S1000~S4095</span>',
+        note: 'S900~S999 ใช้เป็น Annunciator (Alarm) ร่วมกับ ANS/ANR'
+      },
+      {
+        name: 'Timer (T)',
+        sub: 'On-Delay Timer (16-bit)',
+        fx3s: '100ms: T0~T31 (T32~T62 สลับ 10ms ด้วย M8028)<br>1ms: T63~T127<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">Retentive: T128~T131 (1ms), T132~T137 (100ms)</span>',
+        fx3g: '100ms: T0~T199 (T192~199 สำหรับ Subroutine)<br>10ms: T200~T245 | 1ms: T256~T319<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">Retentive: T246~T249 (1ms), T250~T255 (100ms)</span>',
+        fx3u: '100ms: T0~T199 (T192~199 สำหรับ Subroutine)<br>10ms: T200~T245 | 1ms: T256~T511<br><span class="text-amber-600 dark:text-amber-400 font-semibold">Retentive: T246~T249 (1ms), T250~T255 (100ms)</span>',
+        note: 'ค่าตั้ง K1~K32767 (0.1~3276.7 วินาที สำหรับ 100ms)'
+      },
+      {
+        name: 'Counter (C)',
+        sub: '16-bit Up & 32-bit Up/Down',
+        fx3s: '16-bit: C0~C15 (Gen), <span class="text-emerald-600 dark:text-emerald-400 font-semibold">C16~C31 (EEPROM)</span><br>32-bit: C200~C234 (Gen)',
+        fx3g: '16-bit: C0~C15 (Gen), <span class="text-emerald-600 dark:text-emerald-400 font-semibold">C16~C199 (EEPROM)</span><br>32-bit: C200~C219 (Gen), <span class="text-emerald-600 dark:text-emerald-400 font-semibold">C220~C234 (EEPROM)</span>',
+        fx3u: '16-bit: C0~C99 (Gen), <span class="text-amber-600 dark:text-amber-400 font-semibold">C100~C199 (Latch)</span><br>32-bit: C200~C219 (Gen), <span class="text-amber-600 dark:text-amber-400 font-semibold">C220~C234 (Latch)</span>',
+        note: 'C200~C234 กำหนดทิศทางนับลงด้วย M8200~M8234'
+      },
+      {
+        name: 'High-Speed Counter (C)',
+        sub: '32-bit Bi-directional',
+        fx3s: '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">C235~C255 (EEPROM)</span><br>1-phase: สูงสุด 60kHz | 2-phase: สูงสุด 30kHz',
+        fx3g: '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">C235~C255 (EEPROM)</span><br>1-phase: สูงสุด 60kHz | 2-phase: สูงสุด 30kHz',
+        fx3u: '<span class="text-amber-600 dark:text-amber-400 font-semibold">C235~C255 (Battery Latch)</span><br>1-phase: 100kHz (200kHz ผ่าน 4HSX-ADP) | 2-phase: 50kHz',
+        note: 'ใช้ได้เฉพาะรุ่น DC Input และห้ามใช้อินพุต X0~X7 ซ้ำกับฟังก์ชันอื่น'
+      },
+      {
+        name: 'Data Register (D)',
+        sub: 'เก็บข้อมูลตัวเลข 16-bit / คู่ 32-bit',
+        fx3s: 'General: D0~D127, D256~D2999<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: D128~D255</span> | File: D1000~D2999',
+        fx3g: 'General: D0~D127, D1100~D7999<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">EEPROM: D128~D1099</span> | File: D1000~D7999',
+        fx3u: 'General: D0~D199<br><span class="text-amber-600 dark:text-amber-400 font-semibold">Battery Latch: D200~D511 (ปรับได้), D512~D7999 (คงที่)</span>',
+        note: 'Special D: D8000 ~ D8511 (512 จุด ทุกรุ่น)'
+      },
+      {
+        name: 'Extension Register (R / ER)',
+        sub: 'หน่วยความจำข้อมูลขนาดใหญ่',
+        fx3s: 'ไม่รองรับ (ไม่มี R / ER)',
+        fx3g: 'R0~R23999 (24,000 จุด)<br><span class="text-emerald-600 dark:text-emerald-400 font-semibold">ER0~ER23999 (EEPROM ในตัว)</span>',
+        fx3u: '<span class="text-amber-600 dark:text-amber-400 font-semibold">R0~R32767 (32,768 จุด Battery)</span><br>ER0~ER32767 (ต้องใส่ Memory Cassette)',
+        note: 'ER อ่าน/เขียนผ่านคำสั่งเฉพาะ FNC 290~295 (LOADR, SAVER, RWER ฯลฯ)'
+      },
+      {
+        name: 'Index Register (V, Z)',
+        sub: 'สำหรับเลื่อนแอดเดรส (Indexing)',
+        fx3s: 'V0~V7, Z0~Z7 (16 จุด)',
+        fx3g: 'V0~V7, Z0~Z7 (16 จุด)',
+        fx3u: 'V0~V7, Z0~Z7 (16 จุด)',
+        note: 'งาน 32-bit ใช้คู่ [Vn, Zn] โดยระบุ Zn ในคำสั่ง'
+      },
+      {
+        name: 'Pointer (P, I)',
+        sub: 'ป้ายกระโดด / โปรแกรมย่อย / Interrupt',
+        fx3s: 'P0~P255 (256 จุด)<br>Input Int: I0~I5 | Timer Int: I6~I8',
+        fx3g: 'P0~P2047 (2,048 จุด)<br>Input Int: I0~I5 | Timer Int: I6~I8',
+        fx3u: 'P0~P4095 (4,096 จุด)<br>Input: I0~I5 | Timer: I6~I8 | Counter: I010~I060',
+        note: 'P63 สงวนไว้สำหรับ CJ กระโดดไป END ห้ามสร้างเป็น Label'
+      }
+    ];
+
+    // =========================================================================
+    // 4. SPECIAL RELAYS (M8000+) & SPECIAL REGISTERS (D8000+)
+    // =========================================================================
     const SPECIAL_M_LIST = [
-      ['M8000', 'RUN Monitor (NO) — ON ตลอดเวลาขณะที่ PLC อยู่ในโหมด RUN'],
-      ['M8002', 'Initial Pulse (NO) — ON เพียง 1 Scan แรกเมื่อ PLC เปลี่ยนจาก STOP → RUN'],
+      ['M8000', 'RUN Monitor (NO) — ON ตลอดเวลาขณะ PLC อยู่ในโหมด RUN'],
+      ['M8001', 'RUN Monitor (NC) — OFF ตลอดเวลาขณะ PLC อยู่ในโหมด RUN'],
+      ['M8002', 'Initial Pulse (NO) — ON เพียง 1 Scan แรกเมื่อเข้าสู่โหมด RUN (ใช้ตั้งค่าเริ่มต้น)'],
+      ['M8003', 'Initial Pulse (NC) — OFF เพียง 1 Scan แรกเมื่อเข้าสู่โหมด RUN'],
+      ['M8004', 'Error Occurrence — ON เมื่อเกิด Error (M8060~M8067) ดูหมายเลขที่ D8004'],
+      ['M8005', 'Battery Voltage Low — ON เมื่อแรงดันถ่านแบตเตอรี่ต่ำ (FX3G/FX3U)'],
       ['M8011', 'Clock Pulse 10 ms (ON 5ms / OFF 5ms)'],
       ['M8012', 'Clock Pulse 100 ms (ON 50ms / OFF 50ms)'],
       ['M8013', 'Clock Pulse 1 วินาที (ON 0.5s / OFF 0.5s) นิยมใช้ทำไฟกระพริบ'],
       ['M8014', 'Clock Pulse 1 นาที (ON 30s / OFF 30s)'],
-      ['M8020', 'Zero Flag — ON เมื่อผลลัพธ์การคำนวณเป็น 0'],
+      ['M8020', 'Zero Flag — ON เมื่อผลลัพธ์การบวก/ลบ หรือคำนวณเท่ากับ 0'],
       ['M8021', 'Borrow Flag — ON เมื่อผลลัพธ์ติดลบต่ำกว่าขีดจำกัด (Underflow)'],
-      ['M8022', 'Carry Flag — ON เมื่อผลลัพธ์เกินขีดจำกัด (Overflow) หรือบิตล้นจากการ Shift'],
-      ['M8029', 'Instruction Execution Complete — ON เมื่อคำสั่งที่ใช้หลาย Scan ทำงานเสร็จ'],
-      ['M8033', 'Memory Hold STOP — คงสถานะเอาต์พุตและข้อมูลเดิมไว้แม้ PLC หยุด (STOP)'],
-      ['M8034', 'All Outputs Disable — ปิดเอาต์พุตจริงทั้งหมด (Y) ขณะที่โปรแกรมยังรันอยู่'],
-      ['M8067', 'Operation Error Flag — ON เมื่อเกิดข้อผิดพลาดระหว่างรันคำสั่ง (ดูรหัสที่ D8067)']
+      ['M8022', 'Carry Flag — ON เมื่อผลลัพธ์เกินขีดจำกัด (Overflow) หรือบิตล้นจาก Shift/Rotate'],
+      ['M8029', 'Instruction Execution Complete — ON 1 Scan เมื่อคำสั่ง (เช่น DRVI, PLSY, RS, SORT) ทำงานเสร็จ'],
+      ['M8032', 'Latch Memory All Clear — สั่งล้างค่าหน่วยความจำ Latch ทั้งหมด'],
+      ['M8033', 'Memory Hold Stop — ค้างสถานะเอาต์พุตเดิมไว้แม้สลับ PLC เป็น STOP'],
+      ['M8034', 'All Outputs Disable — สั่งปิดเอาต์พุตภายนอก (Y) ทั้งหมดชั่วคราวขณะยัง RUN'],
+      ['M8039', 'Constant Scan Mode — ล็อกเวลา Scan Time ให้คงที่ตามค่าใน D8039'],
+      ['M8040', 'STL Transfer Disable — ระงับการเปลี่ยนขั้นตอน (State) ในโปรแกรม SFC/STL'],
+      ['M8067', 'Operation Error — ON เมื่อเกิดข้อผิดพลาดขณะรันคำสั่ง (ดูรหัสที่ D8067)'],
+      ['M8161', '8-bit Processing Mode — สลับโหมด 8-bit/16-bit สำหรับ RS, ASCI, HEX, CCD, CRC'],
+      ['M8340', 'Y000 Pulse Output Monitor — ON ขณะแกน Y0 กำลังส่งพัลส์ (BUSY)']
     ];
 
     const SPECIAL_D_LIST = [
-      ['D8000', 'Watchdog Timer — ค่าตั้งเวลาตรวจสอบ Scan Time (ค่าเริ่มต้น 200 ms)'],
-      ['D8010', 'Present Scan Time — เวลาสแกนปัจจุบัน (หน่วย 0.1 ms)'],
-      ['D8011', 'Minimum Scan Time — เวลาสแกนต่ำสุด (หน่วย 0.1 ms)'],
-      ['D8012', 'Maximum Scan Time — เวลาสแกนสูงสุด (หน่วย 0.1 ms)'],
-      ['D8013', 'RTC วินาที (0 ~ 59)'],
-      ['D8014', 'RTC นาที (0 ~ 59)'],
-      ['D8015', 'RTC ชั่วโมง (0 ~ 23)'],
-      ['D8016', 'RTC วันที่ (1 ~ 31)'],
-      ['D8017', 'RTC เดือน (1 ~ 12)'],
-      ['D8018', 'RTC ปี ค.ศ. (00 ~ 99 หรือ 4 หลักเมื่อย้าย K2000 ใส่ตอนเริ่มต้น)'],
-      ['D8019', 'RTC วันในสัปดาห์ (0=อาทิตย์ ~ 6=เสาร์)'],
-      ['D8020', 'Input Filter Adjustment — ปรับเวลาฟิลเตอร์อินพุต X000~X017 (เริ่มต้น 10 ms)'],
-      ['D8030 / D8031', 'Built-in Analog Volume VR1 / VR2 (0 ~ 255) บนเครื่อง FX3S / FX3G']
+      ['D8000', 'Watchdog Timer (ค่าเริ่มต้น 200 ms) — ขยายเวลาได้สูงสุด 32,767 ms'],
+      ['D8001', 'PLC Type & Firmware Version — เช่น 24310 = FX3U Ver. 3.10'],
+      ['D8004', 'Error Number M — เก็บหมายเลข Special M ที่เกิด Error (เช่น 8067)'],
+      ['D8010', 'Present Scan Time — เวลาประมวลผลรอบปัจจุบัน (หน่วย 0.1 ms)'],
+      ['D8011', 'Minimum Scan Time — เวลา Scan ต่ำสุด (หน่วย 0.1 ms)'],
+      ['D8012', 'Maximum Scan Time — เวลา Scan สูงสุด (หน่วย 0.1 ms)'],
+      ['D8013 ~ D8019', 'Real Time Clock — วินาที(13), นาที(14), ชม.(15), วัน(16), เดือน(17), ปี(18), วันสัปดาห์(19)'],
+      ['D8020', 'Input Filter Adjustment — ปรับค่าฟิลเตอร์อินพุต X000~X017 (ค่าเริ่มต้น 10 ms)'],
+      ['D8030 / D8031', 'Built-in Analog Volume VR1 / VR2 (ค่า 0~255 เฉพาะ FX3S/FX3G)'],
+      ['D8039', 'Constant Scan Time Setting — ตั้งเวลา Scan คงที่ (หน่วย 1 ms) คู่กับ M8039'],
+      ['D8049', 'Smallest Active Annunciator — เก็บเลข S900~S999 ที่กำลัง Alarm ตัวต่ำสุด'],
+      ['D8067', 'Operation Error Code — เก็บรหัสข้อผิดพลาดขณะรันคำสั่ง (เช่น 6706 = ค่าเกินช่วง)'],
+      ['D8069', 'Error Step Number — เก็บหมายเลขสเต็ปที่เกิด Error (32-bit ใช้ D8314, D8315)'],
+      ['D8120', 'Serial Comm Format (ch1) — ตั้งค่า RS-232C/RS-485 สำหรับคำสั่ง RS / Computer Link'],
+      ['D8140, D8141', 'Accumulated Pulses Y000 (32-bit) — จำนวนพัลส์สะสมจาก PLSY / PLSR'],
+      ['D8340, D8341', 'Current Position Y000 (32-bit) — พิกัดตำแหน่งปัจจุบันของแกน Y0 (DRVI/DRVA/DSZR)'],
+      ['D8343, D8344', 'Max Speed Y000 (32-bit) — ความเร็วสูงสุดของแกน Y0 (ค่าเริ่มต้น 100,000 Hz)'],
+      ['D8348 / D8349', 'Accel / Decel Time Y000 — เวลาเร่งและลดความเร็วแกน Y0 (ค่าเริ่มต้น 100 ms)'],
+      ['D8400 / D8420', 'Comm Format ch1 / ch2 — ตั้งค่าสื่อสารสำหรับ RS2 / MODBUS / Inverter']
     ];
 
     // =========================================================================
-    // 4. APPLICATION STATE & STORAGE
+    // 5. APP STATE, BOOKMARKS & THEME TOGGLE
     // =========================================================================
+    function loadBookmarks() {
+      try {
+        const raw = localStorage.getItem('fx3_plc_bookmarks_v1');
+        if (raw) return new Set(JSON.parse(raw));
+      } catch (e) {}
+      return new Set();
+    }
+
+    function saveBookmarks() {
+      try {
+        localStorage.setItem('fx3_plc_bookmarks_v1', JSON.stringify(Array.from(state.bookmarks)));
+      } catch (e) {}
+    }
+
     const state = {
       search: '',
       category: 'all',
       model: 'all',
       onlyBookmarks: false,
-      bookmarks: new Set(),
+      bookmarks: loadBookmarks(),
       selectedInstruction: null
     };
 
-    try {
-      const saved = JSON.parse(localStorage.getItem('fx3_bookmarks_v2') || '[]');
-      if (Array.isArray(saved)) saved.forEach(m => state.bookmarks.add(m));
-    } catch (e) {}
-
-    function saveBookmarks() {
-      try { localStorage.setItem('fx3_bookmarks_v2', JSON.stringify([...state.bookmarks])); } catch (e) {}
-    }
-
-    // =========================================================================
-    // 5. THEME TOGGLE
-    // =========================================================================
-    const htmlEl = document.documentElement;
+    // Theme Toggle Initialization
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
     const themeLabel = document.getElementById('themeLabel');
-
     function applyTheme(isDark) {
-      htmlEl.classList.toggle('dark', isDark);
-      themeLabel.textContent = isDark ? 'โหมดสว่าง' : 'โหมดมืด';
-      try { localStorage.setItem('fx3_theme_v2', isDark ? 'dark' : 'light'); } catch (e) {}
+      document.documentElement.classList.toggle('dark', isDark);
+      if (themeLabel) themeLabel.textContent = isDark ? 'โหมดสว่าง' : 'โหมดมืด';
+      try { localStorage.setItem('fx3_plc_theme', isDark ? 'dark' : 'light'); } catch (e) {}
     }
-
     try {
-      const savedTheme = localStorage.getItem('fx3_theme_v2');
-      applyTheme(savedTheme ? savedTheme === 'dark' : true);
-    } catch (e) { applyTheme(true); }
-
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
-      applyTheme(!htmlEl.classList.contains('dark'));
-    });
+      const savedTheme = localStorage.getItem('fx3_plc_theme');
+      if (savedTheme) applyTheme(savedTheme === 'dark');
+    } catch (e) {}
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+    }
 
     // =========================================================================
     // 6. TABS NAVIGATION
@@ -1022,213 +1690,303 @@
       return out.join('');
     }
 
-    function renderLadderSVG(inst) {
-      // ---------- helpers ----------
-      const WIRE = '#94a3b8', BLUE = '#38bdf8', AMBER = '#fbbf24', GREEN = '#34d399', RED = '#E60012', GREY = '#475569';
-      const esc = escapeHtml;
-      const line = (x1, y1, x2, y2, c = WIRE, w = 2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-      const txt = (x, y, s, c = '#cbd5e1', sz = 11, wt = 600) => `<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${sz}" font-weight="${wt}">${esc(s)}</text>`;
-      const dot = (x, y, c = WIRE) => `<circle cx="${x}" cy="${y}" r="3" fill="${c}"/>`;
-
-      // contact centred at (cx, y). kind: no | nc | p | f. hl = this is the instruction being explained
-      function contact(cx, y, kind, label, hl, tag) {
-        const c = hl ? AMBER : BLUE;
-        let s = line(cx - 9, y - 13, cx - 9, y + 13, c, 2.5) + line(cx + 9, y - 13, cx + 9, y + 13, c, 2.5);
-        if (kind === 'nc') s += line(cx - 6, y + 11, cx + 6, y - 11, hl ? AMBER : '#f43f5e', 2.2);
-        if (kind === 'p') s += `<path d="M${cx} ${y + 8} V${y - 8} M${cx - 4} ${y - 4} L${cx} ${y - 9} L${cx + 4} ${y - 4}" fill="none" stroke="${hl ? AMBER : GREEN}" stroke-width="2"/>`;
-        if (kind === 'f') s += `<path d="M${cx} ${y - 8} V${y + 8} M${cx - 4} ${y + 4} L${cx} ${y + 9} L${cx + 4} ${y + 4}" fill="none" stroke="${hl ? AMBER : AMBER}" stroke-width="2"/>`;
-        s += txt(cx, y - 19, label, hl ? AMBER : '#cbd5e1', 11, hl ? 800 : 600);
-        if (tag) s += txt(cx, y + 28, tag, AMBER, 10, 800);
-        return s;
-      }
-      function coil(cx, y, label, hl) {
-        const c = hl ? AMBER : GREEN;
-        return `<path d="M${cx - 22} ${y - 13} C${cx - 31} ${y - 6} ${cx - 31} ${y + 6} ${cx - 22} ${y + 13}" fill="none" stroke="${c}" stroke-width="2.5"/>` +
-               `<path d="M${cx + 22} ${y - 13} C${cx + 31} ${y - 6} ${cx + 31} ${y + 6} ${cx + 22} ${y + 13}" fill="none" stroke="${c}" stroke-width="2.5"/>` +
-               txt(cx, y + 4, label, c, 12, 700);
-      }
-      function box(x, y, w, label, hl, sub) {
-        const c = hl ? AMBER : GREEN;
-        return `<rect x="${x}" y="${y - 17}" width="${w}" height="34" rx="6" fill="#0f172a" stroke="${c}" stroke-width="2"/>` +
-               txt(x + w / 2, y + 5, label, c, 12, 700) + (sub ? txt(x + w / 2, y - 22, sub, '#94a3b8', 10) : '');
-      }
-      // comparison contact: |[ = D0 K100 ]|
-      function cmpContact(cx, y, label, hl) {
-        const c = hl ? AMBER : BLUE, w = 124;
-        return line(cx - w / 2, y - 13, cx - w / 2, y + 13, c, 2.5) + line(cx + w / 2, y - 13, cx + w / 2, y + 13, c, 2.5) +
-               txt(cx, y + 4, label, c, 11, 700);
-      }
-      const wrap = (w, h, body, rightBus = true) => `
-        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-lg h-auto font-mono">
-          ${line(20, 6, 20, h - 6, RED, 3)}
-          ${rightBus ? line(w - 20, 6, w - 20, h - 6, GREY, 2) : ''}
-          ${body}
-        </svg>`;
-      const listing = (rows, hlIdx) => `
-        <div class="mt-3 inline-block text-left font-mono text-xs leading-relaxed text-slate-400 border-t border-slate-800 pt-2">` +
-        rows.map((r, i) => `<div class="${i === hlIdx ? 'text-amber-300 font-bold' : ''}">${i === hlIdx ? '▶' : '&nbsp;'} ${esc(r)}</div>`).join('') + `</div>`;
-      const out = (svg, rows, hlIdx) => `<div class="flex flex-col items-center w-full">${svg}${rows ? listing(rows, hlIdx) : ''}</div>`;
-
+    // ---- Basic Instructions: ladder ที่วาดตามหลักจริงของ Mitsubishi (GX Works) ----
+    function renderBasicLadder(inst) {
       const m = inst.m;
-      const exFirst = String(inst.ex || m).split('/')[0].trim();            // e.g. "OUT Y000", "SET Y000", "MC N0 M100"
-      const exOps = exFirst.split(/\s+/).slice(1);                          // operands only
-      const dev = exOps[0] || 'X001';
-      const Y = 'Y000';
+      const W = 420, BL = 20, BR = 400, Y = 40, Y2 = 88, Y3 = 136;
+      const C = { wire: '#94a3b8', dim: '#64748b', hi: '#fbbf24', red: '#f43f5e', grn: '#34d399', fall: '#fb923c', txt: '#e2e8f0' };
+      const ln = (x1, y1, x2, y2, c = C.wire, w = 2, extra = '') =>
+        `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+      const tx = (x, y, t, c = C.txt, s = 11, b = true, a = 'middle') =>
+        `<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${s}" font-weight="${b ? 700 : 500}">${t}</text>`;
+      const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="3" fill="${C.wire}"/>`;
 
-      // ---------- 1) LD / LDI / LDP / LDF ----------
-      const kindOf = { LD: 'no', LDI: 'nc', LDP: 'p', LDF: 'f', AND: 'no', ANI: 'nc', ANDP: 'p', ANDF: 'f', OR: 'no', ORI: 'nc', ORP: 'p', ORF: 'f' };
-      if (/^(LD|LDI|LDP|LDF)$/.test(m)) {
-        const d = dev;
-        const body = line(20, 40, 150, 40) + contact(150, 40, kindOf[m], d, true, m) +
-                     line(168, 40, 330, 40) + coil(360, 40, Y) + line(391, 40, 440, 40);
-        return out(wrap(460, 76, body), [`${m}  ${d}`, `OUT ${Y}`], 0);
+      // หน้าสัมผัส: kind = no | nc | p | f
+      const contact = (cx, cy, kind, label, hl) => {
+        const c = hl ? C.hi : C.dim;
+        let s = ln(cx - 8, cy - 13, cx - 8, cy + 13, c, 2.5) + ln(cx + 8, cy - 13, cx + 8, cy + 13, c, 2.5);
+        if (kind === 'nc') s += ln(cx - 12, cy + 12, cx + 12, cy - 12, C.red, 2);
+        if (kind === 'p') s += `<path d="M${cx} ${cy + 9} V${cy - 9} M${cx - 4} ${cy - 5} L${cx} ${cy - 10} L${cx + 4} ${cy - 5}" fill="none" stroke="${C.grn}" stroke-width="2"/>`;
+        if (kind === 'f') s += `<path d="M${cx} ${cy - 9} V${cy + 9} M${cx - 4} ${cy + 5} L${cx} ${cy + 10} L${cx + 4} ${cy + 5}" fill="none" stroke="${C.fall}" stroke-width="2"/>`;
+        return s + tx(cx, cy - 19, label, hl ? C.hi : '#94a3b8', 11);
+      };
+      // คอยล์ ( Y000 )  กว้าง 40
+      const coil = (cx, cy, label, hl) => {
+        const c = hl ? C.grn : C.dim;
+        return `<path d="M${cx - 12} ${cy - 13} C${cx - 23} ${cy - 6} ${cx - 23} ${cy + 6} ${cx - 12} ${cy + 13}" fill="none" stroke="${c}" stroke-width="2.5"/>` +
+               `<path d="M${cx + 12} ${cy - 13} C${cx + 23} ${cy - 6} ${cx + 23} ${cy + 6} ${cx + 12} ${cy + 13}" fill="none" stroke="${c}" stroke-width="2.5"/>` +
+               tx(cx, cy + 4, label, c, 12);
+      };
+      const box = (x, cy, w, label, hl) =>
+        `<rect x="${x}" y="${cy - 15}" width="${w}" height="30" rx="5" fill="#0f172a" stroke="${hl ? C.hi : C.dim}" stroke-width="2"/>` +
+        tx(x + w / 2, cy + 4, label, hl ? C.hi : C.dim, 12);
+      // ปลายทาง: เส้น -> ( Y000 ) -> บัสขวา
+      const outTail = (fromX, cy, hl) => ln(fromX, cy, 300, cy) + coil(320, cy, 'Y000', hl) + ln(340, cy, BR, cy);
+
+      const frame = (h, body, prog) => {
+        const lines = [].concat(prog);
+        const H = h + 13 * lines.length + 4;
+        const cap = lines.map((t, i) => tx(BL + 6, h + 8 + 13 * i, t, '#64748b', 10, false, 'start')).join('');
+        return `<svg viewBox="0 0 ${W} ${H}" class="w-full max-w-md h-auto font-mono" role="img" aria-label="Ladder ${m}">` +
+          ln(BL, 8, BL, h - 8, '#E60012', 3) + ln(BR, 8, BR, h - 8, '#475569', 2) + body + cap + `</svg>`;
+      };
+
+      // ===== LD/LDI/LDP/LDF, AND/ANI/ANDP/ANDF, OR/ORI/ORP/ORF =====
+      const mt = m.match(/^(LD|AND|OR|AN)(I|P|F)?$/);
+      if (mt) {
+        const base = mt[1] === 'AN' ? 'AND' : mt[1];
+        const kind = { I: 'nc', P: 'p', F: 'f' }[mt[2]] || 'no';
+        if (base === 'LD') {
+          return frame(76,
+            ln(BL, Y, 112, Y) + contact(120, Y, kind, 'X000', true) + outTail(128, Y, false),
+            [`${m} X000`, 'OUT Y000']);
+        }
+        if (base === 'AND') {
+          return frame(76,
+            ln(BL, Y, 87, Y) + contact(95, Y, 'no', 'X000', false) + ln(103, Y, 172, Y) +
+            contact(180, Y, kind, 'X001', true) + outTail(188, Y, false),
+            ['LD X000', `${m} X001`, 'OUT Y000']);
+        }
+        // OR: หน้าสัมผัสที่สองต่อขนาน "ด้านล่าง" ของหน้าสัมผัสแรก
+        return frame(116,
+          ln(BL, Y, 122, Y) + contact(130, Y, 'no', 'X000', false) + ln(138, Y, 250, Y) +
+          ln(60, Y, 60, Y2) + ln(60, Y2, 122, Y2) + contact(130, Y2, kind, 'X001', true) +
+          ln(138, Y2, 250, Y2) + ln(250, Y2, 250, Y) + dot(60, Y) + dot(250, Y) +
+          outTail(250, Y, false),
+          ['LD X000', `${m} X001`, 'OUT Y000']);
       }
 
-      // ---------- 2) AND family: series ----------
-      if (/^(AND|ANI|ANDP|ANDF)$/.test(m)) {
-        const d = dev === 'X000' ? 'X001' : dev, first = d === 'X000' ? 'X001' : 'X000';
-        const body = line(20, 40, 100, 40) + contact(100, 40, 'no', first, false) +
-                     line(118, 40, 212, 40) + contact(230, 40, kindOf[m], d, true, m) +
-                     line(248, 40, 330, 40) + coil(360, 40, Y) + line(391, 40, 440, 40);
-        return out(wrap(460, 76, body), [`LD  ${first}`, `${m}  ${d}`, `OUT ${Y}`], 1);
-      }
-
-      // ---------- 3) OR family: parallel ----------
-      if (/^(OR|ORI|ORP|ORF)$/.test(m)) {
-        const d = dev === 'X000' ? 'X001' : dev, first = 'X000';
-        const y1 = 40, y2 = 92, xa = 90, xb = 250, cx = 170;
-        const body = line(20, y1, xa, y1) + line(xa, y1, xb, y1) + contact(cx, y1, 'no', first, false) +
-                     // lower (parallel) branch
-                     line(xa, y1, xa, y2) + line(xa, y2, cx - 9, y2) + contact(cx, y2, kindOf[m], d, true, m) +
-                     line(cx + 9, y2, xb, y2) + line(xb, y2, xb, y1) + dot(xa, y1) + dot(xb, y1) +
-                     line(xb, y1, 330, y1) + coil(360, y1, Y) + line(391, y1, 440, y1);
-        return out(wrap(460, 128, body), [`LD  ${first}`, `${m}  ${d}`, `OUT ${Y}`], 1);
-      }
-
-      // ---------- 4) ANB : (X000 // X001) in series with (X002 // X003) ----------
+      // ===== ANB : 2 บล็อกขนาน นำมาต่ออนุกรมกัน =====
       if (m === 'ANB') {
-        const y1 = 40, y2 = 92;
-        const blk = (xa, xb, cx, n1, n2) =>
-          line(xa, y1, xb, y1) + contact(cx, y1, 'no', n1, false) +
-          line(xa, y1, xa, y2) + line(xa, y2, cx - 9, y2) + contact(cx, y2, 'no', n2, false) + line(cx + 9, y2, xb, y2) +
-          line(xb, y2, xb, y1) + dot(xa, y1) + dot(xb, y1);
-        const body = line(20, y1, 60, y1) + blk(60, 180, 120, 'X000', 'X001') +
-                     line(180, y1, 200, y1, AMBER, 3) + txt(190, y1 - 20, 'ANB', AMBER, 11, 800) +
-                     blk(200, 320, 260, 'X002', 'X003') + line(320, y1, 340, y1) + coil(370, y1, Y) + line(401, y1, 440, y1);
-        return out(wrap(460, 128, body), ['LD  X000', 'OR  X001', 'LD  X002', 'OR  X003', 'ANB', `OUT ${Y}`], 4);
+        const blk = (cx, a, b, hl) =>
+          ln(cx - 40, Y, cx - 8, Y) + ln(cx - 40, Y2, cx - 8, Y2) + ln(cx - 40, Y, cx - 40, Y2) +
+          contact(cx, Y, 'no', a, hl) + contact(cx, Y2, 'no', b, hl) +
+          ln(cx + 8, Y, cx + 40, Y) + ln(cx + 8, Y2, cx + 40, Y2) + ln(cx + 40, Y, cx + 40, Y2);
+        return frame(116,
+          ln(BL, Y, 45, Y) + blk(85, 'X000', 'X001', false) + ln(125, Y, 165, Y) +
+          blk(205, 'X002', 'X003', true) + tx(145, Y - 8, 'ANB', C.hi, 11) + outTail(245, Y, false),
+          ['LD X000 / OR X001', 'LD X002 / OR X003', 'ANB / OUT Y000']);
       }
 
-      // ---------- 5) ORB : (X000-X001) // (X002-X003) ----------
+      // ===== ORB : 2 สายอนุกรม นำมาต่อขนานกัน =====
       if (m === 'ORB') {
-        const y1 = 40, y2 = 92, xa = 50, xb = 290;
-        const body = line(20, y1, xa, y1) + line(xa, y1, 110, y1) + contact(110, y1, 'no', 'X000', false) + line(128, y1, 192, y1) +
-                     contact(210, y1, 'no', 'X001', false) + line(228, y1, xb, y1) +
-                     line(xa, y1, xa, y2, AMBER, 3) + line(xa, y2, 110 - 9, y2) + contact(110, y2, 'no', 'X002', false) + line(128, y2, 192, y2) +
-                     contact(210, y2, 'no', 'X003', false) + line(228, y2, xb, y2) + line(xb, y2, xb, y1, AMBER, 3) +
-                     dot(xa, y1, AMBER) + dot(xb, y1, AMBER) + txt(xa + 2, y1 - 20, 'ORB', AMBER, 11, 800) +
-                     line(xb, y1, 330, y1) + coil(360, y1, Y) + line(391, y1, 440, y1);
-        return out(wrap(460, 128, body), ['LD  X000', 'AND X001', 'LD  X002', 'AND X003', 'ORB', `OUT ${Y}`], 4);
+        return frame(116,
+          ln(BL, Y, 77, Y) + contact(85, Y, 'no', 'X000', false) + ln(93, Y, 157, Y) +
+          contact(165, Y, 'no', 'X001', false) + ln(173, Y, 255, Y) +
+          ln(45, Y, 45, Y2) + dot(45, Y) + ln(45, Y2, 77, Y2) + contact(85, Y2, 'no', 'X002', true) +
+          ln(93, Y2, 157, Y2) + contact(165, Y2, 'no', 'X003', true) + ln(173, Y2, 255, Y2) +
+          ln(255, Y2, 255, Y) + dot(255, Y) + tx(266, Y2 - 18, 'ORB', C.hi, 11, true, 'start') +
+          outTail(255, Y, false),
+          ['LD X000 / AND X001', 'LD X002 / AND X003', 'ORB / OUT Y000']);
       }
 
-      // ---------- 6) MPS / MRD / MPP : branch outputs ----------
+      // ===== MPS / MRD / MPP : แตกสาขาเอาต์พุต =====
       if (m === 'MPS' || m === 'MRD' || m === 'MPP') {
-        const idx = { MPS: 0, MRD: 1, MPP: 2 }[m];
-        const ys = [40, 92, 144], xj = 120;
-        const tags = ['MPS', 'MRD', 'MPP'];
-        let body = line(20, ys[0], 70, ys[0]) + contact(80, ys[0], 'no', 'X000', false) + line(98, ys[0], xj, ys[0]) +
-                   line(xj, ys[0], xj, ys[2]);
-        ys.forEach((y, i) => { body += dot(xj, y, i === idx ? AMBER : WIRE) + txt(xj + 4, y - 8, tags[i], i === idx ? AMBER : '#64748b', 10, i === idx ? 800 : 600).replace('text-anchor="middle"', 'text-anchor="start"'); });
-        // branch 1 and 2 have a series contact; branch 3 goes straight to the coil
-        body += line(xj, ys[0], 200, ys[0]) + contact(215, ys[0], 'no', 'X001', false) + line(233, ys[0], 330, ys[0]) + coil(360, ys[0], 'Y000') + line(391, ys[0], 440, ys[0]);
-        body += line(xj, ys[1], 200, ys[1]) + contact(215, ys[1], 'no', 'X002', false) + line(233, ys[1], 330, ys[1]) + coil(360, ys[1], 'Y001') + line(391, ys[1], 440, ys[1]);
-        body += line(xj, ys[2], 330, ys[2]) + coil(360, ys[2], 'Y002') + line(391, ys[2], 440, ys[2]);
-        const rows = ['LD  X000', 'MPS', 'AND X001', 'OUT Y000', 'MRD', 'AND X002', 'OUT Y001', 'MPP', 'OUT Y002'];
-        return out(wrap(460, 170, body), rows, [1, 4, 7][idx]);
+        const names = ['MPS', 'MRD', 'MPP'], rows = [Y, Y2, Y3];
+        let body = ln(BL, Y, 67, Y) + contact(75, Y, 'no', 'X000', false) + ln(83, Y, 140, Y) + ln(140, Y, 140, Y3);
+        names.forEach((n, i) => {
+          const cy = rows[i], hl = n === m;
+          body += dot(140, cy) + ln(140, cy, 217, cy) + tx(148, cy - 6, n, hl ? C.hi : C.dim, 10, true, 'start') +
+            contact(225, cy, 'no', 'X00' + (i + 1), hl) + ln(233, cy, 300, cy) +
+            coil(320, cy, 'Y00' + i, hl) + ln(340, cy, BR, cy);
+        });
+        return frame(164, body,
+          ['LD X000', 'MPS / AND X001 / OUT Y000', 'MRD / AND X002 / OUT Y001', 'MPP / AND X003 / OUT Y002']);
       }
 
-      // ---------- 7) INV ----------
+      // ===== INV =====
       if (m === 'INV') {
-        const body = line(20, 40, 110, 40) + contact(110, 40, 'no', 'X000', false) + line(128, 40, 200, 40) +
-                     line(200, 40, 240, 40, AMBER, 2.5) + line(228, 22, 212, 58, AMBER, 3) + txt(220, 14, 'INV', AMBER, 11, 800) +
-                     line(240, 40, 330, 40) + coil(360, 40, Y) + line(391, 40, 440, 40);
-        return out(wrap(460, 76, body), ['LD  X000', 'INV', `OUT ${Y}`], 1);
+        return frame(76,
+          ln(BL, Y, 87, Y) + contact(95, Y, 'no', 'X000', false) + ln(103, Y, 300, Y) +
+          ln(206, Y + 14, 222, Y - 14, C.hi, 3) + tx(214, Y - 19, 'INV', C.hi, 11) +
+          coil(320, Y, 'Y000', false) + ln(340, Y, BR, Y),
+          ['LD X000', 'INV', 'OUT Y000']);
       }
 
-      // ---------- 8) MEP / MEF ----------
+      // ===== MEP / MEF =====
       if (m === 'MEP' || m === 'MEF') {
-        const up = m === 'MEP';
-        const sym = `<rect x="204" y="25" width="32" height="30" rx="4" fill="#0f172a" stroke="${AMBER}" stroke-width="2"/>` +
-          (up ? `<path d="M220 49 V31 M215 36 L220 30 L225 36" fill="none" stroke="${AMBER}" stroke-width="2"/>`
-              : `<path d="M220 31 V49 M215 44 L220 50 L225 44" fill="none" stroke="${AMBER}" stroke-width="2"/>`);
-        const body = line(20, 40, 80, 40) + contact(90, 40, 'no', 'X000', false) + line(108, 40, 150, 40) + contact(160, 40, 'no', 'X001', false) +
-                     line(178, 40, 204, 40) + sym + txt(220, 14, m, AMBER, 11, 800) + line(236, 40, 330, 40) + coil(360, 40, Y) + line(391, 40, 440, 40);
-        return out(wrap(460, 76, body), ['LD  X000', 'AND X001', m, `OUT ${Y}`], 2);
+        const up = m === 'MEP', c = up ? C.grn : C.fall;
+        const arrow = up
+          ? `M208 ${Y + 8} V${Y - 8} M204 ${Y - 4} L208 ${Y - 9} L212 ${Y - 4}`
+          : `M208 ${Y - 8} V${Y + 8} M204 ${Y + 4} L208 ${Y + 9} L212 ${Y + 4}`;
+        return frame(76,
+          ln(BL, Y, 87, Y) + contact(95, Y, 'no', 'X000', false) + ln(103, Y, 190, Y) +
+          `<rect x="190" y="${Y - 14}" width="36" height="28" rx="4" fill="#0f172a" stroke="${C.hi}" stroke-width="2"/>` +
+          `<path d="${arrow}" fill="none" stroke="${c}" stroke-width="2"/>` +
+          tx(208, Y - 19, m, C.hi, 11) + outTail(226, Y, false),
+          ['LD X000', m, 'OUT Y000']);
       }
 
-      // ---------- 9) OUT ----------
+      // ===== OUT =====
       if (m === 'OUT') {
-        const d = exOps[0] || Y;
-        const body = line(20, 40, 150, 40) + contact(150, 40, 'no', 'X000', false) + line(168, 40, 330, 40) + coil(360, 40, d, true) + line(391, 40, 440, 40);
-        return out(wrap(460, 76, body), ['LD  X000', `OUT ${d}`], 1);
+        return frame(76,
+          ln(BL, Y, 87, Y) + contact(95, Y, 'no', 'X000', false) + outTail(103, Y, true),
+          ['LD X000', 'OUT Y000']);
       }
 
-      // ---------- 10) SET / RST / PLS / PLF : coil-type box ----------
-      if (inst.ltype === 'coil_box') {
-        const label = exFirst;
-        const w = Math.max(110, label.length * 9 + 24), bx = 250;
-        const body = line(20, 40, 120, 40) + contact(120, 40, 'no', 'X000', false) + line(138, 40, bx, 40) +
-                     box(bx, 40, w, label, true) + line(bx + w, 40, 440, 40);
-        return out(wrap(460, 76, body), ['LD  X000', label], 1);
+      // ===== SET / RST / PLS / PLF : วาดเป็นกล่องเอาต์พุต =====
+      if (['SET', 'RST', 'PLS', 'PLF'].includes(m)) {
+        return frame(76,
+          ln(BL, Y, 87, Y) + contact(95, Y, 'no', 'X000', false) + ln(103, Y, 240, Y) +
+          box(240, Y, 116, `${m} Y000`, true) + ln(356, Y, BR, Y),
+          ['LD X000', `${m} Y000`]);
       }
 
-      // ---------- 11) comparison contacts (LD= / AND> / OR<= ...) ----------
+      // ===== MC =====
+      if (m === 'MC') {
+        return frame(124,
+          ln(BL, Y, 87, Y) + contact(95, Y, 'no', 'X000', false) + ln(103, Y, 220, Y) +
+          box(220, Y, 136, 'MC N0 M100', true) + ln(356, Y, BR, Y) +
+          ln(50, 74, 50, 102, C.red, 3, 'stroke-dasharray="4 3"') + ln(50, Y2, 112, Y2) +
+          contact(120, Y2, 'no', 'X001', false) + outTail(128, Y2, false) +
+          tx(58, 116, 'เส้นไฟรอง (ทำงานเมื่อ MC ON)', '#f87171', 9, false, 'start'),
+          ['LD X000 / MC N0 M100', 'LD X001 / OUT Y000', 'MCR N0']);
+      }
+
+      // ===== MCR =====
+      if (m === 'MCR') {
+        return frame(124,
+          ln(50, 24, 50, 56, C.red, 3, 'stroke-dasharray="4 3"') + ln(50, Y, 112, Y) +
+          contact(120, Y, 'no', 'X001', false) + outTail(128, Y, false) +
+          tx(58, 70, 'เส้นไฟรองของ MC N0', '#f87171', 9, false, 'start') +
+          ln(BL, Y2 + 12, 220, Y2 + 12) + box(220, Y2 + 12, 136, 'MCR N0', true) + ln(356, Y2 + 12, BR, Y2 + 12),
+          ['MC N0 M100', 'LD X001 / OUT Y000', 'MCR N0  (คืนเส้นไฟหลัก)']);
+      }
+
+      // ===== NOP / END =====
+      if (m === 'NOP' || m === 'END') {
+        return frame(76,
+          ln(BL, Y, 150, Y) + box(150, Y, 120, m, true) + ln(270, Y, BR, Y),
+          [m === 'END' ? 'END  (จบโปรแกรมหลัก)' : 'NOP  (ไม่ทำงาน ใช้เว้นสเต็ป)']);
+      }
+
+      return null; // ไม่ใช่คำสั่งที่รู้จัก ให้ตัวแสดงแบบเดิมจัดการ
+    }
+
+    function renderLadderSVG(inst) {
+      if (inst.cat === 'c01') { const basic = renderBasicLadder(inst); if (basic) return basic; }
+      const m = escapeHtml(inst.m);
+      const fnc = escapeHtml(inst.fnc);
+      const opLabels = inst.ops.map(o => escapeHtml(o[0]));
+
+      if (inst.ltype.startsWith('contact_')) {
+        const symMap = {
+          contact_no: `<line x1="88" y1="28" x2="88" y2="52" stroke="#38bdf8" stroke-width="2.5"/><line x1="108" y1="28" x2="108" y2="52" stroke="#38bdf8" stroke-width="2.5"/>`,
+          contact_nc: `<line x1="88" y1="28" x2="88" y2="52" stroke="#38bdf8" stroke-width="2.5"/><line x1="108" y1="28" x2="108" y2="52" stroke="#38bdf8" stroke-width="2.5"/><line x1="91" y1="50" x2="105" y2="30" stroke="#f43f5e" stroke-width="2.2"/>`,
+          contact_p:  `<line x1="88" y1="28" x2="88" y2="52" stroke="#38bdf8" stroke-width="2.5"/><line x1="108" y1="28" x2="108" y2="52" stroke="#38bdf8" stroke-width="2.5"/><path d="M98 48 V32 M94 36 L98 31 L102 36" fill="none" stroke="#34d399" stroke-width="2"/>`,
+          contact_f:  `<line x1="88" y1="28" x2="88" y2="52" stroke="#38bdf8" stroke-width="2.5"/><line x1="108" y1="28" x2="108" y2="52" stroke="#38bdf8" stroke-width="2.5"/><path d="M98 32 V48 M94 44 L98 49 L102 44" fill="none" stroke="#fbbf24" stroke-width="2"/>`
+        };
+        return `
+          <svg viewBox="0 0 420 76" class="w-full max-w-md h-auto font-mono">
+            <line x1="20" y1="8" x2="20" y2="68" stroke="#E60012" stroke-width="3"/>
+            <line x1="20" y1="40" x2="88" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            ${symMap[inst.ltype]}
+            <text x="98" y="20" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">${m} (X000)</text>
+            <line x1="108" y1="40" x2="310" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M316 28 C308 34 308 46 316 52" fill="none" stroke="#34d399" stroke-width="2.5"/>
+            <path d="M354 28 C362 34 362 46 354 52" fill="none" stroke="#34d399" stroke-width="2.5"/>
+            <text x="335" y="44" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">Y000</text>
+            <line x1="360" y1="40" x2="400" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="400" y1="8" x2="400" y2="68" stroke="#475569" stroke-width="2"/>
+          </svg>`;
+      }
+
       if (inst.ltype === 'cmp') {
-        const mm = /^(LD|AND|OR)(D?)(.*)$/.exec(m) || [];
-        const kind = mm[1] || 'LD', op = (mm[3] || '=');
-        const cmpLabel = `${op}  S1  S2`;
-        if (kind === 'LD') {
-          const body = line(20, 40, 118, 40) + cmpContact(180, 40, cmpLabel, true) + line(242, 40, 330, 40) + coil(360, 40, Y) + line(391, 40, 440, 40);
-          return out(wrap(460, 76, body), [`${m}  S1 S2`, `OUT ${Y}`], 0);
-        }
-        if (kind === 'AND') {
-          const body = line(20, 40, 60, 40) + contact(70, 40, 'no', 'X000', false) + line(88, 40, 138, 40) + cmpContact(200, 40, cmpLabel, true) +
-                       line(262, 40, 330, 40) + coil(360, 40, Y) + line(391, 40, 440, 40);
-          return out(wrap(460, 76, body), ['LD  X000', `${m}  S1 S2`, `OUT ${Y}`], 1);
-        }
-        // OR
-        const y1 = 40, y2 = 92, xa = 50, xb = 290, cx = 170;
-        const body = line(20, y1, xa, y1) + line(xa, y1, xb, y1) + contact(cx, y1, 'no', 'X000', false) +
-                     line(xa, y1, xa, y2) + line(xa, y2, cx - 62, y2) + cmpContact(cx, y2, cmpLabel, true) + line(cx + 62, y2, xb, y2) + line(xb, y2, xb, y1) +
-                     dot(xa, y1) + dot(xb, y1) + line(xb, y1, 330, y1) + coil(360, y1, Y) + line(391, y1, 440, y1);
-        return out(wrap(460, 128, body), ['LD  X000', `${m}  S1 S2`, `OUT ${Y}`], 1);
+        const opSym = m.replace(/^(LD|AND|OR)/, '');
+        return `
+          <svg viewBox="0 0 460 76" class="w-full max-w-lg h-auto font-mono">
+            <line x1="20" y1="8" x2="20" y2="68" stroke="#E60012" stroke-width="3"/>
+            <line x1="20" y1="40" x2="70" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="70" y="22" width="160" height="36" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <text x="150" y="45" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">[ ${opSym}  S1  S2 ]</text>
+            <text x="150" y="15" text-anchor="middle" fill="#94a3b8" font-size="10">${fnc} • ${m}</text>
+            <line x1="230" y1="40" x2="350" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M356 28 C348 34 348 46 356 52" fill="none" stroke="#34d399" stroke-width="2.5"/>
+            <path d="M394 28 C402 34 402 46 394 52" fill="none" stroke="#34d399" stroke-width="2.5"/>
+            <text x="375" y="44" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">Y000</text>
+            <line x1="400" y1="40" x2="440" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="440" y1="8" x2="440" y2="68" stroke="#475569" stroke-width="2"/>
+          </svg>`;
       }
 
-      // ---------- 12) rail-style boxes (MCR, STL, RET, NOP, END) and MC ----------
-      if (inst.ltype === 'rail' || inst.ltype === 'box' && /^(MC)$/.test(m)) {
-        const label = exFirst;
-        const w = Math.max(100, label.length * 9 + 28), bx = 110;
-        if (m === 'MC') {
-          const body = line(20, 40, 90, 40) + contact(100, 40, 'no', 'X000', false) + line(118, 40, 170, 40) + box(170, 40, w, label, true) + line(170 + w, 40, 440, 40);
-          return out(wrap(460, 76, body), ['LD  X000', label], 1);
-        }
-        const body = line(20, 40, bx, 40) + box(bx, 40, w, label, true) + line(bx + w, 40, 440, 40);
-        return out(wrap(460, 76, body), [label], 0);
+      if (inst.ltype === 'rail') {
+        const boxText = opLabels.length ? `${m}  ${opLabels.join('  ')}` : m;
+        return `
+          <svg viewBox="0 0 420 76" class="w-full max-w-md h-auto font-mono">
+            <line x1="20" y1="8" x2="20" y2="68" stroke="#E60012" stroke-width="3"/>
+            <line x1="20" y1="40" x2="100" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="100" y="20" width="220" height="40" rx="8" fill="#1e293b" stroke="#E60012" stroke-width="2"/>
+            <text x="210" y="45" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">${boxText}</text>
+            <text x="210" y="14" text-anchor="middle" fill="#94a3b8" font-size="10">${fnc}</text>
+            <line x1="320" y1="40" x2="400" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="400" y1="8" x2="400" y2="68" stroke="#475569" stroke-width="2"/>
+          </svg>`;
       }
 
-      // ---------- 13) applied instruction box (FNC) ----------
-      const opLabels = inst.ops.map(o => o[0]);
+      if (inst.ltype === 'conn') {
+        return `
+          <svg viewBox="0 0 420 76" class="w-full max-w-md h-auto font-mono">
+            <line x1="20" y1="8" x2="20" y2="68" stroke="#E60012" stroke-width="3"/>
+            <line x1="20" y1="40" x2="70" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="70" y1="28" x2="70" y2="52" stroke="#38bdf8" stroke-width="2.5"/>
+            <line x1="88" y1="28" x2="88" y2="52" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="79" y="20" text-anchor="middle" fill="#cbd5e1" font-size="11">X000</text>
+            <line x1="88" y1="40" x2="160" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="160" y="22" width="100" height="36" rx="6" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+            <text x="210" y="45" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">${m}</text>
+            <line x1="260" y1="40" x2="330" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M336 28 C328 34 328 46 336 52" fill="none" stroke="#34d399" stroke-width="2.5"/>
+            <path d="M374 28 C382 34 382 46 374 52" fill="none" stroke="#34d399" stroke-width="2.5"/>
+            <text x="355" y="44" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">Y000</text>
+            <line x1="380" y1="40" x2="400" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="400" y1="8" x2="400" y2="68" stroke="#475569" stroke-width="2"/>
+          </svg>`;
+      }
+
+      if (inst.ltype === 'coil') {
+        return `
+          <svg viewBox="0 0 420 76" class="w-full max-w-md h-auto font-mono">
+            <line x1="20" y1="8" x2="20" y2="68" stroke="#E60012" stroke-width="3"/>
+            <line x1="20" y1="40" x2="75" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="75" y1="28" x2="75" y2="52" stroke="#38bdf8" stroke-width="2.5"/>
+            <line x1="93" y1="28" x2="93" y2="52" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="84" y="20" text-anchor="middle" fill="#cbd5e1" font-size="11">X000</text>
+            <line x1="93" y1="40" x2="290" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M298 26 C288 33 288 47 298 54" fill="none" stroke="#34d399" stroke-width="2.5"/>
+            <path d="M352 26 C362 33 362 47 352 54" fill="none" stroke="#34d399" stroke-width="2.5"/>
+            <text x="325" y="44" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">Y000</text>
+            <line x1="360" y1="40" x2="400" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="400" y1="8" x2="400" y2="68" stroke="#475569" stroke-width="2"/>
+          </svg>`;
+      }
+
+      // Applied Instruction Box
       const parts = [m, ...opLabels];
       const boxW = Math.min(360, Math.max(180, parts.length * 56 + 26));
-      const boxX = 135, totalW = boxX + boxW + 40, cellW = boxW / parts.length;
-      const cells = parts.map((p, i) => {
+      const boxX = 135;
+      const totalW = boxX + boxW + 40;
+      const cellW = boxW / parts.length;
+      const cellsSvg = parts.map((p, i) => {
         const cx = boxX + i * cellW + cellW / 2;
-        const sep = i > 0 ? line(boxX + i * cellW, 22, boxX + i * cellW, 58, '#334155', 1.5) : '';
-        return sep + txt(cx, 45, p, i === 0 ? GREEN : '#e2e8f0', 12, i === 0 ? 700 : 600);
+        const sep = i > 0 ? `<line x1="${boxX + i * cellW}" y1="22" x2="${boxX + i * cellW}" y2="58" stroke="#334155" stroke-width="1.5"/>` : '';
+        const fill = i === 0 ? '#34d399' : '#e2e8f0';
+        return `${sep}<text x="${cx}" y="45" text-anchor="middle" fill="${fill}" font-size="12" font-weight="${i === 0 ? '700' : '600'}">${p}</text>`;
       }).join('');
-      const body = line(20, 40, 65, 40) + contact(74, 40, 'no', 'X000', false) + line(92, 40, boxX, 40) +
-                   `<rect x="${boxX}" y="22" width="${boxW}" height="36" rx="6" fill="#0f172a" stroke="${GREEN}" stroke-width="2"/>` + cells +
-                   txt(boxX + boxW / 2, 15, inst.fnc, '#94a3b8', 10) + line(boxX + boxW, 40, totalW - 20, 40);
-      return out(wrap(totalW, 76, body), null);
+
+      return `
+        <svg viewBox="0 0 ${totalW} 76" class="w-full max-w-lg h-auto font-mono">
+          <line x1="20" y1="8" x2="20" y2="68" stroke="#E60012" stroke-width="3"/>
+          <line x1="20" y1="40" x2="65" y2="40" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="65" y1="28" x2="65" y2="52" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="83" y1="28" x2="83" y2="52" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="74" y="20" text-anchor="middle" fill="#cbd5e1" font-size="11">X000</text>
+          <line x1="83" y1="40" x2="${boxX}" y2="40" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="${boxX}" y="22" width="${boxW}" height="36" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+          ${cellsSvg}
+          <text x="${boxX + boxW / 2}" y="15" text-anchor="middle" fill="#94a3b8" font-size="10">${fnc}</text>
+          <line x1="${boxX + boxW}" y1="40" x2="${totalW - 20}" y2="40" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="${totalW - 20}" y1="8" x2="${totalW - 20}" y2="68" stroke="#475569" stroke-width="2"/>
+        </svg>`;
     }
 
     // =========================================================================
@@ -1343,9 +2101,16 @@
             <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1.5 truncate">${escapeHtml(inst.en)}</div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed mb-3">${escapeHtml(inst.th)}</p>
           </div>
-          <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-1.5 flex-wrap">
-            <div class="flex flex-wrap gap-1">${renderModelBadges(inst.models, true)}</div>
-            <div class="flex flex-wrap gap-1">${renderFlagBadges(inst.flags, true)}</div>
+          <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 space-y-1.5">
+            <div class="flex items-center justify-between gap-1.5 flex-wrap">
+              <div class="flex flex-wrap gap-1">${renderModelBadges(inst.models, true)}</div>
+              <div class="flex flex-wrap gap-1">${renderFlagBadges(inst.flags, true)}</div>
+            </div>
+            ${inst.extra ? `
+            <div class="flex items-center gap-1 text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+              <span>${inst.extra.params ? 'มีตารางพารามิเตอร์ย่อย' : ''}${inst.extra.params && inst.extra.related ? ' + ' : ''}${inst.extra.related ? 'Special M/D ที่เกี่ยวข้อง' : ''}</span>
+            </div>` : ''}
           </div>
         `;
 
@@ -1431,6 +2196,38 @@
         `).join('');
       } else {
         opsSec.classList.add('hidden');
+      }
+
+      // Render Deep Parameter Breakdown (e.g., PID S3~S3+28, IST, SER, ADPRW, etc.)
+      const paramsSec = document.getElementById('modalParamsSection');
+      const paramsBody = document.getElementById('modalParamsBody');
+      if (inst.extra && inst.extra.params && inst.extra.params.length > 0) {
+        document.getElementById('modalParamsTitle').textContent = inst.extra.paramTitle || 'โครงสร้างพารามิเตอร์ย่อย / ตารางข้อมูล';
+        paramsBody.innerHTML = inst.extra.params.map(p => `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="px-3 py-2 font-mono font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap align-top">${escapeHtml(p[0])}</td>
+            <td class="px-3 py-2 font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap align-top">${escapeHtml(p[1])}</td>
+            <td class="px-3 py-2 text-slate-600 dark:text-slate-300 leading-relaxed align-top">${escapeHtml(p[2])}</td>
+          </tr>
+        `).join('');
+        paramsSec.classList.remove('hidden');
+      } else {
+        paramsSec.classList.add('hidden');
+      }
+
+      // Render Related Special Devices (M8000 / D8000)
+      const relSec = document.getElementById('modalRelatedSection');
+      const relBody = document.getElementById('modalRelatedBody');
+      if (inst.extra && inst.extra.related && inst.extra.related.length > 0) {
+        relBody.innerHTML = inst.extra.related.map(d => `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="px-3 py-2 font-mono font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap align-top">${escapeHtml(d[0])}</td>
+            <td class="px-3 py-2 text-slate-600 dark:text-slate-300 leading-relaxed align-top">${escapeHtml(d[1])}</td>
+          </tr>
+        `).join('');
+        relSec.classList.remove('hidden');
+      } else {
+        relSec.classList.add('hidden');
       }
 
       const tipBox = document.getElementById('modalTipBox');
@@ -1578,6 +2375,13 @@
     renderCategoryPills();
     renderCards();
     renderStaticTables();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function (e) { console.warn('SW register failed', e); });
+      });
+    }
   </script>
 </body>
 </html>

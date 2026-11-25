@@ -1,36 +1,31 @@
-// เปลี่ยนเลขเวอร์ชันทุกครั้งที่แก้ไฟล์ เพื่อให้มือถืออัปเดต
-const VERSION = 'fx3-v1';
-const CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+// Service Worker: ใช้งานออฟไลน์ได้หลังเปิดครั้งแรก (เปลี่ยน VERSION เมื่ออัปเดตไฟล์)
+const VERSION = 'plc-fx3-v1';
+const SHELL = ['./', './index.html', './manifest.webmanifest',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
-self.addEventListener('activate', e => {
+self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-// หน้าเว็บ: ลองเน็ตก่อน ไม่มีเน็ตใช้ของในเครื่อง | Tailwind/ฟอนต์: ใช้แคชก่อนแล้วอัปเดตเบื้องหลัง
-self.addEventListener('fetch', e => {
+// ไฟล์ของเว็บเอง + CDN (Tailwind, Google Fonts): เสิร์ฟจากแคชก่อน แล้วอัปเดตเบื้องหลัง
+self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put('./index.html', c)); return r; })
-        .catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-  const cacheable = url.origin === location.origin || /cdn\.tailwindcss\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/.test(url.hostname);
-  if (!cacheable) return;
+  if (req.method !== 'GET' || !req.url.startsWith('http')) return;
   e.respondWith(
-    caches.match(req).then(hit => {
-      const net = fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) { const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); } return r; }).catch(() => hit);
-      return hit || net;
+    caches.open(VERSION).then(async (cache) => {
+      const cached = await cache.match(req, { ignoreSearch: false });
+      const network = fetch(req).then((res) => {
+        if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
+        return res;
+      }).catch(() => cached || (req.mode === 'navigate' ? cache.match('./index.html') : undefined));
+      return cached || network;
     })
   );
 });
