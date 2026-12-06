@@ -1,5 +1,5 @@
 // Service Worker: ใช้งานออฟไลน์ได้หลังเปิดครั้งแรก (เปลี่ยน VERSION เมื่ออัปเดตไฟล์)
-const VERSION = 'plc-fx3-v1';
+const VERSION = 'plc-fx3-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
